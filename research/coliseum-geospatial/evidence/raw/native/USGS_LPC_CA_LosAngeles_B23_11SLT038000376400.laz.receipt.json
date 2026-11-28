@@ -1,0 +1,16 @@
+{
+  "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/CA_LosAngeles_B23/CA_LosAngeles_1_B23/LAZ/USGS_LPC_CA_LosAngeles_B23_11SLT038000376400.laz",
+  "expected_bytes": 64160267,
+  "initial_partial_bytes": 0,
+  "started_utc": "2026-11-28T00:40:05.244027+00:00",
+  "validator": "\"684b20c6-3d3020b\"",
+  "status": "COMPLETE_TRANSFER; native decoding/CRS checks required in acquire.py native",
+  "phase": "data transfer",
+  "http_status": 200,
+  "etag": "\"684b20c6-3d3020b\"",
+  "last_modified": "Thu, 12 Jun 2025 18:47:34 GMT",
+  "http_date": "Sat, 28 Nov 2026 00:40:07 GMT",
+  "content_range": null,
+  "retrieved_utc": "2026-11-28T00:55:37.440642+00:00",
+  "bytes": 64160267
+}

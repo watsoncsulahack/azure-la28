@@ -1,3 +1,11 @@
-raw/
+raw/*
+!raw/native/
+raw/native/*
+!raw/native/README.md
+!raw/native/SHA256SUMS
+!raw/native/USGS_LPC_CA_LosAngeles_B23_11SLT038000376400.laz
+!raw/native/USGS_LPC_CA_LosAngeles_B23_11SLT038000376400.laz.receipt.json
+!raw/native/USGS_LPC_CA_LosAngeles_B23_11SLT038100376400.laz
+!raw/native/USGS_LPC_CA_LosAngeles_B23_11SLT038100376400.laz.receipt.json
 derived/
 __pycache__/
