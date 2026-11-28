@@ -1,5 +1,5 @@
 {
-  "created_utc": "2026-11-28T01:11:12.693908+00:00",
+  "created_utc": "2026-11-28T18:43:11.671047+00:00",
   "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
   "packages": {
     "numpy": "2.3.5",
@@ -13,7 +13,7 @@
   },
   "raw_objects_verified": 310,
   "raw_bytes_verified": 1148653772,
-  "source_inventory_sha256": "bb4d82cca078c6fae5b2b8c06f76988de07accc9996d8faf0474f6efd71f0e87",
+  "source_inventory_sha256": "6b4dc8f213be7f63a57687843d24336a9f849f9611d84f0f5fe588a773264f99",
   "ept_raw_node_hashes_verified": 283,
   "transformations": [
     "All-depth EPT traversal and XY bounding-box crop; source Z unchanged; classification/return/withheld flags retained",

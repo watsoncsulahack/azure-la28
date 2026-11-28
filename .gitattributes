@@ -1,6 +1,7 @@
 *.pdf binary
 *.FCStd binary
 *.glb binary
+*.laz binary
 *.zip binary
 *.png binary
 *.dxf -whitespace

@@ -294,7 +294,7 @@ def inventory():
     partials=[json.loads(p.read_text())for p in RAW.rglob('*.part.receipt.json')]
     dump(ROOT/'source-inventory.json', {'aoi_epsg4326': AOI, 'files': rows,'failed_acquisitions':failures,
          'incomplete_transfers_not_counted_as_sources':partials,
-         'storage': 'raw/ is a local immutable cache, intentionally excluded from Git. Reacquire with acquire.py; verify hashes before reuse.',
+         'storage': 'The two original native LAZ tiles and their acquisition receipts are tracked in raw/native/ at the user\'s request. Other raw/ data and derived/ products remain excluded from Git. Native files are complete Git blobs; verify SHA256SUMS before reuse. Reacquire other source objects with acquire.py.',
          'license': {'USGS': 'US federal public-domain elevation data; attribution and source metadata retained.',
              'county': 'LARIAC / County of Los Angeles / Pictometry / EagleView; county terms and item license apply; no engineering/survey suitability warranty.',
              'architecture': 'Publisher rights retained; PDFs cached for research, not redistributed.'}})
