@@ -1,7 +1,12 @@
 {
-  "sourceCommit": "3adf2b353a29bb942588e8940b99083392d6c0ff",
   "previousMvpCommit": "25713ce94391c363ac33c03116d2e085216f18e4",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "hostedViewer": "https://coliseum-model-explorer.csulb-4544.chatgpt.site",
-  "excluded": "Site deployment identity, Git internals, credentials and ignored scratch files"
+  "excluded": "Site deployment identity, Git internals, credentials and ignored scratch files",
+  "baseMainCommit": "4fcb721735f3beaecc7f1c03a1046e80cbd72ded",
+  "initialPR4Commit": "018e90dfaa1c4f6db70f2e1c72d7fdc0a3a47f6c",
+  "implementation": "Native visible surfaces + preserved reference model + historical GIS context",
+  "hostedViewerStatus": "Existing historical deployment; this repository iteration has not been deployed to Sites.",
+  "originalMvpSourceCommit": "3adf2b353a29bb942588e8940b99083392d6c0ff",
+  "sourcePR": "https://github.com/watsoncsulahack/azure-la28/pull/4"
 }

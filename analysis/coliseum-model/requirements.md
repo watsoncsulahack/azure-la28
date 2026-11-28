@@ -38,3 +38,5 @@ Retired IDs: UR-3D-02, UR-3D-03, UR-3D-04, SR-3D-05, SR-3D-08, SR-3D-09. Public 
 Engineering files: [CAD R001](../../research/coliseum-cad/README.md). Application source: [MVP 0.2](../../apps/coliseum-mvp/README.md). Earlier wayfinding requirements remain separate in [their original register](../coliseum-wayfinding/requirements-analysis.md).
 
 Evidence iteration: [physical validation and source coverage](evidence-iteration/README.md). [CR-3D-001](evidence-iteration/SR-3D-10-change-proposal.md) proposes feature-specific acceptance and treats 0.30 m as provisional. It is pending approval; the original requirement rows above and in `requirements.csv` remain unchanged.
+
+MVP 0.3 implementation addendum (2026-11-28): native visible surfaces and reference comparison preserve the existing inputs, identities and interactive architecture. [Release assessment](evidence-iteration/mvp-0.3.0-release-assessment.md) documents current evidence, tests and limits. Native exploration is an inspection preview; SR-3D-13 is not evidence of actual traversability. SR-3D-10 and its pending change proposal remain unchanged.

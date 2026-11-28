@@ -1,0 +1,118 @@
+{
+  "revision": "0.3.0",
+  "representation": "Open generalized visible surfaces; R001 architectural reference unchanged.",
+  "sourceMetadata": "../../../apps/coliseum-mvp/dist/data/native-surface.json",
+  "sourceMetadataSHA256": "50db43389d9b8305916e5cc6f8fe0573b9b97891805d4e2a641a5015b825a3ad",
+  "sourceHashes": [
+    "04fbf708b94c843b17f962f475617ff7d0535b0bc64a8da768e11d03fde12de9",
+    "1c91034cda5a3cd11213602e504635b86ea296c38af9d5929c6acefba5866c5e"
+  ],
+  "coordinateConvention": "CAD X=Three X, Y=-Three Z, Z=Three Y; IFC/DXF metres, FCStd internal millimetres.",
+  "cadToNative": "E=E0+cos(theta)*x-sin(theta)*y; N=N0+sin(theta)*x+cos(theta)*y; H=H0+z",
+  "frame": {
+    "status": "PROVISIONAL_DIAGNOSTIC_ONLY",
+    "approved_for_model": false,
+    "horizontal_crs": "EPSG:6340 NAD83(2011) / UTM zone 11N",
+    "vertical_reference": "EPT Z presumed unchanged NAVD88/GEOID18 from original project; native check recorded separately.",
+    "horizontal_method": "Center and major axis of minimum rotated rectangle of county courtyard OBJECTID 1282840. 2008 stereo-derived boundary; correspondence to current chosen model origin is unverified.",
+    "vertical_method": "Median usable first-return Z in west half of local field-interior box (x \u221235 to 0 m; north \u221212 to 12 m). East half withheld. These field returns are class 1, not class 2. No height-based rejection.",
+    "origin_epsg6340_m": [
+      381085.6439885952,
+      3764460.6524837716
+    ],
+    "origin_lon_lat_approx": [
+      -118.2878499592606,
+      34.01404248464797
+    ],
+    "grid_rotation_radians": -0.012437652158637362,
+    "grid_rotation_degrees": -0.7126249757416987,
+    "grid_rotation_is_true_bearing": false,
+    "field_reference_z_m": 42.549999999999955,
+    "horizontal_transform_operation": "Inverse of Popular Visualisation Pseudo-Mercator + Inverse of NAD83(2011) to WGS 84 (1) + UTM zone 11N",
+    "horizontal_transform_nominal_accuracy_m": 2.0,
+    "datum_limit": "PROJ operation reports 2 m nominal accuracy for EPT/WGS84 to NAD83(2011). This is not site-measured uncertainty. No vertical coordinate transformation performed.",
+    "scale": 1,
+    "threejs_to_utm_matrix_row_major": [
+      [
+        0.9999226534014937,
+        0,
+        -0.012437331486954525,
+        381085.6439885952
+      ],
+      [
+        -0.012437331486954525,
+        0,
+        -0.9999226534014937,
+        3764460.6524837716
+      ],
+      [
+        0,
+        1,
+        0,
+        42.549999999999955
+      ],
+      [
+        0,
+        0,
+        0,
+        1
+      ]
+    ],
+    "cad_to_utm": "E=E0+cos(theta)*x-sin(theta)*y; N=N0+sin(theta)*x+cos(theta)*y; H=H0+z",
+    "uncertainty": {
+      "horizontal_m": null,
+      "vertical_registration_m": null,
+      "model_origin_correspondence_m": null
+    },
+    "required_control": "Current surveyed field corners/centerline, perimeter points and a NAVD88 benchmark, with withheld controls. No accepted external site control available.",
+    "usage": "Reversible display transform of native measurements. Correspondence to the schematic reference reconstruction remains provisional."
+  },
+  "ifcAndFreeCAD": {
+    "gridSpacingM": 1,
+    "triangles": 422060,
+    "vertices": 237634,
+    "closed": false,
+    "sameTrianglesAsViewer": true,
+    "reopenChecks": true,
+    "allReopenedFacetCoordinatesChecked": true,
+    "cadDerivedGLB": "coliseum-observed-0.3.0.glb"
+  },
+  "dxf": {
+    "gridSpacingM": 4,
+    "triangles": 17976,
+    "underlying1mSupportRequired": true,
+    "reopenAudit": true,
+    "lodDifferenceAgainst1mGrid": {
+      "rmseM": 0.1626451585409038,
+      "p95AbsoluteM": 0.28750000000000003,
+      "maxAbsoluteM": 2.15
+    },
+    "purpose": "Coarse drawing exchange and inspection only; use 1m IFC/FCStd/GLB for source surface detail."
+  },
+  "physicalAcceptance": "NOT_VALIDATED",
+  "limitations": [
+    "2.5D visible surface includes seat/fixture/vegetation tops and roofs; vertical walls and multi-level interiors are incomplete.",
+    "Missing or discontinuous triangles remain holes; exterior ground and interior bowl preview masks do not certify traversability.",
+    "Published field/bowl boundary definitions remain unresolved; original reference dimensions are preserved.",
+    "Source density, 1m resampling and correlated held-out returns do not establish SR-3D-10 compliance.",
+    "County 2008 roof/courtyard and municipal inventory overlays are historical context, not current footprints or accessible routes."
+  ],
+  "artifacts": {
+    "coliseum-observed-0.3.0.FCStd": {
+      "bytes": 5175958,
+      "sha256": "b752258b7de666120e06e041b81993f6b3f67a101bb6ffa10bc84ba7757107ad"
+    },
+    "coliseum-observed-0.3.0.glb": {
+      "bytes": 10769292,
+      "sha256": "8804b30c77e7abb4bd294e6b98397494a5d2dc98307d93a69dc043a3b37a8554"
+    },
+    "coliseum-observed-0.3.0.ifc": {
+      "bytes": 13802524,
+      "sha256": "f352f163940db5ec392fe4db545dbfd2d8e3adeef2c7c22586a4730d00634f41"
+    },
+    "coliseum-observed-4m-0.3.0.dxf": {
+      "bytes": 3699441,
+      "sha256": "e3e160c81ab1f24b433a40992b339bf78ff48238464b1744626f3b9886b6b79d"
+    }
+  }
+}

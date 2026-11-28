@@ -22,8 +22,9 @@
     <button data-mode="first" aria-pressed="true">First-person</button>
     <button data-mode="map" aria-pressed="false" aria-label="Third-person: overhead orthographic map">Overhead map</button>
   </nav>
+  <div class="geometry-control"><label for="geometry-select">Geometry</label><select id="geometry-select"><option value="native">LiDAR surfaces</option><option value="reference">Reference reconstruction</option></select><span id="geometry-status" role="status">Loading source surfaces…</span></div>
   <div class="location-caption"><span id="location-name">On the field</span><span id="location-detail">Explore the Coliseum</span></div>
-  <div class="compass" aria-label="North"><span>N</span><div id="compass-needle"></div></div>
+  <div class="compass" aria-label="Provisional local north"><span>N*</span><div id="compass-needle"></div></div>
   <div id="map-hotspots" aria-label="Jump to a place"></div>
   <div id="position-pin" hidden aria-label="Your exploration position"><span></span></div>
   <div id="selected-pin" hidden aria-hidden="true"></div>
@@ -64,11 +65,13 @@
   <dialog id="help-dialog" class="sheet">
     <div class="dialog-heading"><div><span class="eyebrow">COLISEUM · MVP 0.3</span><h2>Find your way around.</h2></div><button data-close="help-dialog" class="round-button" aria-label="Close information">×</button></div>
     <p><strong>First-person:</strong> move with your left thumb on the joystick. Swipe anywhere on the scene with your right thumb to look around. Choose Fast to cover more ground. Desktop also supports WASD and Shift.</p>
-    <p><strong>Overhead map:</strong> drag to pan and pinch to zoom. Tap a named place to jump there, or tap a walking surface and choose Explore here. The map is orthographic and north-up.</p>
-    <p><strong>0.3 GIS evidence:</strong> GIS ON overlays 10 source road centerline segments and 20 historic curb-ramp inventory points. They are provisionally placed and do not establish accessible routes, grades, or physical building geometry.</p><p>Use Places to jump between the field, stands, peristyle, grounds and tower terraces. Modeled stair connections link the east field and plaza, and exterior grounds with the upper rim.</p>
-    <details class="model-notes"><summary>About this model</summary><p>The model uses published dimensions and estimated details. The stadium shell is still based on the 0.2 generator. GIS evidence is horizontally approximate and vertically displayed at a schematic street reference. Real-world route usability and any physical tolerance remain unverified. Temporary LA28 installations and detailed interiors are outside this version.</p></details>
-    <div class="dialog-links"><button id="export-model">Download base GLB (0.2)</button><a href="./data/geospatial-evidence.json?v=0.3.0" download>GIS evidence JSON</a><a href="https://github.com/watsoncsulahack/azure-la28/tree/feature/coliseum-mvp-0.3.0-evidence-overlay/apps/coliseum-mvp">Source code</a><a href="./data/venue.json?v=0.3.0" download>Model inputs</a><a href="./data/manifest.json?v=0.3.0" download>Evidence manifest</a><a href="./data/validation.json?v=0.3.0" download>Validation report</a></div>
-    <div class="settings"><label><input type="checkbox" id="seats-toggle" checked> Show seating</label><label><input type="checkbox" id="labels-toggle" checked> Show map places</label><label><input type="checkbox" id="gis-toggle" checked> GIS observations (provisional)</label></div>
+    <p><strong>Overhead map:</strong> drag to pan and pinch to zoom. Tap a named place to jump there, or tap a walking surface and choose Explore here. The map is orthographic, oriented to the provisional local frame.</p>
+    <p><strong>LiDAR surfaces:</strong> the default view uses the USGS 2023–2024 survey. The 1 m surface shows visible field, bowl, roof and terrain observations. Holes mark missing or discontinuous support. Colors identify approximate analysis zones.</p>
+    <p>First-person follows supported surfaces for inspection. Seats, fixtures and vegetation may affect the scan. It does not establish walking surfaces or accessible routes. Tower interiors are unavailable in this view.</p>
+    <p><strong>Reference reconstruction:</strong> switch Geometry to inspect the earlier architectural model, estimated seats, stairs and tower levels. Its published dimension controls remain unchanged.</p>
+    <details class="model-notes"><summary>Evidence and limitations</summary><p>Alignment to the reference model remains provisional. The map uses the candidate frame, not a surveyed true-north alignment. Hidden floors, vertical walls and underpasses are incomplete. The historical GIS overlay contains 10 road centerlines, 20 ramp records and a 2008 bounds rectangle; it does not describe current pedestrian routes. The 0.30 m physical target remains unvalidated.</p></details>
+    <div class="dialog-links"><button id="export-model">Download LiDAR surface GLB (0.3)</button><a href="./data/geospatial-evidence.json?v=0.3.0" download>GIS evidence JSON</a><a href="https://github.com/watsoncsulahack/azure-la28/tree/feature/coliseum-mvp-0.3.0-evidence-overlay/apps/coliseum-mvp">Source code</a><a href="./data/venue.json?v=0.3.0" download>Model inputs</a><a href="./data/manifest.json?v=0.3.0" download>Evidence manifest</a><a href="./data/native-surface.json" download>LiDAR source and coverage</a><a href="./data/validation.json?v=0.3.0" download>Validation report</a></div>
+    <div class="settings"><label><input type="checkbox" id="scan-toggle"> Show sampled scan points (LiDAR)</label><label><input type="checkbox" id="seats-toggle" checked> Show estimated seating (reference)</label><label><input type="checkbox" id="labels-toggle" checked> Show map places</label><label><input type="checkbox" id="gis-toggle" checked> GIS observations (provisional)</label></div>
   </dialog>
 </main>
 <script type="module" src="./app.js?v=0.3.0"></script>

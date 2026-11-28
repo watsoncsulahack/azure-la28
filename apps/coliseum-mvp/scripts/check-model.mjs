@@ -5,7 +5,7 @@ import * as THREE from '../dist/vendor/three.module.js';
 import {moveAgent} from '../dist/navigation.js';
 
 const spec=JSON.parse(await readFile(new URL('../dist/data/venue.json',import.meta.url)));
-const model=buildVenue(spec);
+const model=buildVenue(spec,{mode:'reference'});
 const report=checkModel(model);
 assert.equal(report.physicalAcceptance.status,'NOT_VALIDATED');
 assert.equal(report.physicalAcceptance.targetStatus,'provisional engineering target');
@@ -50,6 +50,6 @@ const edgeTest={...model,walkables:[model.components.field.getObjectByName('foot
 moveAgent(edgeTest,edgeVisitor,.8,0);assert(edgeVisitor.x===edgeX,'Walking must not step into unsupported space');
 report.geometryChecks={finiteMeshes:true,uniqueComponentIds:true,sevenTowerLevels:true,openCentralArch:true,solidArchPier:true,fieldAndBowlSurfaces:true,triangles,visualSeatInstances:model.seatCount};
 report.navigationChecks={axisMovement:true,diagonalMovement:true,solidObstacle:true,unsupportedEdge:true};
-report.browserVerification='Not run: the managed browser-control tool is unavailable in this chat.';
-await writeFile(new URL('../dist/data/validation.json',import.meta.url),JSON.stringify(report,null,2)+'\n');
+report.browserVerification='See browser-validation.json for current headless desktop/mobile rendering and control checks. Physical phones remain unverified.';
+await writeFile(new URL('../dist/data/reference-validation.json',import.meta.url),JSON.stringify(report,null,2)+'\n');
 console.log(JSON.stringify({checks:report.checks.length,passed:report.checks.filter(c=>c.pass).length,maxSourceConsistencyErrorM:Math.max(...report.checks.map(c=>c.error)),geometry:report.geometryChecks,physicalAccuracy:report.physicalAccuracy},null,2));

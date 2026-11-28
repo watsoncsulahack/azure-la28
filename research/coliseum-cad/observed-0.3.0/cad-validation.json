@@ -1,0 +1,17 @@
+{
+  "artifactChecksums": true,
+  "sourceMetadataChecksum": true,
+  "cadGLBReimport": true,
+  "nativeFrameRetained": true,
+  "fullResolutionTriangleCount": 422060,
+  "cadToGLBMetreScaleAndAxisMapping": true,
+  "freeCADFacetCoordinatesChecked": true,
+  "ifcAndFreeCADReopenChecks": true,
+  "dxfReopenAudit": true,
+  "dxfSimplificationM": {
+    "rmseM": 0.1626451585409038,
+    "p95AbsoluteM": 0.28750000000000003,
+    "maxAbsoluteM": 2.15
+  },
+  "physicalAcceptance": "NOT_VALIDATED"
+}

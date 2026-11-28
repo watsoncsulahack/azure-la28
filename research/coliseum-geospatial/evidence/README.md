@@ -56,3 +56,7 @@ npm --prefix apps/coliseum-mvp run check:evidence
 - [USGS terrain tile catalog](https://www.sciencebase.gov/catalog/item/689bf41fd4be0276bfcb20af): current 1 m tile. Its bytes/header were inspected, not merely discovered.
 
 No dataset here proves pedestrian connectivity, ramp compliance, doorway clearance or present-day event access.
+
+## MVP 0.3 native surface integration (2026-11-28)
+
+The [updated MVP](../../../apps/coliseum-mvp/README.md) now uses the complete native files committed on main. `build-native-surfaces.py` rebuilds the default visible-surface mesh directly from both original LAZ tiles; it does not require the ignored NPZ cache. This supersedes the earlier statement that the candidate transform is not used in the game/CAD: its reversible matrix now defines a display frame for native observations, while its correspondence to the reference reconstruction remains provisional and physically unapproved. The archived diagnostic reports retain their original scope. The county geometry remains historical context and the DEM is not used to set field elevation.

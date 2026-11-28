@@ -3,8 +3,8 @@
   "manifest": {
     "schemaVersion": "0.3.0",
     "revision": "0.3.0",
-    "surveyVintage": "2023-2024",
-    "stage": "EVIDENCE_OVERLAY_ONLY",
+    "surveyVintage": "Municipal records include 2017 ramp creation dates; county stadium rectangle 2008. Not the LiDAR survey vintage.",
+    "stage": "OPTIONAL_HISTORICAL_GIS_CONTEXT",
     "geoAlignmentStatus": "PROVISIONAL_DIAGNOSTIC_ONLY",
     "approvedForPhysicalNavigation": false,
     "approvedForGeometryFitting": false,
@@ -13,7 +13,7 @@
       "registrationSource": "candidate-registration.json",
       "horizontalEPSG": "6340",
       "verticalEPSG": "5703",
-      "method": "First order local tangent approximation to NAD83(2011)/UTM Zone 11N at candidate origin. Orientation from courtyard MRR of 2008. GIS overlay dimensions/placement NOT independently accepted.",
+      "method": "pyproj EPSG:4326 to EPSG:6340, followed by inverse reversible candidate frame. GIS vertical positions remain nominal display offsets.",
       "originUTM": [
         381085.6439885952,
         3764460.6524837716
@@ -24,13 +24,8 @@
         -118.2878499592606,
         34.01404248464797
       ],
-      "affineMPerDegree": {
-        "dE_dlon": 92341.43317444249,
-        "dN_dlon": -1161.2636037170887,
-        "dE_dlat": 1394.5169164799152,
-        "dN_dlat": 110888.83779011665
-      },
-      "maxValidatedPositionErrorM": null
+      "maxValidatedPositionErrorM": null,
+      "horizontalOperationNominalAccuracyM": 2.0
     },
     "provenance": {
       "sourcePaths": [
@@ -49,8 +44,12 @@
       },
       "stadiumBuildingVintage": "2008",
       "lidarDataset": "CA_LosAngeles_1_B23",
-      "nativeTilesAcquired": "previous session local raw cache, absent from GitHub",
-      "lidarCroppedNativePointCount": 8111643
+      "nativeTilesAcquired": "Both complete native LAZ tiles committed on main; native-surface.json documents separately generated observations.",
+      "lidarCroppedNativePointCount": 8111643,
+      "sourceSHA256": {
+        "research/coliseum-geospatial/data/curb_ramps_aoi.geojson": "8cbb535864c9ae2a7098af2849e1a2195672fd24aad42b7e6f133e2df90a941d",
+        "research/coliseum-geospatial/data/street_segments_aoi.geojson": "a1c196c1913913049ca99fdd3f38e03b0873a3eeadba0de9c7636b6012977ae5"
+      }
     },
     "numerics": {
       "projectedStadiumPolygonAreaM2": 48242.70083991487,
@@ -63,14 +62,15 @@
       "Curb ramp records were created in 2017 and are not inspected real-time access observations.",
       "The reference origin/bearing is based on a 2008 county courtyard and is not surveyed control.",
       "LiDAR DEM at field position is about 11.25 m above direct field returns; do not elevate field to DEM.",
-      "LiDAR data are not embedded in this bundle; no LiDAR-based reshaping of stadium shell occurs.",
-      "Base model 0.2.0 shell, stair geometry and routes are schematic; physical accuracy target remains unverified."
+      "Base model 0.2.0 shell, stair geometry and routes are schematic; physical accuracy target remains unverified.",
+      "Native visible surfaces are a separate representation. This optional historical GIS context adds no navigation geometry."
     ],
     "records": {
       "streetSegments": 10,
       "curbRamps": 20,
       "legacyStadiumBoundingRectangles": 1
-    }
+    },
+    "generator": "scripts/build-gis-overlay.py"
   },
   "streetSegments": [
     {
@@ -79,23 +79,23 @@
       "venue": "LA MEMORIAL COLISEUM",
       "surface": "Asphalt",
       "claimedWidthRaw": 74,
+      "sourceGeometryType": "LineString",
       "localPaths": [
         [
           [
-            471.411,
-            321.105
+            471.427,
+            321.092
           ],
           [
-            126.861,
-            324.518
+            126.865,
+            324.517
           ],
           [
-            56.39,
-            328.898
+            56.392,
+            328.897
           ]
         ]
-      ],
-      "sourceGeometryType": "LineString"
+      ]
     },
     {
       "sourceId": 541,
@@ -103,19 +103,19 @@
       "venue": "LA MEMORIAL COLISEUM",
       "surface": "Asphalt",
       "claimedWidthRaw": 74,
+      "sourceGeometryType": "LineString",
       "localPaths": [
         [
           [
-            56.39,
-            328.898
+            56.392,
+            328.897
           ],
           [
-            -209.543,
-            345.209
+            -209.55,
+            345.207
           ]
         ]
-      ],
-      "sourceGeometryType": "LineString"
+      ]
     },
     {
       "sourceId": 585,
@@ -123,27 +123,27 @@
       "venue": "LA MEMORIAL COLISEUM",
       "surface": "Asphalt",
       "claimedWidthRaw": 72,
+      "sourceGeometryType": "LineString",
       "localPaths": [
         [
           [
-            -209.543,
-            345.209
+            -209.55,
+            345.207
           ],
           [
-            -275.055,
-            349.283
+            -275.065,
+            349.279
           ],
           [
-            -289.1,
-            349.842
+            -289.111,
+            349.838
           ],
           [
-            -341.845,
-            351.943
+            -341.858,
+            351.937
           ]
         ]
-      ],
-      "sourceGeometryType": "LineString"
+      ]
     },
     {
       "sourceId": 989,
@@ -151,19 +151,19 @@
       "venue": "LA MEMORIAL COLISEUM",
       "surface": "Asphalt",
       "claimedWidthRaw": 56,
+      "sourceGeometryType": "LineString",
       "localPaths": [
         [
           [
-            56.39,
-            328.898
+            56.392,
+            328.897
           ],
           [
-            56.615,
+            56.617,
             389.375
           ]
         ]
-      ],
-      "sourceGeometryType": "LineString"
+      ]
     },
     {
       "sourceId": 1185,
@@ -171,19 +171,19 @@
       "venue": "LA MEMORIAL COLISEUM",
       "surface": "Asphalt",
       "claimedWidthRaw": 56,
+      "sourceGeometryType": "LineString",
       "localPaths": [
         [
           [
             -341.639,
-            -9.739
+            -9.745
           ],
           [
-            -341.693,
-            90.822
+            -341.697,
+            90.816
           ]
         ]
-      ],
-      "sourceGeometryType": "LineString"
+      ]
     },
     {
       "sourceId": 1163,
@@ -191,19 +191,19 @@
       "venue": "LA MEMORIAL COLISEUM",
       "surface": "Asphalt",
       "claimedWidthRaw": 56,
+      "sourceGeometryType": "LineString",
       "localPaths": [
         [
           [
-            -341.477,
-            -309.136
+            -341.466,
+            -309.143
           ],
           [
-            -341.558,
-            -160.093
+            -341.552,
+            -160.1
           ]
         ]
-      ],
-      "sourceGeometryType": "LineString"
+      ]
     },
     {
       "sourceId": 1146,
@@ -211,19 +211,19 @@
       "venue": "LA MEMORIAL COLISEUM",
       "surface": "Asphalt",
       "claimedWidthRaw": 56,
+      "sourceGeometryType": "LineString",
       "localPaths": [
         [
           [
-            -341.414,
-            -456.827
+            -341.397,
+            -456.834
           ],
           [
-            -341.477,
-            -309.136
+            -341.466,
+            -309.143
           ]
         ]
-      ],
-      "sourceGeometryType": "LineString"
+      ]
     },
     {
       "sourceId": 1260,
@@ -231,23 +231,23 @@
       "venue": "LA MEMORIAL COLISEUM",
       "surface": "Asphalt",
       "claimedWidthRaw": 56,
+      "sourceGeometryType": "LineString",
       "localPaths": [
         [
           [
-            -341.693,
-            90.822
+            -341.697,
+            90.816
           ],
           [
-            -341.77,
-            155.973
+            -341.776,
+            155.967
           ],
           [
-            -341.795,
-            216.584
+            -341.803,
+            216.578
           ]
         ]
-      ],
-      "sourceGeometryType": "LineString"
+      ]
     },
     {
       "sourceId": 1242,
@@ -255,19 +255,19 @@
       "venue": "LA MEMORIAL COLISEUM",
       "surface": "Asphalt",
       "claimedWidthRaw": 56,
+      "sourceGeometryType": "LineString",
       "localPaths": [
         [
           [
-            -341.558,
-            -160.093
+            -341.552,
+            -160.1
           ],
           [
             -341.639,
-            -9.739
+            -9.745
           ]
         ]
-      ],
-      "sourceGeometryType": "LineString"
+      ]
     },
     {
       "sourceId": 1213,
@@ -275,23 +275,23 @@
       "venue": "LA MEMORIAL COLISEUM",
       "surface": "Asphalt",
       "claimedWidthRaw": 56,
+      "sourceGeometryType": "LineString",
       "localPaths": [
         [
           [
-            -341.795,
-            216.584
+            -341.803,
+            216.578
           ],
           [
-            -341.845,
-            342.803
+            -341.858,
+            342.797
           ],
           [
-            -341.845,
-            351.943
+            -341.858,
+            351.937
           ]
         ]
-      ],
-      "sourceGeometryType": "LineString"
+      ]
     }
   ],
   "curbRamps": [
@@ -304,7 +304,7 @@
         34.0109441477231
       ],
       "localXZ": [
-        44.261,
+        44.263,
         343.604
       ]
     },
@@ -317,8 +317,8 @@
         34.0109559859529
       ],
       "localXZ": [
-        69.471,
-        342.295
+        69.474,
+        342.294
       ]
     },
     {
@@ -330,8 +330,8 @@
         34.0109889324303
       ],
       "localXZ": [
-        -331.175,
-        338.586
+        -331.187,
+        338.581
       ]
     },
     {
@@ -343,8 +343,8 @@
         34.0110553516488
       ],
       "localXZ": [
-        -201.145,
-        331.238
+        -201.152,
+        331.236
       ]
     },
     {
@@ -356,8 +356,8 @@
         34.0110466526118
       ],
       "localXZ": [
-        -220.622,
-        332.2
+        -220.63,
+        332.198
       ]
     },
     {
@@ -369,8 +369,8 @@
         34.0110331898279
       ],
       "localXZ": [
-        -354.906,
-        333.675
+        -354.919,
+        333.668
       ]
     },
     {
@@ -382,7 +382,7 @@
         34.011198305968
       ],
       "localXZ": [
-        44.767,
+        44.769,
         315.419
       ]
     },
@@ -395,7 +395,7 @@
         34.0112178082743
       ],
       "localXZ": [
-        67.881,
+        67.884,
         313.259
       ]
     },
@@ -408,8 +408,8 @@
         34.0119856108657
       ],
       "localXZ": [
-        -354.829,
-        228.054
+        -354.838,
+        228.047
       ]
     },
     {
@@ -421,8 +421,8 @@
         34.0121963202305
       ],
       "localXZ": [
-        -354.792,
-        204.686
+        -354.8,
+        204.68
       ]
     },
     {
@@ -434,8 +434,8 @@
         34.013132646788
       ],
       "localXZ": [
-        -356.511,
-        100.85
+        -356.515,
+        100.843
       ]
     },
     {
@@ -447,8 +447,8 @@
         34.0133018997298
       ],
       "localXZ": [
-        -353.746,
-        82.08
+        -353.75,
+        82.074
       ]
     },
     {
@@ -461,7 +461,7 @@
       ],
       "localXZ": [
         -353.367,
-        -1.95
+        -1.957
       ]
     },
     {
@@ -473,8 +473,8 @@
         34.0142245306396
       ],
       "localXZ": [
-        -354.692,
-        -20.237
+        -354.691,
+        -20.244
       ]
     },
     {
@@ -486,8 +486,8 @@
         34.015361354103
       ],
       "localXZ": [
-        -330.615,
-        -146.305
+        -330.61,
+        -146.311
       ]
     },
     {
@@ -499,8 +499,8 @@
         34.0154067927405
       ],
       "localXZ": [
-        -354.335,
-        -151.347
+        -354.33,
+        -151.354
       ]
     },
     {
@@ -512,8 +512,8 @@
         34.0155013431793
       ],
       "localXZ": [
-        -329.18,
-        -161.829
+        -329.174,
+        -161.835
       ]
     },
     {
@@ -525,8 +525,8 @@
         34.015577802352
       ],
       "localXZ": [
-        -354.193,
-        -170.312
+        -354.186,
+        -170.319
       ]
     },
     {
@@ -538,8 +538,8 @@
         34.0169033315665
       ],
       "localXZ": [
-        -354.014,
-        -317.31
+        -354.002,
+        -317.317
       ]
     },
     {
@@ -551,8 +551,8 @@
         34.016765655785
       ],
       "localXZ": [
-        -353.967,
-        -302.042
+        -353.955,
+        -302.049
       ]
     }
   ],

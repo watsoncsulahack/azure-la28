@@ -1,0 +1,21 @@
+{
+  "status": "BYTE_IDENTICAL_REBUILD",
+  "method": "Re-decoded both complete checked-in LAZ files, verified their original SHA-256 values, regenerated every native surface/scan/validation asset and metadata, and compared all output hashes. No NPZ cache used.",
+  "decodedSourceRecords": 29118711,
+  "assets": {
+    "native-flags.u8": "d6c5f0ceb36ff1e71890afa1be00e7a604825d531343f0f90e2a2fe6c88568ac",
+    "native-heights.i16": "f2bc946ab4fd52a683021aab2b320e0931ec05753ac6c5d142155c89bb0bead3",
+    "native-scan.f32": "38fce4aa486311d21fedf27e9b696708372003804597377d1e20e75f815f3ba2",
+    "native-support.u8": "ab2d5f9da1f1aefaff63f80014f97f888fc47e218b61cd025a50036884229a61",
+    "native-surface.json": "50db43389d9b8305916e5cc6f8fe0573b9b97891805d4e2a641a5015b825a3ad",
+    "native-withheld.f32": "5b29dc7b8930506c7fbbd8f71a7b266363743d8a1504d70264786e3521cb4fc6"
+  },
+  "python": "3.12.14",
+  "packages": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "laspy": "2.7.0",
+    "lazrs": "0.8.2"
+  },
+  "physicalAcceptance": "NOT_VALIDATED"
+}

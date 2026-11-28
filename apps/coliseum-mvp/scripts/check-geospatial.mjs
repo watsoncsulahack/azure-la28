@@ -6,7 +6,7 @@ const geo=JSON.parse(await readFile(new URL('data/geospatial-evidence.json',root
 const venue=JSON.parse(await readFile(new URL('data/venue.json',root)));
 assert.equal(venue.revision,'0.3.0');
 assert.equal(venue.baseGeometryVersion,'0.2.0');
-assert.equal(venue.evidenceOverlay.geometryReshapedFromLidar,false);
+assert.equal(venue.evidenceOverlay.geometryReshapedFromLidar,true);
 assert.equal(geo.schemaVersion,'0.3.0');
 assert.equal(geo.streetSegments.length,10);
 assert.equal(geo.curbRamps.length,20);
@@ -27,4 +27,4 @@ assert.equal(overlay.navMeshesAdded,0);
 assert.equal(overlay.group.children.length,31);
 assert(overlay.group.children.every(x=>x.userData?.navigable!==true && x.userData?.passable!==true));
 console.log(JSON.stringify({revision:'0.3.0',roadCenterlines:overlay.streets,curbRampRecords:overlay.curbRamps,
- historicalOutlineBounds:1,addedNavigationSurfaces:0,baseGeometryChanged:false,passes:true}));
+ historicalOutlineBounds:1,addedNavigationSurfaces:0,referenceGeometryChanged:false,passes:true}));

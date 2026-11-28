@@ -1,0 +1,14 @@
+{
+  "browser": "156.0.8078.79",
+  "environment": "Headless Chromium, software WebGL; no physical-phone or hardware performance acceptance.",
+  "checks": {
+    "nativeDefaultAndHonestStatus": true,
+    "nativeKeyboardMovement": true,
+    "mapZoomPersistsAcrossUnrelatedControls": true,
+    "nativeBookmarksAndLayerControls": true,
+    "representationSwitchAndCurrentDownloads": true,
+    "mobileTwoContactMoveAndLookPortraitLandscape": true,
+    "optionalGISFailureAndCorruptNativeFallback": true
+  },
+  "passed": true
+}

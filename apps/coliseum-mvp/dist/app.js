@@ -6,6 +6,7 @@ import {attachJoystick} from './joystick.js?v=0.3.0';
 import {createMapCamera,resizeMapCamera} from './cameras.js?v=0.3.0';
 import {attachLookControls} from './touch-look.js?v=0.3.0';
 import {buildEvidenceOverlay} from './geospatial-overlay.js?v=0.3.0';
+import {loadNativeSurface} from './native-surface.js';
 
 const $=s=>document.querySelector(s);
 let toastTimer;
@@ -31,10 +32,16 @@ async function main(){
   mapControls.minZoom=.45;mapControls.maxZoom=12;mapControls.zoomSpeed=1.2;
   mapControls.touches.ONE=THREE.TOUCH.PAN;mapControls.touches.TWO=THREE.TOUCH.DOLLY_PAN;
   mapControls.mouseButtons.LEFT=THREE.MOUSE.PAN;mapControls.mouseButtons.MIDDLE=THREE.MOUSE.DOLLY;mapControls.mouseButtons.RIGHT=THREE.MOUSE.PAN;
-  const model=buildVenue(spec);scene.add(model.root);
+  let nativeData=null,nativeError=null;
+  try{nativeData=await loadNativeSurface();}catch(error){nativeError=error;console.warn(error);}
+  let geometryMode=nativeData?'native':'reference';
+  const models={};
+  function getModel(kind){return models[kind]??=buildVenue(spec,{mode:kind,nativeData,includeScan:true});}
+  let model=getModel(geometryMode);scene.add(model.root);
   // GIS evidence is a visual-only layer. It is intentionally excluded from walkables/colliders.
-  const evidence=await fetch('./data/geospatial-evidence.json?v=0.3.0').then(r=>{if(!r.ok)throw Error('Geospatial evidence not available');return r.json();});
-  const overlay=buildEvidenceOverlay(spec,evidence);
+  let evidence=null;
+  try{const r=await fetch('./data/geospatial-evidence.json?v=0.3.0');if(!r.ok)throw Error('GIS unavailable');evidence=await r.json();}catch(error){console.warn(error);}
+  const overlay=evidence?buildEvidenceOverlay(spec,evidence):{group:new THREE.Group(),streets:0,curbRamps:0};
   scene.add(overlay.group);
   overlay.group.visible=true;
   scene.add(new THREE.HemisphereLight('#eaf4ff','#8a8779',2.4));
@@ -65,7 +72,7 @@ async function main(){
     mapControls.enableDamping=damping;
     $('#grounds-view').textContent=grounds?'Venue':'Grounds';
     $('#location-name').textContent=grounds?'Surrounding grounds':'The Coliseum';
-    $('#location-detail').textContent='Overhead orthographic map · north up';
+    $('#location-detail').textContent=geometryMode==='native'?'Observed surfaces · gaps are unobserved · provisional north':'Reference reconstruction · schematic north';
   }
   function resize(){
     const w=viewport.clientWidth,h=viewport.clientHeight;eyeCamera.aspect=w/h;eyeCamera.updateProjectionMatrix();
@@ -79,7 +86,7 @@ async function main(){
   }
   function setMode(next){
     clearInput();mode=next;mapControls.enabled=mode==='map';$('#app').dataset.mode=mode;
-    document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
+    document.querySelectorAll('button[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
     for(const id of ['walk-controls','look-hint','crosshair','speed-button','desktop-hint'])$('#'+id).hidden=mode==='map';
     for(const id of ['map-hint','map-zoom','grounds-view'])$('#'+id).hidden=mode!=='map';
     $('#map-hotspots').hidden=mode!=='map';$('#position-pin').hidden=mode!=='map';
@@ -90,10 +97,16 @@ async function main(){
   }
   function teleport(key){
     const d=places[key];if(!d)return;
-    const y=findSurface(model,d.pos[0],d.pos[2],d.pos[1]);
-    if(y===null){toast('This location has no modeled walking surface.');return;}
-    player.set(d.pos[0],y,d.pos[2]);yaw=d.yaw;pitch=d.pitch;visualY=y;
-    setMode('first');$('#location-name').textContent=d.name;$('#location-detail').textContent=d.detail;
+    let x=d.pos[0],z=d.pos[2],y=findSurface(model,x,z,d.pos[1]);
+    // A named place is an inspection bookmark, not a surveyed location/route.
+    if(y===null&&geometryMode==='native')search:for(let radius=1;radius<=8;radius++)for(let dx=-radius;dx<=radius;dx++)for(let dz=-radius;dz<=radius;dz++){
+      if(Math.max(Math.abs(dx),Math.abs(dz))!==radius)continue;
+      const candidate=findSurface(model,x+dx,z+dz,d.pos[1]);
+      if(candidate!==null){x+=dx;z+=dz;y=candidate;break search;}
+    }
+    if(y===null){toast('No supported exploration surface here. Inspect it in the overhead map.');return;}
+    player.set(x,y,z);yaw=d.yaw;pitch=d.pitch;visualY=y;
+    setMode('first');$('#location-name').textContent=d.name;$('#location-detail').textContent=geometryMode==='native'?'Observed surface preview · not a verified walking route':d.detail;
     $('#places-dialog').close();viewport.focus({preventScroll:true});
   }
   const hotspotDefinitions=[['field','Field',[0,0,0]],['upper','North stands',[0,30,-95]],['peristyle','Peristyle',[145,p.streetHeight,0]],['grounds','Grounds',[0,p.streetHeight,-175]]];
@@ -101,7 +114,7 @@ async function main(){
     const node=document.createElement('button');node.className='map-place';node.textContent=label;node.setAttribute('aria-label','Explore '+label);node.addEventListener('click',()=>teleport(key));$('#map-hotspots').append(node);return{node,position:new THREE.Vector3(...pos)};
   });
   document.querySelectorAll('[data-place]').forEach(b=>b.addEventListener('click',()=>teleport(b.dataset.place)));
-  document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{setMode(b.dataset.mode);viewport.focus({preventScroll:true});}));
+  document.querySelectorAll('button[data-mode]').forEach(b=>b.addEventListener('click',()=>{setMode(b.dataset.mode);viewport.focus({preventScroll:true});}));
   $('#speed-button').addEventListener('click',()=>{
     fast=!fast;$('#speed-label').textContent=fast?'Fast':'Explore';$('#speed-button').setAttribute('aria-pressed',String(fast));
     $('#speed-button').setAttribute('aria-label',`Movement speed ${fast?'fast':'explore'}. Switch to ${fast?'explore':'fast'}.`);
@@ -117,6 +130,30 @@ async function main(){
     dialog.addEventListener('click',e=>{if(e.target!==dialog)return;const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();});
     dialog.addEventListener('close',()=>viewport.focus({preventScroll:true}));
   }
+  function updateGeometryUI(){
+    $('#geometry-select').value=geometryMode;
+    $('#geometry-status').textContent=geometryMode==='native'?'LiDAR · 1 m visible surfaces · gaps retained':nativeError?'Reference only · LiDAR failed to load':'Reference · estimated architectural geometry';
+    $('#geometry-status').dataset.state=geometryMode;
+    $('#seats-toggle').disabled=geometryMode==='native';
+    $('#scan-toggle').disabled=geometryMode!=='native';
+    $('.tower-places').hidden=geometryMode==='native';
+    $('#export-model').textContent=geometryMode==='native'?'Download LiDAR surface GLB (0.3)':'Download reference GLB (0.3)';
+    document.querySelectorAll('[data-place] small').forEach(node=>{
+      node.dataset.referenceText??=node.textContent;
+      node.textContent=geometryMode==='native'?'Inspect supported surface nearby':node.dataset.referenceText;
+    });
+  }
+  $('#geometry-select').addEventListener('change',e=>{
+    if(e.target.value==='native'&&!nativeData){updateGeometryUI();toast('LiDAR assets could not load. Reload to retry.');return;}
+    clearInput();scene.remove(model.root);geometryMode=e.target.value;model=getModel(geometryMode);scene.add(model.root);
+    if(model.scan)model.scan.visible=$('#scan-toggle').checked;
+    model.components.seats.visible=$('#seats-toggle').checked;
+    renderer.shadowMap.needsUpdate=true;updateGeometryUI();
+    const wasMap=mode==='map';teleport('field');if(wasMap)setMode('map');
+  });
+  $('#scan-toggle').addEventListener('change',e=>{if(model.scan)model.scan.visible=e.target.checked;});
+  updateGeometryUI();
+  if(!evidence){$('#gis-toggle').disabled=true;$('#gis-toggle').checked=false;$('#gis-button').disabled=true;$('#gis-button').textContent='GIS unavailable';}
   $('#seats-toggle').addEventListener('change',e=>{model.components.seats.visible=e.target.checked;renderer.shadowMap.needsUpdate=true;});
   const setGisVisible=visible=>{overlay.group.visible=visible;$('#gis-toggle').checked=visible;
     $('#gis-button').setAttribute('aria-pressed',String(visible));
@@ -166,9 +203,10 @@ async function main(){
   $('#export-model').addEventListener('click',async()=>{
     const button=$('#export-model');button.disabled=true;toast('Preparing the model download…');
     try{
-      const r=await fetch('./coliseum-0.2.0.glb');if(!r.ok)throw Error('Base GLB unavailable');
-      download(await r.arrayBuffer(),'coliseum-0.2.0-base-geometry.glb','model/gltf-binary');
-      toast('Downloaded original base GLB. GIS evidence is separately downloadable as JSON.');
+      const name=geometryMode==='native'?`coliseum-${spec.revision}.glb`:`coliseum-reference-${spec.revision}.glb`;
+      const r=await fetch('./'+name);if(!r.ok)throw Error('GLB unavailable');
+      download(await r.arrayBuffer(),name,'model/gltf-binary');
+      toast('Downloaded current representation in metres. Evidence and validation are available separately.');
     }catch(error){console.error(error);toast('The download could not start. Please try again.');}
     finally{button.disabled=false;}
   });
@@ -178,10 +216,14 @@ async function main(){
     node.style.left=`${(v.x*.5+.5)*w}px`;node.style.top=`${(-v.y*.5+.5)*h}px`;
   }
   window.addEventListener('resize',resize);resize();teleport('field');
-  const report=checkModel(model);window.coliseumModel={revision:spec.revision,report,evidenceManifest:evidence.manifest,
+  window.coliseumModel={revision:spec.revision,get report(){return checkModel(model);},get representation(){return geometryMode;},
+    get position(){return player.toArray();},get renderInfo(){return {calls:renderer.info.render.calls,triangles:renderer.info.render.triangles};},
+    get look(){return {yaw,pitch};},get mapZoom(){return mapCamera.zoom;},
+    evidenceManifest:evidence?.manifest??null,
     overlaySummary:{streetSegments:overlay.streets,curbRamps:overlay.curbRamps,navMeshesAdded:0},
     get cameraType(){return mode==='map'?'OrthographicCamera':'PerspectiveCamera';}};
   $('#loading').remove();
+  if(nativeError)toast('LiDAR assets failed to load. Showing the reference reconstruction.');
   const clock=new THREE.Clock();
   let locationElapsed=0;
   renderer.setAnimationLoop(()=>{
@@ -205,14 +247,20 @@ async function main(){
             if(player.y<1){name='Field level';detail='Explore the field and seating aisles';}
             else{const side=Math.abs(player.x)/(p.bowlLength/2)>Math.abs(player.z)/(p.bowlWidth/2)?(player.x>0?'east':'west'):(player.z>0?'south':'north');name=`${player.y<p.rimHeight*.5?'Lower':'Upper'} ${side} bowl`;detail='Open aisles connect the field and upper rim';}
           }
-          $('#location-name').textContent=name;$('#location-detail').textContent=detail;
+          $('#location-name').textContent=name;$('#location-detail').textContent=geometryMode==='native'?'Observed surface preview · gaps block movement · route usability unverified':detail;
         }
       }
       updateEye(dt);
     }
     const camera=mode==='map'?mapCamera:eyeCamera;
     if(mode==='map'){
-      mapCamera.updateMatrixWorld();for(const h of hotspots){placeScreenNode(h.node,h.position);h.node.hidden||=!labels;}
+      mapCamera.updateMatrixWorld();
+      const protectedAreas=['.topbar','.mode-tabs','.geometry-control','.location-caption','.quick-actions','#map-hint']
+        .map(selector=>$(selector)).filter(node=>!node.hidden).map(node=>node.getBoundingClientRect());
+      for(const h of hotspots){
+        placeScreenNode(h.node,h.position);h.node.hidden||=!labels;
+        if(!h.node.hidden){const r=h.node.getBoundingClientRect();h.node.hidden=protectedAreas.some(b=>r.left<b.right&&r.right>b.left&&r.top<b.bottom&&r.bottom>b.top);}
+      }
       placeScreenNode($('#position-pin'),player);
       if(selectedPoint)placeScreenNode($('#selected-pin'),selectedPoint);else $('#selected-pin').hidden=true;
     }

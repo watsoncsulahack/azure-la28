@@ -8,7 +8,7 @@ import {attachLookControls} from '../dist/touch-look.js';
 import {createMapCamera,resizeMapCamera} from '../dist/cameras.js';
 
 const spec=JSON.parse(await readFile(new URL('../dist/data/venue.json',import.meta.url)));
-const model=buildVenue(spec),results={};
+const model=buildVenue(spec,{mode:'reference'}),results={};
 assert.equal(joystickVector(0,0).x,0);assert.equal(joystickVector(2,2).y,0);
 const full=joystickVector(300,-300);assert(Math.abs(Math.hypot(full.x,full.y)-1)<1e-9);
 assert(Math.abs(Math.hypot(full.thumbX,full.thumbY)-48)<1e-9);
@@ -88,8 +88,8 @@ for(const[w,h]of [[390,844],[844,390],[1440,900]]){
   assert(Math.abs(new THREE.Vector3(160,0,0).project(camera).x)<1,'Venue must fit portrait and landscape');
 }
 results.orthographicNorthUpPortraitAndLandscape=true;
-const reportPath=new URL('../dist/data/validation.json',import.meta.url);
+const reportPath=new URL('../dist/data/reference-validation.json',import.meta.url);
 const report=JSON.parse(await readFile(reportPath));report.mobileNavigationChecks=results;
-report.browserVerification='Touch input event handlers, navigation geometry and camera math tested in Node. Browser rendering and real phone gestures unverified: the managed browser tool is unavailable.';
+report.browserVerification='Touch input controllers, navigation geometry and camera math tested in Node. See browser-validation.json for headless Chromium/CDP touch checks. Physical phones remain unverified.';
 await writeFile(reportPath,JSON.stringify(report,null,2)+'\n');
 console.log(JSON.stringify({mobileNavigationChecks:results},null,2));

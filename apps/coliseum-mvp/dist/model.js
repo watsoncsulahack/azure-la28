@@ -1,15 +1,18 @@
 import * as THREE from './vendor/three.module.js';
+import {buildObservedVenue,checkObservedVenue} from './native-surface.js';
 
-export const GENERATOR_VERSION = '0.2.0';
+export const GENERATOR_VERSION = '0.3.0';
+export const REFERENCE_GENERATOR_VERSION = '0.2.0';
 const TAU = Math.PI * 2;
 const lerp = THREE.MathUtils.lerp;
 const radial = (rx, rz, a, y) => [rx * Math.cos(a), y, rz * Math.sin(a)];
 
-export function buildVenue(spec) {
+export function buildVenue(spec,options={}) {
+  if((options.mode??spec.surfaceModel?.defaultMode)==='native')return buildObservedVenue(spec,options.nativeData,options);
   const p = spec.parameters;
   const root = new THREE.Group();
   root.name = spec.id;
-  root.userData = {venueId: spec.id, revision: spec.revision, units: 'meters', generatorVersion: GENERATOR_VERSION};
+  root.userData = {venueId: spec.id, revision: spec.revision, units: 'meters', generatorVersion: REFERENCE_GENERATOR_VERSION, representation:'reference-reconstruction'};
   const components = {};
   const walkables = [];
   const navigationSurfaces = [];
@@ -253,6 +256,7 @@ export function buildVenue(spec) {
 }
 
 export function checkModel(model) {
+  if(model.nativeSurface)return checkObservedVenue(model);
   const {components:c,anchors:a,spec}=model;
   const bounds=id=>new THREE.Box3().setFromObject(c[id]);
   const allBounds=Object.fromEntries(Object.keys(c).map(id=>{const b=bounds(id);return [id,{min:b.min.toArray(),max:b.max.toArray()}]}));
@@ -274,7 +278,7 @@ export function checkModel(model) {
     ['west-screen-width','M072',span(c.displays.getObjectByName('west-display-face'),'z'),p.westScreenWidth],
     ['west-screen-height','M073',span(c.displays.getObjectByName('west-display-face'),'y'),p.westScreenHeight]
   ];
-  return {revision:spec.revision,generatorVersion:GENERATOR_VERSION,units:'meters',targetPhysicalToleranceM:.30,
+  return {revision:spec.revision,generatorVersion:REFERENCE_GENERATOR_VERSION,units:'meters',targetPhysicalToleranceM:.30,
     scope:'Generated geometry checked against chosen published controls. These are source-consistency checks, not independent measurements of the venue.',
     physicalAccuracy:'UNVERIFIED: the full model is not certified within 0.30 m of the physical venue.',
     physicalAcceptance:{status:'NOT_VALIDATED',targetStatus:'provisional engineering target',

@@ -2,15 +2,16 @@
   "schemaVersion": "1.0.0",
   "id": "los-angeles-memorial-coliseum",
   "revision": "0.3.0",
-  "createdDate": "2026-11-27",
-  "configuration": "Post-2019 permanent stadium; 2024 operational references; football configuration; later changes unverified",
+  "createdDate": "2026-11-28",
+  "configuration": "Reference: post-2019 permanent stadium with 2024 football references. Native: visible surfaces in the 2023-2024 survey; permanent/temporary event configuration unresolved.",
   "coordinates": {
     "units": "meters",
     "origin": "chosen center of field at field reference height zero",
     "x": "east, schematic plan alignment",
     "y": "up",
     "z": "south, schematic plan alignment",
-    "georeferenced": false
+    "georeferenced": false,
+    "scope": "Legacy reference reconstruction. For native observation coordinates, use native-surface.json frame and CRS."
   },
   "targetPhysicalToleranceM": 0.3,
   "parameters": {
@@ -459,14 +460,22 @@
     "defaultSpeedMps": 8,
     "fastSpeedMps": 16,
     "movement": "touch joystick plus independent swipe look",
-    "thirdPerson": "north-up orthographic overhead map",
-    "connections": "schematic field-to-plaza and exterior-to-rim stairs; estimated bowl aisle steps"
+    "thirdPerson": "provisional-frame north-up orthographic overhead map",
+    "connections": "Native mode: supported observed-surface exploration preview only. Reference mode: schematic field-to-plaza and exterior stairs."
   },
   "baseGeometryVersion": "0.2.0",
   "evidenceOverlay": {
     "file": "geospatial-evidence.json",
     "rendering": "non-navigable markers and lines",
     "alignment": "provisional only",
-    "geometryReshapedFromLidar": false
+    "geometryReshapedFromLidar": true,
+    "geometryScope": "Separate native observed-surface model is now default; published reference parameters and procedural reconstruction are preserved."
+  },
+  "surfaceModel": {
+    "defaultMode": "native",
+    "metadataFile": "native-surface.json",
+    "referenceMode": "Unchanged 0.2 procedural reconstruction, selected explicitly for comparison",
+    "representation": "1m native LiDAR visible-surface medians; unsupported triangles omitted; no inferred walking floors",
+    "architecturalRegistration": "PROVISIONAL; reversible source-coordinate frame does not establish correspondence to reference origins or feature boundaries"
   }
 }
