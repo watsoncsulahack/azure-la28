@@ -8,7 +8,7 @@ import {findSurface,moveAgent} from '../dist/navigation.js';
 import {readNativeData} from './native-data.mjs';
 
 const spec=JSON.parse(await readFile(new URL('../dist/data/venue.json',import.meta.url)));
-const data=await readNativeData(),model=buildVenue(spec,{nativeData:data});
+const data=await readNativeData(),model=buildVenue(spec,{mode:'native',nativeData:data});
 for(const source of data.metadata.sources){
   const bytes=await readFile(new URL('../../../'+source.file,import.meta.url));
   assert.equal(createHash('sha256').update(bytes).digest('hex'),source.sha256,'Native source must match the derived release provenance');
@@ -19,8 +19,8 @@ for(const row of transcription.source_transcription_checks){
   const actual=row.parameter==='derivedStreetToLastRow'?spec.parameters.rimHeight-spec.parameters.streetHeight:spec.parameters[row.parameter];
   assert.equal(actual,row.input_m,`Preserved source control ${row.parameter}`);
 }
-assert.equal(model.representation,'native','Source-backed surfaces must be the default');
-assert.throws(()=>buildVenue(spec),/Native observations/,'Missing evidence must not silently synthesize a surface');
+assert.equal(model.representation,'native','Native observations remain available as an unchanged comparison mode');
+assert.throws(()=>buildVenue(spec,{mode:'native'}),/Native observations/,'Missing evidence must not silently synthesize a surface');
 const report=checkModel(model);
 assert(report.checks.every(c=>c.pass));
 assert.equal(report.independentPhysicalChecks,0);

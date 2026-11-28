@@ -1,14 +1,25 @@
 import * as THREE from './vendor/three.module.js';
-import {buildObservedVenue,checkObservedVenue} from './native-surface.js';
+import {buildObservedVenue,checkObservedVenue} from './native-surface.js?v=0.4.0';
+import {buildHybridVenue,checkHybridVenue} from './hybrid-model.js?v=0.4.0';
 
-export const GENERATOR_VERSION = '0.3.0';
+export const GENERATOR_VERSION = '0.4.0';
 export const REFERENCE_GENERATOR_VERSION = '0.2.0';
 const TAU = Math.PI * 2;
 const lerp = THREE.MathUtils.lerp;
 const radial = (rx, rz, a, y) => [rx * Math.cos(a), y, rz * Math.sin(a)];
 
 export function buildVenue(spec,options={}) {
-  if((options.mode??spec.surfaceModel?.defaultMode)==='native')return buildObservedVenue(spec,options.nativeData,options);
+  const mode=options.mode??spec.surfaceModel?.defaultMode??'reference';
+  if(mode==='hybrid'){
+    if(!options.hybridFit||!options.nativeData)throw Error('Hybrid fit and native observations are required');
+    return buildHybridVenue(spec,options.hybridFit,options.nativeData,{...options,referenceModel:buildReferenceVenue(spec)});
+  }
+  if(mode==='native')return buildObservedVenue(spec,options.nativeData,options);
+  if(mode!=='reference')throw Error('Unknown geometry representation: '+mode);
+  return buildReferenceVenue(spec);
+}
+
+function buildReferenceVenue(spec) {
   const p = spec.parameters;
   const root = new THREE.Group();
   root.name = spec.id;
@@ -256,6 +267,7 @@ export function buildVenue(spec,options={}) {
 }
 
 export function checkModel(model) {
+  if(model.hybridFit)return checkHybridVenue(model);
   if(model.nativeSurface)return checkObservedVenue(model);
   const {components:c,anchors:a,spec}=model;
   const bounds=id=>new THREE.Box3().setFromObject(c[id]);

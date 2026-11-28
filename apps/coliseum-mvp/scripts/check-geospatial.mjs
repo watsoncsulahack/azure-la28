@@ -4,7 +4,7 @@ import {buildEvidenceOverlay} from '../dist/geospatial-overlay.js';
 const root=new URL('../dist/',import.meta.url);
 const geo=JSON.parse(await readFile(new URL('data/geospatial-evidence.json',root)));
 const venue=JSON.parse(await readFile(new URL('data/venue.json',root)));
-assert.equal(venue.revision,'0.3.0');
+assert.equal(venue.revision,'0.4.0');
 assert.equal(venue.baseGeometryVersion,'0.2.0');
 assert.equal(venue.evidenceOverlay.geometryReshapedFromLidar,true);
 assert.equal(geo.schemaVersion,'0.3.0');

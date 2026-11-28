@@ -3,6 +3,7 @@ import {createHash} from 'node:crypto';
 const repo=new URL('../../../',import.meta.url),dist=new URL('../dist/',import.meta.url);
 const read=async path=>JSON.parse(await readFile(new URL(path,repo)));
 const spec=await read('apps/coliseum-mvp/dist/data/venue.json');
+if(spec.revision!=='0.3.0')throw Error('This is the archived 0.3 reporter. Use npm run report for the current hybrid iteration.');
 const native=await read('apps/coliseum-mvp/dist/data/native-surface.json');
 const validation=await read('apps/coliseum-mvp/dist/data/validation.json');
 const browser=await read('apps/coliseum-mvp/dist/data/browser-validation.json');

@@ -1,74 +1,65 @@
-# Coliseum MVP 0.3.0
+# Coliseum MVP 0.4.0 — experimental hybrid and 3D orbit
 
-The default model now uses actual USGS 2023–2024 native LiDAR observations. Switch **Geometry** between **LiDAR surfaces** and the preserved **Reference reconstruction**. The original published dimensions and 0.2 procedural architecture remain intact.
+The viewer now opens in a **perspective 3D orbit** around the **Experimental hybrid** model. Drag to rotate, wheel/pinch to zoom, and right-drag/two-finger pan to move the target. First-person exploration and the overhead orthographic map remain separate view choices.
 
-This is an engineering inspection and exploration prototype. The observed model generalizes visible field, bowl, roofs and terrain into a 1 m height surface. It is not an as-built floor/seat inventory, a watertight architectural model, or a verified pedestrian/accessibility network.
+**Geometry** switches between the hybrid, native LiDAR surfaces, and the preserved reference reconstruction **without resetting the orbit camera**. **Evidence colors** distinguishes scan-fitted surfaces, observed exterior ground, and retained/inferred architecture. **Compare** shows spatial and individual-return holdouts, coverage and measured cross-section plots.
 
-## What changed
+## What the hybrid actually combines
 
-- Both complete native LAZ tiles are decoded and checksum-verified by `scripts/build-native-surfaces.py`. They remain in [the repository](../../research/coliseum-geospatial/evidence/raw/native/README.md).
-- The default model contains **422,060 source-derived triangles**, spanning local X −270…270 m and Z −230…230 m. **84.96%** of the projected display window has supported triangles; missing and discontinuous areas remain holes.
-- Optional sampled scan points retain actual returns, including held-out records for inspection. Colors/group boundaries are schematic analysis zones, not measured architectural outlines.
-- Fixed the existing event bubbling bug that reset map zoom on unrelated clicks.
-- First-person joystick/swipe, keyboard exploration, overhead orthographic map, place bookmarks and downloads work with both representations. In native mode, exploration uses the rendered triangles and a conservative preview mask. Missing surfaces stop movement; tower interior jumps and invented architectural seats/floors are absent.
-- Historical GIS remains optional, visual-only context: 10 road centerlines, 20 ramp inventory points, one 2008 bounds rectangle. `build-gis-overlay.py` now reproduces their projection from the committed extracts. Failure to load GIS does not prevent native viewing. Missing/corrupt native assets produce a clearly labelled reference fallback.
-- Downloads now provide actual current 0.3 GLBs. [Observed CAD](../../research/coliseum-cad/observed-0.3.0/) includes IFC4, native FreeCAD, CAD-derived GLB and a labelled 4 m DXF surface. The original R001 architectural files remain available separately.
+- Seventeen cubic vertical profiles fitted to native USGS first-return medians across a north/west pilot, 150–310° in the reference ellipse convention. A robust field plane is fitted separately.
+- Existing reference component identities, plan coordinates, 80 schematic bands, estimated seats, arches, tower and documentary controls. Seats follow the fitted envelope; they are not a surveyed inventory.
+- Supported native exterior ground replaces the flat park/drive/path hypotheses. Affected north/west reference exterior stair links are omitted. Other circulation and the field-to-bowl transition remain explicit engineering inferences.
+- Horizontal pose and boundary definitions remain provisional. No accepted surveyed control or new ICP pose was fabricated. The native EPSG:6340/NAVD88 frame is preserved.
+
+This is a fit to a **visible seating envelope**, not a verified floor slab, individual row geometry or accessible route network. SR-3D-10 remains NOT_VALIDATED. The source-reported dimensions in `venue.json` and the original CAD R001 are preserved.
 
 ## Run
 
-No installation is required to view the committed application. From the repository root:
+From the complete repository root:
 
 ```sh
 python -m http.server 8080 --directory apps/coliseum-mvp/dist
 ```
 
-Open http://localhost:8080. First-person uses WASD/drag or joystick/swipe; Shift/Fast changes exploration speed. Map supports pan, pinch, zoom and inspection bookmarks. Speeds are exploration controls, not pedestrian simulation assumptions. The map's north arrow identifies the **provisional local frame**, not a surveyed true-north bearing.
+Open http://localhost:8080. Select **3D orbit**, **First-person**, or **Overhead map**. The map and compass use the provisional local orientation. Inspect the hybrid in normal and evidence colors, then change Geometry from the same camera position. Movement speeds are exploration controls, not pedestrian simulation assumptions.
 
-## Rebuild and verify
+## Rebuild and compare
 
-Node 20+ and Python with `numpy`, `scipy`, `laspy[lazrs]`, and `pyproj` are required for a full rebuild. Use the complete repository for raw-source rebuilding; the source ZIP contains the runtime assets, not a second copy of the LAZ tiles.
+Use Python with the [geospatial dependencies](../../research/coliseum-geospatial/evidence/requirements.txt), and Node 20+. The original two LAZ files are committed under [native sources](../../research/coliseum-geospatial/evidence/raw/native/README.md).
 
 ```sh
-python apps/coliseum-mvp/scripts/build-native-surfaces.py
-python apps/coliseum-mvp/scripts/build-gis-overlay.py
+python apps/coliseum-mvp/scripts/build-hybrid.py
+node apps/coliseum-mvp/scripts/compare-hybrid.mjs
+python apps/coliseum-mvp/scripts/plot-hybrid.py
 npm --prefix apps/coliseum-mvp ci
 npm --prefix apps/coliseum-mvp run check
 npm --prefix apps/coliseum-mvp run export
-npm --prefix apps/coliseum-mvp run check:evidence
-# With the HTTP server running; set CHROMIUM_PATH if using system Chromium:
-npm --prefix apps/coliseum-mvp run check:browser
-# Optional native CAD rebuild also requires the CAD dependencies and FreeCAD:
-python research/coliseum-cad/scripts/build_observed_surfaces.py
-npm --prefix apps/coliseum-mvp run check:cad
-node apps/coliseum-mvp/scripts/build-release-report.mjs
+node apps/coliseum-mvp/scripts/export-hybrid-cad-input.mjs
+python research/coliseum-cad/scripts/build_hybrid.py
+npm --prefix apps/coliseum-mvp run report
 npm --prefix apps/coliseum-mvp run package
 ```
 
-For Playwright, install Chromium with `npx playwright install chromium` inside this app, or set `CHROMIUM_PATH=/path/to/chromium`. The executed cloud checks used headless Chromium with software WebGL. Physical-phone behavior and hardware frame rates remain unverified.
+`build-hybrid.py` verifies the original LAZ hashes. It fully decodes the files when its scratch cache is missing or invalid; reuse requires both source/frame signatures and the cache's own SHA-256. Remove `work/hybrid/raw-first-returns.npz` to force fresh decoding. Geometry inputs, fitting configuration, source hashes, tool versions, masks, coefficients and training support are recorded separately.
 
-`npm run check` verifies the 13 previously audited source transcriptions, 12 reference-generator controls, existing navigation/controllers, GIS records, native source/asset hashes, supported triangles, gaps and sampler agreement. Export tests reimport both GLBs. Browser tests exercise both representations, downloads, bookmarks, keyboard input, two simultaneous mobile touch contacts, portrait/landscape views and loading failures.
+Every fifth native record is withheld. Five complete angular wedges, their training buffers, and a field strip are additionally withheld from **every fitting stage and the training-only native benchmark**. A profile with inadequate radial support borrows supported neighbours and records that inference. The west display analysis box is excluded from fitting; its returns remain an explicit exception group.
 
-## Evidence and coordinate conventions
+The full native preview is preserved unchanged. The comparison's training-only native surface is a different diagnostic baseline: it legitimately leaves holes in withheld wedges. Coverage and residuals are reported together. Neither same-survey test establishes independent absolute accuracy.
 
-[Release assessment](../../analysis/coliseum-model/evidence-iteration/mvp-0.3.0-release-assessment.md), [source inventory](../../analysis/coliseum-model/mvp-0.3.0/source-inventory.json), [traceability](../../analysis/coliseum-model/mvp-0.3.0/component-traceability.csv), and [discrepancies](../../analysis/coliseum-model/mvp-0.3.0/discrepancy-register.csv) document the changes and limits.
+## Executed checks and limits
 
-Native XY uses EPSG:6340, native height uses NAVD88/EPSG:5703, with Geoid18 per project metadata. `native-surface.json` records a reversible metre-based display transform: Three.js X east-like, Y up, Z south-like. No vertical conversion occurs. The transform's correspondence to the reference model's chosen center and orientation remains provisional; no surveyed controls were added. The historic county origin does not establish modern architectural registration. CAD uses X=Three X, Y=−Three Z, Z=Three Y; FreeCAD internally uses millimetres.
+- Original 13 audited source conversions and 12 reference-generator checks; existing first-person, controller and orthographic-map checks.
+- Hybrid finite geometry/normals, 63 real ray/mesh versus navigation-sampler checks, source/config integrity, no filled index holes, and evidence colors preserving geometry.
+- Actual Three.js perspective framing and OrbitControls mouse drag, wheel zoom, right-drag pan, one-finger rotation, two-finger pinch/pan, release and disabled-control isolation tested in Node at desktop/portrait/landscape sizes.
+- All three current GLBs exported/reimported with stable component IDs, metre scale and frame metadata. IFC/FreeCAD reopened and facet coordinates checked; sectional DXF reopened/audited.
+- **New browser rendering/layout and physical-device checks were not run in this managed session:** its required browser-control tool is unavailable. `browser-validation.json` records this limit; `browser-validation-0.3.0.json` preserves earlier results for that version only. The current browser regression script is provided for a suitable QA environment.
 
-The surface uses class 1/2 first returns with LAS withheld=0, and at least three training returns per 1 m cell. Every fifth native record is held out before filtering. Heights are medians at cell centers; empty cells are not interpolated. A triangle requires three supported nodes and ≤2 m height spread. These are documented engineering resampling/filter choices, not physical tolerance criteria. First-return surfaces may contain temporary equipment, vegetation and seats; permanence and event configuration are not inferred from the survey alone.
-
-Held-out returns share the same survey and local frame. Their residuals measure generalization, **not independent absolute positional accuracy**. Large residuals and missing coverage remain reported. The original **SR-3D-10 target of 0.30 m remains provisional and NOT_VALIDATED**; its pending change proposal was not approved or substituted. Field-area and historic bowl-boundary definitions remain unresolved. The county stadium geometry is principally 2008 roof/courtyard context, and the DEM's field discrepancy prevents its use as the field elevation.
+The [0.4 assessment](../../analysis/coliseum-model/mvp-0.4.0/README.md), [comparison](dist/data/hybrid-comparison.json), [traceability](../../analysis/coliseum-model/mvp-0.4.0/component-traceability.csv), and [CAD supplement](../../research/coliseum-cad/hybrid-0.4.0/README.md) document scope, residuals, omissions and next evidence needs.
 
 ## Architecture and artifacts
 
-- `dist/data/venue.json`: preserved reference dimensions/evidence, identities and representation selection.
-- `dist/data/native-surface.json` + binary grids: source hashes, CRS/frame, processing choices, coverage and same-survey diagnostics.
-- `dist/model.js`: representation dispatch and preserved reference generator. `dist/native-surface.js`: native decoding, triangulation, display groups and shared sampling.
-- `dist/navigation.js`: existing swept movement plus the native observation sampler. Preview masks do not certify walking floors, gradients or accessible routes.
-- `dist/app.js`, joystick, look and camera modules: existing interaction architecture; explicit geometry selector and optional evidence layers.
-- `dist/coliseum-0.3.0.glb`: observed surfaces with stable group IDs and reversible native transform metadata. `dist/coliseum-reference-0.3.0.glb`: original reference geometry, including instanced seats. The historical `coliseum-0.2.0.glb` is retained.
-- `dist/data/validation.json`, `reference-validation.json`, `browser-validation.json`: separate native, reference and browser evidence. `dist/data/manifest.json`: consolidated provenance.
-- `dist/coliseum-mvp-source.zip`: portable runtime and source snapshot; raw sources/CAD remain in the full repository.
+`venue.json` preserves documentary parameters and selects the default representation. `hybrid-config.json` contains engineering choices; `hybrid-fit.json` contains derived coefficients and provenance. The reference generator in `model.js` remains; `hybrid-model.js` adapts it and adds observed ground. `surface-index.js` indexes actual upward triangles for consistent deformed-mesh navigation. `cameras.js` supplies perspective orbit and orthographic map cameras.
 
-Stable group IDs remain `field`, `bowl`, `seats`, `circulation`, `tower`, `peristyle`, `context`, `displays`. In native mode these are display partitions; `seats` and `circulation` contain no invented inventory. In reference mode they retain their earlier architectural meanings and assumptions.
+Current GLBs: `coliseum-hybrid-0.4.0.glb`, `coliseum-0.4.0.glb` (native), and `coliseum-reference-0.4.0.glb`. Older GLBs remain in repository history/current checkout; the portable source ZIP packages current exports. Raw LAZ and CAD files are not duplicated inside the runtime ZIP. A full source rebuild requires the complete repository.
 
-0.3.0 adds native observed surfaces and comparison modes to the initial PR4 GIS work. 0.2.0 introduced touch exploration, the orthographic map, schematic circulation and reusable exports. Three.js is MIT licensed (`dist/vendor/LICENSE`); USGS elevation data are public domain with attribution. Research publications retain their publishers' rights. This is an independent educational prototype.
+Research basis: this is a bounded adaptation of [combined Scan-to-BIM/Scan-vs-BIM](https://doi.org/10.1016/j.autcon.2014.05.014), [hybrid primitives and meshes](https://doi.org/10.1007/s11263-012-0517-8), and [curved-building fitting](https://arxiv.org/abs/2003.09934). It does not reproduce those algorithms or import their reported accuracy. Three.js is MIT licensed; USGS elevation data are public domain with attribution. Research documents retain their publishers' rights.

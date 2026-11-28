@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "revision": "0.4.0",
+  "scope": "Experimental vertical-profile fit in north/west bowl; reference XY and documentary controls unchanged",
+  "pilotDegrees": [
+    150,
+    310
+  ],
+  "boundaryBlendDegrees": 12,
+  "profileStationStepDegrees": 10,
+  "profileHalfWindowDegrees": 12,
+  "radialBinCount": 40,
+  "minimumBinReturns": 12,
+  "polynomialDegree": 3,
+  "huberDeltaM": 0.25,
+  "profileEvaluationRange": [
+    -0.15,
+    1.15
+  ],
+  "trainingRadialRange": [
+    0,
+    1
+  ],
+  "spatialHoldoutCentersDegrees": [
+    180,
+    210,
+    240,
+    270,
+    300
+  ],
+  "spatialHoldoutHalfWidthDegrees": 2,
+  "spatialTrainingBufferDegrees": 1,
+  "fieldFitBoxXZ": [
+    -60,
+    -18,
+    40,
+    18
+  ],
+  "fieldSpatialHoldoutX": [
+    10,
+    20
+  ],
+  "fieldTrainingBufferM": 1,
+  "fieldSeedHeightRangeM": [
+    -0.6,
+    0.6
+  ],
+  "trainingExclusions": [
+    {
+      "id": "west-display-analysis-box",
+      "boundsXZ": [
+        -170,
+        -28,
+        -130,
+        28
+      ],
+      "evidence": "Engineering exclusion around reference display; not a surveyed boundary. Exception returns reported separately."
+    }
+  ],
+  "maximumValidationSamplesPerGroup": 6000,
+  "benchmarkGrid": {
+    "minX": -270,
+    "minZ": -230,
+    "stepM": 1,
+    "nx": 541,
+    "nz": 461,
+    "heightScaleM": 0.01,
+    "noData": -32768,
+    "maxTriangleHeightSpreadM": 2
+  },
+  "interpretation": "Fit targets visible seating envelopes, not verified floor slabs, individual rows, stairs or accessible routes. Thresholds and masks are declared engineering choices.",
+  "minimumProfileBinFraction": 0.8,
+  "missingProfilePolicy": "Interpolate coefficients between neighbouring adequately supported stations; record angular inference explicitly."
+}

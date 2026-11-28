@@ -2,10 +2,10 @@ import {readFile} from 'node:fs/promises';
 import {spawnSync} from 'node:child_process';
 const root=new URL('../',import.meta.url);
 const spec=JSON.parse(await readFile(new URL('dist/data/venue.json',root)));
-// build-release-report.mjs creates the evidence manifest after all checks.
+// The report command creates the evidence manifest after all checks.
 // Do not replace it with only legacy reference dimensions during packaging.
 const manifest=JSON.parse(await readFile(new URL('dist/data/manifest.json',root)));
-if(manifest.revision!==spec.revision||!manifest.observationMetadata)throw Error('Run build-release-report.mjs before packaging');
+if(manifest.revision!==spec.revision||!manifest.observationMetadata)throw Error('Run npm run report before packaging');
 const result=spawnSync('python',['-c',`from pathlib import Path
 import zipfile
 root=Path(${JSON.stringify(root.pathname)})
@@ -13,6 +13,8 @@ with zipfile.ZipFile(root/'dist/coliseum-mvp-source.zip','w',zipfile.ZIP_DEFLATE
  for name in ['README.md','SOURCE.json','package.json','package-lock.json','scripts','dist']:
   p=root/name
   for f in ([p] if p.is_file() else sorted(p.rglob('*'))):
-   if f.is_file() and f.suffix!='.zip': z.write(f,f.relative_to(root))
+   if not f.is_file() or f.suffix in ['.zip','.pyc'] or '__pycache__' in f.parts: continue
+   if f.suffix=='.glb' and ${JSON.stringify(spec.revision)} not in f.name: continue
+   z.write(f,f.relative_to(root))
 print('Source ZIP packaged')`],{stdio:'inherit'});
 if(result.status!==0)process.exit(result.status??1);

@@ -1,0 +1,17 @@
+{
+  "status": "BYTE_IDENTICAL_CLEAN_RAW_REBUILD",
+  "method": "Removed scratch point cache, verified and re-decoded both complete native LAZ tiles, rebuilt fit and benchmark/validation data, compared every hash.",
+  "decodedRecords": 29118711,
+  "outputs": {
+    "apps/coliseum-mvp/dist/data/hybrid-fit.json": "b880ac03435f113e9d8706dc1d17e37aea0ba62d623ec7295b983d0f4459573a",
+    "analysis/coliseum-model/mvp-0.4.0/benchmark-heights.i16": "7492197c9e90d184a97ae654dece707adaa8b43c804e706adadb708a04cfe60e",
+    "analysis/coliseum-model/mvp-0.4.0/benchmark-flags.u8": "82baa14d273fde2ce71bb0a3041bd525c6e68ca922dc31018bfc113365d8c80c",
+    "analysis/coliseum-model/mvp-0.4.0/excludedFixtureReturns.f32": "e13c82bbc82b55b7f0845fa05844a845d5329577c3e356a719a619ff212d3153",
+    "analysis/coliseum-model/mvp-0.4.0/recordBowl.f32": "2a465a9a05168f0a36069508cb9185a4095ee57ff305bb4a8cdbe66edd372837",
+    "analysis/coliseum-model/mvp-0.4.0/recordBowlBlend.f32": "8ec5a2be6c1a62c4c5b3cdeeb8a86b998b45beee2153aa8e3ee7a6c36acbb828",
+    "analysis/coliseum-model/mvp-0.4.0/recordBowlCore.f32": "2d95bbd574b07ea16392c946b6afea916a57bc28874b793bfd38b58193db26da",
+    "analysis/coliseum-model/mvp-0.4.0/spatialBowl.f32": "e4a8bb890a0c64b9ec2948654060dc8a178119554cfdcf10000ca9a1b82478ed",
+    "analysis/coliseum-model/mvp-0.4.0/spatialField.f32": "f6333ab352f3c814c9ecbb43e381715d4f994672796db96e2f3b62b45a142cb1"
+  },
+  "physicalAcceptance": "NOT_VALIDATED"
+}

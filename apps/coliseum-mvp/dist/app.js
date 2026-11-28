@@ -1,12 +1,13 @@
 import * as THREE from './vendor/three.module.js';
 import {OrbitControls} from './vendor/OrbitControls.js';
-import {buildVenue,checkModel} from './model.js?v=0.3.0';
-import {moveAgent,findSurface,movementVector,EXPLORE_SPEED,FAST_SPEED} from './navigation.js?v=0.3.0';
-import {attachJoystick} from './joystick.js?v=0.3.0';
-import {createMapCamera,resizeMapCamera} from './cameras.js?v=0.3.0';
-import {attachLookControls} from './touch-look.js?v=0.3.0';
-import {buildEvidenceOverlay} from './geospatial-overlay.js?v=0.3.0';
-import {loadNativeSurface} from './native-surface.js';
+import {buildVenue,checkModel} from './model.js?v=0.4.0';
+import {moveAgent,findSurface,movementVector,EXPLORE_SPEED,FAST_SPEED} from './navigation.js?v=0.4.0';
+import {attachJoystick} from './joystick.js?v=0.4.0';
+import {createMapCamera,resizeMapCamera,createOrbitCamera,fitOrbitCamera,zoomOrbitCamera} from './cameras.js?v=0.4.0';
+import {attachLookControls} from './touch-look.js?v=0.4.0';
+import {buildEvidenceOverlay} from './geospatial-overlay.js?v=0.4.0';
+import {loadNativeSurface} from './native-surface.js?v=0.4.0';
+import {setEvidenceColors} from './hybrid-model.js?v=0.4.0';
 
 const $=s=>document.querySelector(s);
 let toastTimer;
@@ -14,7 +15,7 @@ function toast(message){$('#toast').textContent=message;$('#toast').classList.ad
 function download(data,name,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);}
 
 async function main(){
-  const spec=await fetch('./data/venue.json?v=0.3.0').then(r=>{if(!r.ok)throw Error('Model inputs could not be loaded.');return r.json();});
+  const spec=await fetch('./data/venue.json?v=0.4.0').then(r=>{if(!r.ok)throw Error('Model inputs could not be loaded.');return r.json();});
   const viewport=$('#viewport'),touchDevice=matchMedia('(pointer:coarse)').matches,motionQuery=matchMedia('(prefers-reduced-motion:reduce)');
   let renderer;
   try{renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});}catch{throw Error('This viewer requires WebGL and hardware acceleration.');}
@@ -27,6 +28,12 @@ async function main(){
   const scene=new THREE.Scene();scene.background=new THREE.Color('#dce6ec');scene.fog=new THREE.Fog('#dce6ec',650,1250);
   const eyeCamera=new THREE.PerspectiveCamera(54,innerWidth/innerHeight,.1,1800);
   const mapCamera=createMapCamera();
+  const orbitCamera=createOrbitCamera(viewport.clientWidth,viewport.clientHeight);
+  const orbitControls=new OrbitControls(orbitCamera,renderer.domElement);
+  orbitControls.target.set(0,18,0);orbitControls.enableDamping=true;orbitControls.dampingFactor=.12;
+  orbitControls.minDistance=85;orbitControls.maxDistance=2400;orbitControls.maxPolarAngle=Math.PI*.485;orbitControls.minPolarAngle=.08;
+  orbitControls.touches.ONE=THREE.TOUCH.ROTATE;orbitControls.touches.TWO=THREE.TOUCH.DOLLY_PAN;
+  orbitControls.enabled=false;
   const mapControls=new OrbitControls(mapCamera,renderer.domElement);
   mapControls.enableRotate=false;mapControls.enableDamping=true;mapControls.dampingFactor=.12;mapControls.screenSpacePanning=true;
   mapControls.minZoom=.45;mapControls.maxZoom=12;mapControls.zoomSpeed=1.2;
@@ -34,13 +41,19 @@ async function main(){
   mapControls.mouseButtons.LEFT=THREE.MOUSE.PAN;mapControls.mouseButtons.MIDDLE=THREE.MOUSE.DOLLY;mapControls.mouseButtons.RIGHT=THREE.MOUSE.PAN;
   let nativeData=null,nativeError=null;
   try{nativeData=await loadNativeSurface();}catch(error){nativeError=error;console.warn(error);}
-  let geometryMode=nativeData?'native':'reference';
+  let hybridFit=null,comparison=null,hybridError=null;
+  try{
+    const r=await fetch('./data/hybrid-fit.json?v=0.4.0');if(!r.ok)throw Error('Hybrid fit unavailable');hybridFit=await r.json();
+    if(hybridFit.revision!==spec.revision||JSON.stringify(hybridFit.sourceHashes)!==JSON.stringify(nativeData?.metadata.sources.map(s=>s.sha256)))throw Error('Hybrid source/version mismatch');
+  }catch(error){hybridError=error;hybridFit=null;console.warn(error);}
+  try{const r=await fetch('./data/hybrid-comparison.json?v=0.4.0');if(r.ok)comparison=await r.json();}catch(error){console.warn(error);}
+  let geometryMode=hybridFit&&nativeData?'hybrid':nativeData?'native':'reference';
   const models={};
-  function getModel(kind){return models[kind]??=buildVenue(spec,{mode:kind,nativeData,includeScan:true});}
+  function getModel(kind){return models[kind]??=buildVenue(spec,{mode:kind,nativeData,hybridFit,includeScan:true});}
   let model=getModel(geometryMode);scene.add(model.root);
   // GIS evidence is a visual-only layer. It is intentionally excluded from walkables/colliders.
   let evidence=null;
-  try{const r=await fetch('./data/geospatial-evidence.json?v=0.3.0');if(!r.ok)throw Error('GIS unavailable');evidence=await r.json();}catch(error){console.warn(error);}
+  try{const r=await fetch('./data/geospatial-evidence.json?v=0.4.0');if(!r.ok)throw Error('GIS unavailable');evidence=await r.json();}catch(error){console.warn(error);}
   const overlay=evidence?buildEvidenceOverlay(spec,evidence):{group:new THREE.Group(),streets:0,curbRamps:0};
   scene.add(overlay.group);
   overlay.group.visible=true;
@@ -49,7 +62,7 @@ async function main(){
   sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-300;sun.shadow.camera.right=300;sun.shadow.camera.top=250;sun.shadow.camera.bottom=-250;sun.shadow.camera.near=30;sun.shadow.camera.far=800;sun.shadow.normalBias=.12;sun.shadow.bias=-.00012;scene.add(sun);
   const fill=new THREE.DirectionalLight('#d4eaff',.7);fill.position.set(130,130,180);scene.add(fill);
   const p=spec.parameters,player=new THREE.Vector3(-48,.055,0),keys=new Set();
-  let mode='first',yaw=-Math.PI/2,pitch=.04,fast=false,mapTap=null,grounds=false,selectedPoint=null,labels=true;
+  let mode='orbit',yaw=-Math.PI/2,pitch=.04,fast=false,mapTap=null,grounds=false,selectedPoint=null,labels=true;
   let analog={x:0,y:0},visualY=player.y,gesturePointers=new Set(),lookControl=null;
   const joystick=attachJoystick($('#joystick'),$('#joystick-thumb'),v=>analog={x:v.x,y:v.y});
   const places={
@@ -72,11 +85,20 @@ async function main(){
     mapControls.enableDamping=damping;
     $('#grounds-view').textContent=grounds?'Venue':'Grounds';
     $('#location-name').textContent=grounds?'Surrounding grounds':'The Coliseum';
-    $('#location-detail').textContent=geometryMode==='native'?'Observed surfaces · gaps are unobserved · provisional north':'Reference reconstruction · schematic north';
+    $('#location-detail').textContent=geometryMode==='hybrid'?'Hybrid reconstruction · provisional north':geometryMode==='native'?'Observed surfaces · gaps are unobserved · provisional north':'Reference reconstruction · schematic north';
+  }
+  function fitOrbit(showGrounds=false){
+    const damping=orbitControls.enableDamping;orbitControls.enableDamping=false;orbitControls.update();
+    grounds=showGrounds;orbitControls.target.set(0,18,0);
+    fitOrbitCamera(orbitCamera,viewport.clientWidth,viewport.clientHeight,{grounds,target:orbitControls.target});orbitControls.update();
+    orbitControls.enableDamping=damping;
+    $('#grounds-view').textContent=grounds?'Venue':'Grounds';
+    $('#location-name').textContent='3D stadium view';$('#location-detail').textContent='Drag to rotate · wheel or pinch to zoom · two fingers to pan';
   }
   function resize(){
     const w=viewport.clientWidth,h=viewport.clientHeight;eyeCamera.aspect=w/h;eyeCamera.updateProjectionMatrix();
-    resizeMapCamera(mapCamera,w,h,grounds);renderer.setSize(w,h);
+    resizeMapCamera(mapCamera,w,h,grounds);orbitCamera.aspect=w/h;orbitCamera.updateProjectionMatrix();
+    if(mode==='orbit')fitOrbitCamera(orbitCamera,w,h,{grounds,target:orbitControls.target,preserveDirection:true});renderer.setSize(w,h);
   }
   function updateEye(dt=1){
     const reduced=motionQuery.matches;
@@ -85,28 +107,31 @@ async function main(){
     eyeCamera.lookAt(player.x-Math.sin(yaw)*Math.cos(pitch),visualY+1.65+Math.sin(pitch),player.z-Math.cos(yaw)*Math.cos(pitch));
   }
   function setMode(next){
-    clearInput();mode=next;mapControls.enabled=mode==='map';$('#app').dataset.mode=mode;
+    clearInput();mode=next;mapControls.enabled=mode==='map';orbitControls.enabled=mode==='orbit';$('#app').dataset.mode=mode;
     document.querySelectorAll('button[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
-    for(const id of ['walk-controls','look-hint','crosshair','speed-button','desktop-hint'])$('#'+id).hidden=mode==='map';
-    for(const id of ['map-hint','map-zoom','grounds-view'])$('#'+id).hidden=mode!=='map';
+    for(const id of ['walk-controls','look-hint','crosshair','speed-button','desktop-hint'])$('#'+id).hidden=mode!=='first';
+    $('#map-hint').hidden=mode!=='map';$('#orbit-hint').hidden=mode!=='orbit';
+    for(const id of ['map-zoom','grounds-view'])$('#'+id).hidden=mode==='first';
     $('#map-hotspots').hidden=mode!=='map';$('#position-pin').hidden=mode!=='map';
-    if(mode==='map')fitMap(false);else{
+    if(mode==='map')fitMap(false);else if(mode==='orbit'){
+      selectedPoint=null;$('#map-entry').hidden=true;$('#selected-pin').hidden=true;fitOrbit(false);
+    }else{
       selectedPoint=null;$('#map-entry').hidden=true;$('#selected-pin').hidden=true;visualY=player.y;updateEye();
-      $('#location-name').textContent='Explore the Coliseum';$('#location-detail').textContent='Joystick to move · swipe to look';
+      $('#location-name').textContent='Explore the Coliseum';$('#location-detail').textContent=geometryMode==='hybrid'?'Experimental fit · inspection movement; routes unverified':'Joystick to move · swipe to look';
     }
   }
   function teleport(key){
     const d=places[key];if(!d)return;
     let x=d.pos[0],z=d.pos[2],y=findSurface(model,x,z,d.pos[1]);
     // A named place is an inspection bookmark, not a surveyed location/route.
-    if(y===null&&geometryMode==='native')search:for(let radius=1;radius<=8;radius++)for(let dx=-radius;dx<=radius;dx++)for(let dz=-radius;dz<=radius;dz++){
+    if(y===null&&geometryMode!=='reference')search:for(let radius=1;radius<=8;radius++)for(let dx=-radius;dx<=radius;dx++)for(let dz=-radius;dz<=radius;dz++){
       if(Math.max(Math.abs(dx),Math.abs(dz))!==radius)continue;
       const candidate=findSurface(model,x+dx,z+dz,d.pos[1]);
       if(candidate!==null){x+=dx;z+=dz;y=candidate;break search;}
     }
     if(y===null){toast('No supported exploration surface here. Inspect it in the overhead map.');return;}
     player.set(x,y,z);yaw=d.yaw;pitch=d.pitch;visualY=y;
-    setMode('first');$('#location-name').textContent=d.name;$('#location-detail').textContent=geometryMode==='native'?'Observed surface preview · not a verified walking route':d.detail;
+    setMode('first');$('#location-name').textContent=d.name;$('#location-detail').textContent=geometryMode==='hybrid'?'Hybrid geometry · retained architecture is estimated':geometryMode==='native'?'Observed surface preview · not a verified walking route':d.detail;
     $('#places-dialog').close();viewport.focus({preventScroll:true});
   }
   const hotspotDefinitions=[['field','Field',[0,0,0]],['upper','North stands',[0,30,-95]],['peristyle','Peristyle',[145,p.streetHeight,0]],['grounds','Grounds',[0,p.streetHeight,-175]]];
@@ -119,10 +144,10 @@ async function main(){
     fast=!fast;$('#speed-label').textContent=fast?'Fast':'Explore';$('#speed-button').setAttribute('aria-pressed',String(fast));
     $('#speed-button').setAttribute('aria-label',`Movement speed ${fast?'fast':'explore'}. Switch to ${fast?'explore':'fast'}.`);
   });
-  $('#zoom-in').addEventListener('click',()=>{mapCamera.zoom=Math.min(12,mapCamera.zoom*1.4);mapCamera.updateProjectionMatrix();});
-  $('#zoom-out').addEventListener('click',()=>{mapCamera.zoom=Math.max(.45,mapCamera.zoom/1.4);mapCamera.updateProjectionMatrix();});
-  $('#grounds-view').addEventListener('click',()=>fitMap(!grounds));
-  $('#reset-view').addEventListener('click',()=>mode==='map'?fitMap(grounds):teleport('field'));
+  $('#zoom-in').addEventListener('click',()=>{if(mode==='orbit'){zoomOrbitCamera(orbitCamera,orbitControls.target,1/1.3);orbitControls.update();}else{mapCamera.zoom=Math.min(12,mapCamera.zoom*1.4);mapCamera.updateProjectionMatrix();}});
+  $('#zoom-out').addEventListener('click',()=>{if(mode==='orbit'){zoomOrbitCamera(orbitCamera,orbitControls.target,1.3);orbitControls.update();}else{mapCamera.zoom=Math.max(.45,mapCamera.zoom/1.4);mapCamera.updateProjectionMatrix();}});
+  $('#grounds-view').addEventListener('click',()=>mode==='orbit'?fitOrbit(!grounds):fitMap(!grounds));
+  $('#reset-view').addEventListener('click',()=>mode==='orbit'?fitOrbit(grounds):mode==='map'?fitMap(grounds):teleport('field'));
   $('#places-open').addEventListener('click',()=>{clearInput();$('#places-dialog').showModal();});
   $('#help-open').addEventListener('click',()=>{clearInput();$('#help-dialog').showModal();});
   document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>$('#'+b.dataset.close).close()));
@@ -130,26 +155,40 @@ async function main(){
     dialog.addEventListener('click',e=>{if(e.target!==dialog)return;const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();});
     dialog.addEventListener('close',()=>viewport.focus({preventScroll:true}));
   }
+  if(comparison){
+    const group=comparison.groups.spatialBowl;
+    for(const[groupName,selector]of [['spatialBowl','#comparison-rows'],['recordBowl','#comparison-record-rows']])
+      for(const[key,label]of [['reference','Reference'],['nativeTrainingSurface','LiDAR training surface'],['hybrid','Experimental hybrid']]){
+        const m=comparison.groups[groupName].candidates[key],row=document.createElement('tr');
+        for(const value of [label,m.count?m.rmseM.toFixed(2)+' m':'No support',(m.coverageFraction*100).toFixed(1)+'%']){const cell=document.createElement('td');cell.textContent=value;row.append(cell);}
+        $(selector).append(row);
+      }
+    $('#comparison-samples').textContent=`${group.sampleCount.toLocaleString()} withheld returns in five complete angular wedges. Native training surfaces leave gaps in those wedges.`;
+  }else $('#compare-open').disabled=true;
+  $('#compare-open').addEventListener('click',()=>{clearInput();$('#compare-dialog').showModal();});
+  $('#evidence-toggle').addEventListener('change',e=>{setEvidenceColors(model,e.target.checked);$('#evidence-legend').hidden=!e.target.checked||geometryMode!=='hybrid';});
   function updateGeometryUI(){
     $('#geometry-select').value=geometryMode;
-    $('#geometry-status').textContent=geometryMode==='native'?'LiDAR · 1 m visible surfaces · gaps retained':nativeError?'Reference only · LiDAR failed to load':'Reference · estimated architectural geometry';
+    $('#geometry-status').textContent=geometryMode==='hybrid'?'Hybrid · fitted north/west bowl + reference details':geometryMode==='native'?'LiDAR · 1 m visible surfaces · gaps retained':nativeError?'Reference only · LiDAR failed to load':'Reference · estimated architectural geometry';
     $('#geometry-status').dataset.state=geometryMode;
     $('#seats-toggle').disabled=geometryMode==='native';
-    $('#scan-toggle').disabled=geometryMode!=='native';
+    $('#scan-toggle').disabled=geometryMode==='reference';
+    $('#evidence-toggle').disabled=geometryMode!=='hybrid';$('#evidence-legend').hidden=geometryMode!=='hybrid'||!$('#evidence-toggle').checked;
     $('.tower-places').hidden=geometryMode==='native';
-    $('#export-model').textContent=geometryMode==='native'?'Download LiDAR surface GLB (0.3)':'Download reference GLB (0.3)';
+    $('#export-model').textContent=`Download ${geometryMode==='hybrid'?'hybrid':geometryMode==='native'?'LiDAR surface':'reference'} GLB (0.4)`;
     document.querySelectorAll('[data-place] small').forEach(node=>{
       node.dataset.referenceText??=node.textContent;
-      node.textContent=geometryMode==='native'?'Inspect supported surface nearby':node.dataset.referenceText;
+      node.textContent=geometryMode==='hybrid'?'Inspect hybrid geometry nearby':geometryMode==='native'?'Inspect supported surface nearby':node.dataset.referenceText;
     });
   }
   $('#geometry-select').addEventListener('change',e=>{
     if(e.target.value==='native'&&!nativeData){updateGeometryUI();toast('LiDAR assets could not load. Reload to retry.');return;}
-    clearInput();scene.remove(model.root);geometryMode=e.target.value;model=getModel(geometryMode);scene.add(model.root);
+    if(e.target.value==='hybrid'&&(!hybridFit||!nativeData)){updateGeometryUI();toast('Hybrid data unavailable. Reload to retry.');return;}
+    clearInput();scene.remove(model.root);geometryMode=e.target.value;model=getModel(geometryMode);scene.add(model.root);setEvidenceColors(model,$('#evidence-toggle').checked);
     if(model.scan)model.scan.visible=$('#scan-toggle').checked;
     model.components.seats.visible=$('#seats-toggle').checked;
     renderer.shadowMap.needsUpdate=true;updateGeometryUI();
-    const wasMap=mode==='map';teleport('field');if(wasMap)setMode('map');
+    if(mode==='first')teleport('field');
   });
   $('#scan-toggle').addEventListener('change',e=>{if(model.scan)model.scan.visible=e.target.checked;});
   updateGeometryUI();
@@ -203,7 +242,7 @@ async function main(){
   $('#export-model').addEventListener('click',async()=>{
     const button=$('#export-model');button.disabled=true;toast('Preparing the model download…');
     try{
-      const name=geometryMode==='native'?`coliseum-${spec.revision}.glb`:`coliseum-reference-${spec.revision}.glb`;
+      const name=geometryMode==='hybrid'?`coliseum-hybrid-${spec.revision}.glb`:geometryMode==='native'?`coliseum-${spec.revision}.glb`:`coliseum-reference-${spec.revision}.glb`;
       const r=await fetch('./'+name);if(!r.ok)throw Error('GLB unavailable');
       download(await r.arrayBuffer(),name,'model/gltf-binary');
       toast('Downloaded current representation in metres. Evidence and validation are available separately.');
@@ -215,20 +254,23 @@ async function main(){
     node.hidden=v.z< -1||v.z>1||Math.abs(v.x)>1||Math.abs(v.y)>1;
     node.style.left=`${(v.x*.5+.5)*w}px`;node.style.top=`${(-v.y*.5+.5)*h}px`;
   }
-  window.addEventListener('resize',resize);resize();teleport('field');
+  window.addEventListener('resize',resize);resize();teleport('field');setMode('orbit');
   window.coliseumModel={revision:spec.revision,get report(){return checkModel(model);},get representation(){return geometryMode;},
     get position(){return player.toArray();},get renderInfo(){return {calls:renderer.info.render.calls,triangles:renderer.info.render.triangles};},
     get look(){return {yaw,pitch};},get mapZoom(){return mapCamera.zoom;},
+    get viewMode(){return mode;},get orbitPosition(){return orbitCamera.position.toArray();},get orbitTarget(){return orbitControls.target.toArray();},
     evidenceManifest:evidence?.manifest??null,
     overlaySummary:{streetSegments:overlay.streets,curbRamps:overlay.curbRamps,navMeshesAdded:0},
     get cameraType(){return mode==='map'?'OrthographicCamera':'PerspectiveCamera';}};
   $('#loading').remove();
   if(nativeError)toast('LiDAR assets failed to load. Showing the reference reconstruction.');
+  else if(hybridError)toast('Hybrid fit unavailable. Showing the LiDAR comparison.');
   const clock=new THREE.Clock();
   let locationElapsed=0;
   renderer.setAnimationLoop(()=>{
     const dt=Math.min(clock.getDelta(),.1),dialogOpen=!!document.querySelector('dialog[open]');
     if(mode==='map')mapControls.update();
+    else if(mode==='orbit')orbitControls.update();
     else if(!dialogOpen){
       let forward=-analog.y+Number(keys.has('KeyW')||keys.has('ArrowUp'))-Number(keys.has('KeyS')||keys.has('ArrowDown'));
       let side=analog.x+Number(keys.has('KeyD'))-Number(keys.has('KeyA'));
@@ -247,12 +289,12 @@ async function main(){
             if(player.y<1){name='Field level';detail='Explore the field and seating aisles';}
             else{const side=Math.abs(player.x)/(p.bowlLength/2)>Math.abs(player.z)/(p.bowlWidth/2)?(player.x>0?'east':'west'):(player.z>0?'south':'north');name=`${player.y<p.rimHeight*.5?'Lower':'Upper'} ${side} bowl`;detail='Open aisles connect the field and upper rim';}
           }
-          $('#location-name').textContent=name;$('#location-detail').textContent=geometryMode==='native'?'Observed surface preview · gaps block movement · route usability unverified':detail;
+          $('#location-name').textContent=name;$('#location-detail').textContent=geometryMode==='hybrid'?'Hybrid inspection · fitted envelope and estimated architecture':geometryMode==='native'?'Observed surface preview · gaps block movement · route usability unverified':detail;
         }
       }
       updateEye(dt);
     }
-    const camera=mode==='map'?mapCamera:eyeCamera;
+    const camera=mode==='orbit'?orbitCamera:mode==='map'?mapCamera:eyeCamera;
     if(mode==='map'){
       mapCamera.updateMatrixWorld();
       const protectedAreas=['.topbar','.mode-tabs','.geometry-control','.location-caption','.quick-actions','#map-hint']
@@ -264,7 +306,7 @@ async function main(){
       placeScreenNode($('#position-pin'),player);
       if(selectedPoint)placeScreenNode($('#selected-pin'),selectedPoint);else $('#selected-pin').hidden=true;
     }
-    $('#compass-needle').style.transform=mode==='map'?'rotate(0rad)':`rotate(${-yaw}rad)`;
+    $('#compass-needle').style.transform=mode==='map'?'rotate(0rad)':`rotate(${mode==='orbit'?-orbitControls.getAzimuthalAngle():-yaw}rad)`;
     renderer.render(scene,camera);
   });
   canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();clearInput();toast('Graphics were interrupted. Reload to restart the viewer.');});

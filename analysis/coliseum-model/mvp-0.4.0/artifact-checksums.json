@@ -1,0 +1,54 @@
+{
+  "coliseum-hybrid-0.4.0.glb": {
+    "bytes": 21283400,
+    "sha256": "d2c3d9e33596a99e98ffff79a1b046863ec7c2f5821bc6f3d18cb99f15d60279"
+  },
+  "coliseum-0.4.0.glb": {
+    "bytes": 10083528,
+    "sha256": "8ca02f1ffe3f9469152189373fd5f4e9e7ac1cc5552ef4abc0950666840cebfa"
+  },
+  "coliseum-reference-0.4.0.glb": {
+    "bytes": 16339820,
+    "sha256": "563f08fceb6a0bd2ccee09f4f66906ef23c3bb8b14eea814118a94ab9af8e254"
+  },
+  "data/venue.json": {
+    "bytes": 16204,
+    "sha256": "fe14bfd4dc5e00864eb8d9544b1e02c6acc5bad4bc730fa0b6820f1c9960b2a1"
+  },
+  "data/hybrid-fit.json": {
+    "bytes": 19135,
+    "sha256": "b880ac03435f113e9d8706dc1d17e37aea0ba62d623ec7295b983d0f4459573a"
+  },
+  "data/hybrid-config.json": {
+    "bytes": 1752,
+    "sha256": "ff4d3a573ca779c8ce1b2fb1fa0dffc95b08228138a19fa0b615fe69a29e7085"
+  },
+  "data/hybrid-comparison.json": {
+    "bytes": 14320,
+    "sha256": "b18147d11fb814015e94c1c014760110d08f438df2f8f24728a4f590d3476b58"
+  },
+  "data/hybrid-validation.json": {
+    "bytes": 4267,
+    "sha256": "5887299b8b4c90658e9e05806ebad97cb80f6c725940adbbd7b94276dbe765ac"
+  },
+  "data/orbit-validation.json": {
+    "bytes": 530,
+    "sha256": "e882b0d86f3c7f0964c9defdea7913f14e93d5e790d95073cbb42d09484c44cd"
+  },
+  "data/browser-validation.json": {
+    "bytes": 569,
+    "sha256": "831aeb0773d530c24d70f68107542b4c66e2d3c2a1821fe97013b7891629e7b7"
+  },
+  "data/validation.json": {
+    "bytes": 24967,
+    "sha256": "2a346b1de5d25fbf862350071ca4db846db758f4ccb3f8c7057e5f28213ba650"
+  },
+  "data/manifest.json": {
+    "bytes": 48171,
+    "sha256": "af32c0042a6e23713c6baf816190ee8445b90f67b929b5fff88dbf112f608b97"
+  },
+  "data/hybrid-profiles.png": {
+    "bytes": 179295,
+    "sha256": "0bf9ae18bd510b0bb9a23d13f2c00e6f2fb495fcec74f36dd0e75b560251a9c5"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "revision": "0.4.0",
+  "scope": "Node tests of actual Three.js cameras and OrbitControls using synthetic DOM pointer/wheel events. Browser rendering/layout and physical devices not verified.",
+  "checks": {
+    "perspectiveFramingPortraitLandscapeAndDesktop": true,
+    "overheadMapRemainsOrthographic": true,
+    "mouseRotateWheelZoomAndPan": true,
+    "oneFingerRotateTwoFingerPinchPanAndRelease": true,
+    "disabledControlsDoNotMoveCamera": true,
+    "threeViewButtonsAndHybridChoicePresent": true
+  },
+  "passed": true
+}

@@ -13,7 +13,7 @@ for(const[name,asset]of Object.entries(manifest.artifacts)){
 const native=await readNativeData(),spec=JSON.parse(await readFile(new URL('../dist/data/venue.json',import.meta.url)));
 const metadataBytes=await readFile(new URL('../dist/data/native-surface.json',import.meta.url));
 assert.equal(createHash('sha256').update(metadataBytes).digest('hex'),manifest.sourceMetadataSHA256);
-const expected=buildVenue(spec,{nativeData:native});
+const expected=buildVenue(spec,{mode:'native',nativeData:native});
 const bytes=await readFile(new URL('coliseum-observed-0.3.0.glb',base));
 const gltf=await new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.length),'');
 gltf.scene.updateMatrixWorld(true);

@@ -1,14 +1,12 @@
 {
-  "browser": "156.0.8078.79",
-  "environment": "Headless Chromium, software WebGL; no physical-phone or hardware performance acceptance.",
-  "checks": {
-    "nativeDefaultAndHonestStatus": true,
-    "nativeKeyboardMovement": true,
-    "mapZoomPersistsAcrossUnrelatedControls": true,
-    "nativeBookmarksAndLayerControls": true,
-    "representationSwitchAndCurrentDownloads": true,
-    "mobileTwoContactMoveAndLookPortraitLandscape": true,
-    "optionalGISFailureAndCorruptNativeFallback": true
-  },
-  "passed": true
+  "revision": "0.4.0",
+  "status": "NOT_RUN_IN_THIS_ENVIRONMENT",
+  "passed": null,
+  "reason": "Managed Sites browser-control tool is unavailable. No substitute browser/server was started under the Sites workflow.",
+  "verifiedInstead": [
+    "Actual Three.js camera projection and OrbitControls mouse/touch events tested in Node; see orbit-validation.json.",
+    "Hybrid mesh, navigation, source integrity, comparisons and export/import checked in Node/Python."
+  ],
+  "previousBrowserReport": "browser-validation-0.3.0.json",
+  "physicalPhoneTesting": "NOT_RUN"
 }

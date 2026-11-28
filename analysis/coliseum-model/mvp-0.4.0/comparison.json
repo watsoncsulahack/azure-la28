@@ -1,0 +1,400 @@
+{
+  "revision": "0.4.0",
+  "scope": "Conditional candidate-frame visible-envelope comparison. Same-survey spatial/record holdouts; not independent physical accuracy.",
+  "alignment": {
+    "horizontal": "Existing candidate frame held fixed; no accepted horizontal control or new ICP pose.",
+    "vertical": "Field plane fitted only to non-withheld central-field first returns. Original native NAVD88 datum is unchanged.",
+    "status": "PROVISIONAL",
+    "scale": 1,
+    "independentControls": 0
+  },
+  "residualDefinition": "Rendered upward surface height minus withheld native first-return height, metres.",
+  "candidateScope": "Reference and hybrid bowl terrace/rim surfaces plus field envelope; decorative chairs/markings excluded. Semantic matching to actual slab surfaces remains unverified.",
+  "nativeBaseline": "Training-only 1m surface under the same spatial/record split. It abstains where withheld regions leave missing support. Current full native preview is separately preserved for viewing.",
+  "sources": [
+    "04fbf708b94c843b17f962f475617ff7d0535b0bc64a8da768e11d03fde12de9",
+    "1c91034cda5a3cd11213602e504635b86ea296c38af9d5929c6acefba5866c5e"
+  ],
+  "split": "Every fifth native record withheld; five complete angular wedges and a field strip additionally withheld. All fit stages exclude spatial holdouts/buffers.",
+  "groups": {
+    "spatialBowl": {
+      "sampleCount": 5480,
+      "availableSourceReturns": 27399,
+      "candidates": {
+        "reference": {
+          "count": 5480,
+          "signedMedianM": 5.893460273742678,
+          "medianAbsoluteM": 5.893460273742678,
+          "rmseM": 6.628175227417318,
+          "p95AbsoluteM": 9.862781524658203,
+          "maxAbsoluteM": 10.56106185913086,
+          "unsupportedSamples": 0,
+          "coverageFraction": 1
+        },
+        "nativeTrainingSurface": {
+          "count": 0,
+          "unsupportedSamples": 5480,
+          "coverageFraction": 0
+        },
+        "hybrid": {
+          "count": 5480,
+          "signedMedianM": 0.2840427378919319,
+          "medianAbsoluteM": 0.3432179192547906,
+          "rmseM": 0.8799560732565685,
+          "p95AbsoluteM": 2.0406530045160736,
+          "maxAbsoluteM": 3.5159060635045982,
+          "unsupportedSamples": 0,
+          "coverageFraction": 1
+        }
+      },
+      "commonReferenceHybrid": {
+        "reference": {
+          "count": 5480,
+          "signedMedianM": 5.893460273742678,
+          "medianAbsoluteM": 5.893460273742678,
+          "rmseM": 6.628175227417318,
+          "p95AbsoluteM": 9.862781524658203,
+          "maxAbsoluteM": 10.56106185913086
+        },
+        "hybrid": {
+          "count": 5480,
+          "signedMedianM": 0.2840427378919319,
+          "medianAbsoluteM": 0.3432179192547906,
+          "rmseM": 0.8799560732565685,
+          "p95AbsoluteM": 2.0406530045160736,
+          "maxAbsoluteM": 3.5159060635045982
+        }
+      },
+      "interpretation": "Entire regions withheld from every fitting stage and training-only baseline."
+    },
+    "recordBowl": {
+      "sampleCount": 5787,
+      "availableSourceReturns": 34718,
+      "candidates": {
+        "reference": {
+          "count": 5787,
+          "signedMedianM": 6.115530967712402,
+          "medianAbsoluteM": 6.115530967712402,
+          "rmseM": 6.745600591900754,
+          "p95AbsoluteM": 10.336921691894531,
+          "maxAbsoluteM": 12.563821792602539,
+          "unsupportedSamples": 0,
+          "coverageFraction": 1
+        },
+        "nativeTrainingSurface": {
+          "count": 5524,
+          "signedMedianM": 0.005701065063480115,
+          "medianAbsoluteM": 0.036167759895324725,
+          "rmseM": 0.11830945547063126,
+          "p95AbsoluteM": 0.17296009063720597,
+          "maxAbsoluteM": 2.398788223266603,
+          "unsupportedSamples": 263,
+          "coverageFraction": 0.9545533091411785
+        },
+        "hybrid": {
+          "count": 5787,
+          "signedMedianM": 0.2376203201088316,
+          "medianAbsoluteM": 0.2685518359275605,
+          "rmseM": 2.303788023462381,
+          "p95AbsoluteM": 6.7171964294670445,
+          "maxAbsoluteM": 10.885601714796888,
+          "unsupportedSamples": 0,
+          "coverageFraction": 1
+        }
+      },
+      "commonReferenceHybrid": {
+        "reference": {
+          "count": 5787,
+          "signedMedianM": 6.115530967712402,
+          "medianAbsoluteM": 6.115530967712402,
+          "rmseM": 6.745600591900754,
+          "p95AbsoluteM": 10.336921691894531,
+          "maxAbsoluteM": 12.563821792602539
+        },
+        "hybrid": {
+          "count": 5787,
+          "signedMedianM": 0.2376203201088316,
+          "medianAbsoluteM": 0.2685518359275605,
+          "rmseM": 2.303788023462381,
+          "p95AbsoluteM": 6.7171964294670445,
+          "maxAbsoluteM": 10.885601714796888
+        }
+      },
+      "interpretation": "Record holdouts outside buffered spatial exclusions."
+    },
+    "recordBowlCore": {
+      "sampleCount": 5958,
+      "availableSourceReturns": 29787,
+      "candidates": {
+        "reference": {
+          "count": 5958,
+          "signedMedianM": 5.842429161071777,
+          "medianAbsoluteM": 5.842429161071777,
+          "rmseM": 6.440905942599364,
+          "p95AbsoluteM": 10.26692008972168,
+          "maxAbsoluteM": 12.563821792602539,
+          "unsupportedSamples": 0,
+          "coverageFraction": 1
+        },
+        "nativeTrainingSurface": {
+          "count": 5698,
+          "signedMedianM": 0.005375771522521999,
+          "medianAbsoluteM": 0.036484909057612924,
+          "rmseM": 0.12536021243550013,
+          "p95AbsoluteM": 0.16810550689697124,
+          "maxAbsoluteM": 2.398788223266603,
+          "unsupportedSamples": 260,
+          "coverageFraction": 0.9563611950318899
+        },
+        "hybrid": {
+          "count": 5958,
+          "signedMedianM": 0.1841457030863669,
+          "medianAbsoluteM": 0.2309245375757647,
+          "rmseM": 0.37370632863314196,
+          "p95AbsoluteM": 0.7297392229356845,
+          "maxAbsoluteM": 2.518123538155951,
+          "unsupportedSamples": 0,
+          "coverageFraction": 1
+        }
+      },
+      "commonReferenceHybrid": {
+        "reference": {
+          "count": 5958,
+          "signedMedianM": 5.842429161071777,
+          "medianAbsoluteM": 5.842429161071777,
+          "rmseM": 6.440905942599364,
+          "p95AbsoluteM": 10.26692008972168,
+          "maxAbsoluteM": 12.563821792602539
+        },
+        "hybrid": {
+          "count": 5958,
+          "signedMedianM": 0.1841457030863669,
+          "medianAbsoluteM": 0.2309245375757647,
+          "rmseM": 0.37370632863314196,
+          "p95AbsoluteM": 0.7297392229356845,
+          "maxAbsoluteM": 2.518123538155951
+        }
+      },
+      "interpretation": "Record holdouts outside buffered spatial exclusions."
+    },
+    "recordBowlBlend": {
+      "sampleCount": 4931,
+      "availableSourceReturns": 4931,
+      "candidates": {
+        "reference": {
+          "count": 4931,
+          "signedMedianM": 9.047260284423828,
+          "medianAbsoluteM": 9.047260284423828,
+          "rmseM": 8.420449436284896,
+          "p95AbsoluteM": 10.468301773071289,
+          "maxAbsoluteM": 14.134150505065918,
+          "unsupportedSamples": 0,
+          "coverageFraction": 1
+        },
+        "nativeTrainingSurface": {
+          "count": 4712,
+          "signedMedianM": 0.007701568603517117,
+          "medianAbsoluteM": 0.03789535522460952,
+          "rmseM": 0.16676578767916284,
+          "p95AbsoluteM": 0.17449520111084027,
+          "maxAbsoluteM": 7.038989968299866,
+          "unsupportedSamples": 219,
+          "coverageFraction": 0.9555871020077064
+        },
+        "hybrid": {
+          "count": 4931,
+          "signedMedianM": 5.24095040941403,
+          "medianAbsoluteM": 5.24095040941403,
+          "rmseM": 6.077201650038414,
+          "p95AbsoluteM": 10.012663444182358,
+          "maxAbsoluteM": 13.674866874612887,
+          "unsupportedSamples": 0,
+          "coverageFraction": 1
+        }
+      },
+      "commonReferenceHybrid": {
+        "reference": {
+          "count": 4931,
+          "signedMedianM": 9.047260284423828,
+          "medianAbsoluteM": 9.047260284423828,
+          "rmseM": 8.420449436284896,
+          "p95AbsoluteM": 10.468301773071289,
+          "maxAbsoluteM": 14.134150505065918
+        },
+        "hybrid": {
+          "count": 4931,
+          "signedMedianM": 5.24095040941403,
+          "medianAbsoluteM": 5.24095040941403,
+          "rmseM": 6.077201650038414,
+          "p95AbsoluteM": 10.012663444182358,
+          "maxAbsoluteM": 13.674866874612887
+        }
+      },
+      "interpretation": "Record holdouts outside buffered spatial exclusions."
+    },
+    "spatialField": {
+      "sampleCount": 5412,
+      "availableSourceReturns": 5412,
+      "candidates": {
+        "reference": {
+          "count": 5412,
+          "signedMedianM": 0.009999999776482582,
+          "medianAbsoluteM": 0.029999999329447746,
+          "rmseM": 0.04138984142459083,
+          "p95AbsoluteM": 0.07999999821186066,
+          "maxAbsoluteM": 0.10999999940395355,
+          "unsupportedSamples": 0,
+          "coverageFraction": 1
+        },
+        "nativeTrainingSurface": {
+          "count": 0,
+          "unsupportedSamples": 5412,
+          "coverageFraction": 0
+        },
+        "hybrid": {
+          "count": 5412,
+          "signedMedianM": 0.0025500745729748336,
+          "medianAbsoluteM": 0.03227703468720747,
+          "rmseM": 0.03884938209716974,
+          "p95AbsoluteM": 0.06660938082043433,
+          "maxAbsoluteM": 0.08824637228883486,
+          "unsupportedSamples": 0,
+          "coverageFraction": 1
+        }
+      },
+      "commonReferenceHybrid": {
+        "reference": {
+          "count": 5412,
+          "signedMedianM": 0.009999999776482582,
+          "medianAbsoluteM": 0.029999999329447746,
+          "rmseM": 0.04138984142459083,
+          "p95AbsoluteM": 0.07999999821186066,
+          "maxAbsoluteM": 0.10999999940395355
+        },
+        "hybrid": {
+          "count": 5412,
+          "signedMedianM": 0.0025500745729748336,
+          "medianAbsoluteM": 0.03227703468720747,
+          "rmseM": 0.03884938209716974,
+          "p95AbsoluteM": 0.06660938082043433,
+          "maxAbsoluteM": 0.08824637228883486
+        }
+      },
+      "interpretation": "Entire regions withheld from every fitting stage and training-only baseline."
+    },
+    "excludedFixtureReturns": {
+      "sampleCount": 4000,
+      "availableSourceReturns": 4000,
+      "candidates": {
+        "reference": {
+          "count": 4000,
+          "signedMedianM": 8.383821487426758,
+          "medianAbsoluteM": 8.383821487426758,
+          "rmseM": 8.41055850471821,
+          "p95AbsoluteM": 9.013469696044925,
+          "maxAbsoluteM": 10.791061401367188,
+          "unsupportedSamples": 0,
+          "coverageFraction": 1
+        },
+        "nativeTrainingSurface": {
+          "count": 3147,
+          "signedMedianM": 0.0027550506591822455,
+          "medianAbsoluteM": 0.04012634277343352,
+          "rmseM": 0.1522036265273902,
+          "p95AbsoluteM": 0.1500343322753892,
+          "maxAbsoluteM": 2.6599192047119153,
+          "unsupportedSamples": 853,
+          "coverageFraction": 0.78675
+        },
+        "hybrid": {
+          "count": 4000,
+          "signedMedianM": -0.4313540740109296,
+          "medianAbsoluteM": 0.43524081405442416,
+          "rmseM": 0.5138552777813036,
+          "p95AbsoluteM": 0.9134969597027336,
+          "maxAbsoluteM": 1.7742494296370666,
+          "unsupportedSamples": 0,
+          "coverageFraction": 1
+        }
+      },
+      "commonReferenceHybrid": {
+        "reference": {
+          "count": 4000,
+          "signedMedianM": 8.383821487426758,
+          "medianAbsoluteM": 8.383821487426758,
+          "rmseM": 8.41055850471821,
+          "p95AbsoluteM": 9.013469696044925,
+          "maxAbsoluteM": 10.791061401367188
+        },
+        "hybrid": {
+          "count": 4000,
+          "signedMedianM": -0.4313540740109296,
+          "medianAbsoluteM": 0.43524081405442416,
+          "rmseM": 0.5138552777813036,
+          "p95AbsoluteM": 0.9134969597027336,
+          "maxAbsoluteM": 1.7742494296370666
+        }
+      },
+      "interpretation": "Documented fixture-box exceptions retained for reporting; not used for fitting."
+    }
+  },
+  "independentPhysicalChecks": 0,
+  "physicalAcceptance": "NOT_VALIDATED",
+  "summary": {
+    "spatialBowl": {
+      "reference": {
+        "count": 5480,
+        "signedMedianM": 5.893460273742678,
+        "medianAbsoluteM": 5.893460273742678,
+        "rmseM": 6.628175227417318,
+        "p95AbsoluteM": 9.862781524658203,
+        "maxAbsoluteM": 10.56106185913086
+      },
+      "hybrid": {
+        "count": 5480,
+        "signedMedianM": 0.2840427378919319,
+        "medianAbsoluteM": 0.3432179192547906,
+        "rmseM": 0.8799560732565685,
+        "p95AbsoluteM": 2.0406530045160736,
+        "maxAbsoluteM": 3.5159060635045982
+      }
+    },
+    "recordBowl": {
+      "reference": {
+        "count": 5787,
+        "signedMedianM": 6.115530967712402,
+        "medianAbsoluteM": 6.115530967712402,
+        "rmseM": 6.745600591900754,
+        "p95AbsoluteM": 10.336921691894531,
+        "maxAbsoluteM": 12.563821792602539
+      },
+      "hybrid": {
+        "count": 5787,
+        "signedMedianM": 0.2376203201088316,
+        "medianAbsoluteM": 0.2685518359275605,
+        "rmseM": 2.303788023462381,
+        "p95AbsoluteM": 6.7171964294670445,
+        "maxAbsoluteM": 10.885601714796888
+      }
+    },
+    "spatialField": {
+      "reference": {
+        "count": 5412,
+        "signedMedianM": 0.009999999776482582,
+        "medianAbsoluteM": 0.029999999329447746,
+        "rmseM": 0.04138984142459083,
+        "p95AbsoluteM": 0.07999999821186066,
+        "maxAbsoluteM": 0.10999999940395355
+      },
+      "hybrid": {
+        "count": 5412,
+        "signedMedianM": 0.0025500745729748336,
+        "medianAbsoluteM": 0.03227703468720747,
+        "rmseM": 0.03884938209716974,
+        "p95AbsoluteM": 0.06660938082043433,
+        "maxAbsoluteM": 0.08824637228883486
+      }
+    },
+    "warning": "Coverage and residuals must be read together. Native abstention is missing evidence, not a failed measurement. A lower scan residual does not establish verified rows, floors or routes."
+  }
+}

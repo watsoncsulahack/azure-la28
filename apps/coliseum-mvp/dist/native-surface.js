@@ -56,7 +56,7 @@ export function observationZone(x,z){
   return 'context';
 }
 
-export function buildObservedVenue(spec,data,{includeScan=false}={}){
+export function buildObservedVenue(spec,data,{includeScan=false,surfaceFilter=null}={}){
   if(!data)throw Error('Native observations are required for the LiDAR surface model');
   const root=new THREE.Group();root.name=spec.id;
   root.userData={venueId:spec.id,revision:spec.revision,units:'meters',generatorVersion:'0.3.0',
@@ -77,6 +77,7 @@ export function buildObservedVenue(spec,data,{includeScan=false}={}){
   let triangleCount=0;
   function add(ids){
     if(!triangleSupported(data,ids))return;
+    if(surfaceFilter&&!surfaceFilter(ids))return;
     const x=ids.reduce((v,i)=>v+g.minX+i%g.nx*g.stepM,0)/3;
     const z=ids.reduce((v,i)=>v+g.minZ+Math.floor(i/g.nx)*g.stepM,0)/3;
     const b=buckets[observationZone(x,z)];

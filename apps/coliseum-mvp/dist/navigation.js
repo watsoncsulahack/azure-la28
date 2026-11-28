@@ -1,5 +1,6 @@
 import * as THREE from './vendor/three.module.js';
-import {sampleNative} from './native-surface.js';
+import {sampleNative} from './native-surface.js?v=0.4.0';
+import {sampleSurfaceIndex} from './surface-index.js?v=0.4.0';
 
 export const EXPLORE_SPEED=8;
 export const FAST_SPEED=16;
@@ -27,6 +28,7 @@ function heightOn(surface,x,z){
 }
 
 export function findSurface(model,x,z,preferredY=null,{up=.62,down=.72,reachable=false}={}){
+  if(model.surfaceIndex&&model.walkables===model.navigationWalkables)return sampleSurfaceIndex(model.surfaceIndex,x,z,preferredY,{up,down,reachable});
   if(model.nativeSurface&&model.walkables===model.navigationWalkables){
     const y=sampleNative(model.nativeSurface,x,z,{explore:true});
     if(y===null||reachable&&(y>preferredY+up||y<preferredY-down))return null;

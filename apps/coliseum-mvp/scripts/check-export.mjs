@@ -1,13 +1,14 @@
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 import {readFile,writeFile} from 'node:fs/promises';
 import {GLTFLoader} from '../dist/vendor/GLTFLoader.js';
 import * as THREE from '../dist/vendor/three.module.js';
 import {buildVenue} from '../dist/model.js';
 import {readNativeData} from './native-data.mjs';
 const spec=JSON.parse(await readFile(new URL('../dist/data/venue.json',import.meta.url)));
-const nativeData=await readNativeData(),expected=buildVenue(spec,{nativeData}),results={};
-for(const mode of ['native','reference']){
-  const name=mode==='native'?`coliseum-${spec.revision}.glb`:`coliseum-reference-${spec.revision}.glb`;
+const nativeData=await readNativeData(),hybridFit=JSON.parse(await readFile(new URL('../dist/data/hybrid-fit.json',import.meta.url))),expected=buildVenue(spec,{mode:'native',nativeData}),expectedHybrid=buildVenue(spec,{mode:'hybrid',nativeData,hybridFit}),results={};
+for(const mode of ['native','reference','hybrid']){
+  const name=mode==='hybrid'?`coliseum-hybrid-${spec.revision}.glb`:mode==='native'?`coliseum-${spec.revision}.glb`:`coliseum-reference-${spec.revision}.glb`;
   const file=await readFile(new URL('../dist/'+name,import.meta.url));
   const gltf=await new GLTFLoader().parseAsync(file.buffer.slice(file.byteOffset,file.byteOffset+file.byteLength),'');
   gltf.scene.updateMatrixWorld(true);
@@ -23,13 +24,25 @@ for(const mode of ['native','reference']){
       assert(a.min.distanceTo(b.min)<.00005&&a.max.distanceTo(b.max)<.00005,'Bounds and metre scale must survive export/import');
     }
     assert(!gltf.scene.getObjectByName('native-inspection-points'),'Inspection-only held-out points excluded from surface GLB');
+  }else if(mode==='hybrid'){
+    const root=gltf.scene.getObjectByName(spec.id);assert.equal(root.userData.representation,'experimental-hybrid');
+    assert.deepEqual(root.userData.threejsToNative,hybridFit.sourceFrame.threejs_to_utm_matrix_row_major);
+    assert.equal(root.userData.fitConfigSHA256,hybridFit.configSHA256);
+    assert.equal(root.userData.fitArtifactSHA256,createHash('sha256').update(await readFile(new URL('../dist/data/hybrid-fit.json',import.meta.url))).digest('hex'));
+    for(const id of ['field','bowl','tower','context']){
+      const a=new THREE.Box3().setFromObject(expectedHybrid.components[id]),b=new THREE.Box3().setFromObject(gltf.scene.getObjectByName(id));
+      assert(a.min.distanceTo(b.min)<.0001&&a.max.distanceTo(b.max)<.0001,'Hybrid scale and fitted bounds retained');
+    }
+    assert(gltf.scene.getObjectByName('hybrid-observed-ground'));
+    assert(!gltf.scene.getObjectByName('exterior-stairs-2'),'Omitted pilot connector must stay omitted');
+    let instances=0;gltf.scene.getObjectByName('seats').traverse(n=>{if(n.isInstancedMesh)instances+=n.count;});assert.equal(instances,expectedHybrid.seatCount*2);
   }else{
     const field=gltf.scene.getObjectByName('field-envelope'),b=new THREE.Box3().setFromObject(field);
     assert(Math.abs(b.max.x-b.min.x-spec.parameters.fieldLength)<.005);
     assert(Math.abs(b.max.z-b.min.z-spec.parameters.fieldWidth)<.005);
     let instances=0;gltf.scene.getObjectByName('seats').traverse(n=>{if(n.isInstancedMesh)instances+=n.count;});assert(instances>0);
   }
-  results[mode]={componentIdentity:true,meterScale:true,coordinateMetadata:mode==='native',triangles:mode==='native'?triangles:undefined};
+  results[mode]={componentIdentity:true,meterScale:true,coordinateMetadata:mode!=='reference',triangles:mode==='native'?triangles:undefined};
 }
 const path=new URL('../dist/data/validation.json',import.meta.url),report=JSON.parse(await readFile(path));report.exportImportChecks=results;
 await writeFile(path,JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(results,null,2));
