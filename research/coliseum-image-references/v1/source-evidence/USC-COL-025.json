@@ -1,0 +1,145 @@
+{
+  "retrieved_date": "2026-11-30",
+  "permalink": "https://commons.wikimedia.org/w/index.php?curid=35473080&oldid=1201818005",
+  "commons_api_page": {
+    "pageid": 35473080,
+    "ns": 6,
+    "title": "File:Los Angeles Memorial Coliseum, 3911 S. Figueroa St. University Park 8.jpg",
+    "imagerepository": "local",
+    "imageinfo": [
+      {
+        "timestamp": "2014-09-18T23:23:19Z",
+        "size": 1471285,
+        "width": 5184,
+        "height": 3456,
+        "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Los_Angeles_Memorial_Coliseum%2C_3911_S._Figueroa_St._University_Park_8.jpg/3840px-Los_Angeles_Memorial_Coliseum%2C_3911_S._Figueroa_St._University_Park_8.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumbwidth": 3840,
+        "thumbheight": 2560,
+        "thumbattribs": {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Los_Angeles_Memorial_Coliseum%2C_3911_S._Figueroa_St._University_Park_8.jpg/3840px-Los_Angeles_Memorial_Coliseum%2C_3911_S._Figueroa_St._University_Park_8.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "decoding": "async",
+          "loading": "lazy",
+          "width": 3840,
+          "height": 2560
+        },
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Los_Angeles_Memorial_Coliseum%2C_3911_S._Figueroa_St._University_Park_8.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "descriptionurl": "https://commons.wikimedia.org/wiki/File:Los_Angeles_Memorial_Coliseum,_3911_S._Figueroa_St._University_Park_8.jpg",
+        "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/35473080",
+        "sha1": "c944cf17b6c7539b4138f89f43f90a56f048f163",
+        "extmetadata": {
+          "DateTime": {
+            "value": "2014-09-18 23:23:19",
+            "source": "mediawiki-metadata",
+            "hidden": ""
+          },
+          "ObjectName": {
+            "value": "Los Angeles Memorial Coliseum, 3911 S. Figueroa St. University Park 8",
+            "source": "mediawiki-metadata"
+          },
+          "CommonsMetadataExtension": {
+            "value": 1.2,
+            "source": "extension",
+            "hidden": ""
+          },
+          "Categories": {
+            "value": "Taken with Canon EOS 60D|Self-published work|National Register of Historic Places with known IDs|Images from Wikipedia Summer of Monuments|Los Angeles Memorial Coliseum peristyle gate|Unreviewed submissions from Wikipedia Summer of Monuments|Uploaded via Campaign:wsm",
+            "source": "commons-categories",
+            "hidden": ""
+          },
+          "Assessments": {
+            "value": "",
+            "source": "commons-categories",
+            "hidden": ""
+          },
+          "GPSLatitude": {
+            "value": "34.014167",
+            "source": "commons-desc-page"
+          },
+          "GPSLongitude": {
+            "value": "-118.287222",
+            "source": "commons-desc-page"
+          },
+          "GPSMapDatum": {
+            "value": "WGS-84",
+            "source": "commons-desc-page",
+            "hidden": ""
+          },
+          "ImageDescription": {
+            "value": "Los Angeles Memorial Coliseum, 3911 S. Figueroa St. University Park",
+            "source": "commons-desc-page"
+          },
+          "DateTimeOriginal": {
+            "value": "2012-04-15 14:58:15",
+            "source": "commons-desc-page"
+          },
+          "Credit": {
+            "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+            "source": "commons-desc-page"
+          },
+          "Artist": {
+            "value": "<a href=\"//commons.wikimedia.org/wiki/User:MikeJiroch\" class=\"mw-redirect\" title=\"User:MikeJiroch\">MikeJiroch</a>",
+            "source": "commons-desc-page"
+          },
+          "LicenseShortName": {
+            "value": "CC BY-SA 3.0",
+            "source": "commons-desc-page",
+            "hidden": ""
+          },
+          "UsageTerms": {
+            "value": "Creative Commons Attribution-Share Alike 3.0",
+            "source": "commons-desc-page"
+          },
+          "AttributionRequired": {
+            "value": "true",
+            "source": "commons-desc-page",
+            "hidden": ""
+          },
+          "LicenseUrl": {
+            "value": "https://creativecommons.org/licenses/by-sa/3.0",
+            "source": "commons-desc-page"
+          },
+          "Copyrighted": {
+            "value": "True",
+            "source": "commons-desc-page",
+            "hidden": ""
+          },
+          "Restrictions": {
+            "value": "",
+            "source": "commons-desc-page",
+            "hidden": ""
+          },
+          "License": {
+            "value": "cc-by-sa-3.0",
+            "source": "commons-templates",
+            "hidden": ""
+          }
+        }
+      }
+    ],
+    "revisions": [
+      {
+        "revid": 1201818005,
+        "parentid": 707796710,
+        "timestamp": "2026-04-22T18:11:04Z",
+        "slots": {
+          "main": {
+            "contentmodel": "wikitext",
+            "contentformat": "text/x-wiki",
+            "*": "=={{int:filedesc}}==\n{{Information\n|description={{en|1=Los Angeles Memorial Coliseum, 3911 S. Figueroa St. University Park}}{{NRHP|84003866}}\n|date=2012-04-15 14:58:15\n|source={{own}}\n|author=[[User:MikeJiroch|MikeJiroch]]\n|permission=\n|other_versions=\n}}\n{{Location dec|34.014167|-118.287222}}\n\n=={{int:license-header}}==\n{{self|cc-by-sa-3.0}}\n\n{{Wikipedia Summer of Monuments}}\n\n[[Category:Unreviewed submissions from Wikipedia Summer of Monuments]]\n[[Category:Uploaded via Campaign:wsm]]\n[[Category:Los Angeles Memorial Coliseum peristyle gate]]\n[[Category:Taken with Canon EOS 60D]]"
+          }
+        }
+      }
+    ]
+  },
+  "curation": {
+    "label": "Central arch soffit detail",
+    "components": [
+      "peristyle"
+    ],
+    "priority": "detail_archive",
+    "capture_date": "2012-04-15",
+    "configuration": "pre2019_exterior",
+    "model_use": "Central arch opening, curved soffit, adjacent smaller bays and stone joints.",
+    "limitations": "Upward perspective; painted/artistic soffit detail and rings need separate consideration for direct copying."
+  }
+}

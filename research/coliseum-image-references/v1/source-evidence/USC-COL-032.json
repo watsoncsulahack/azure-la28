@@ -1,0 +1,134 @@
+{
+  "retrieved_date": "2026-11-30",
+  "permalink": "https://commons.wikimedia.org/w/index.php?curid=115164319&oldid=1013635672",
+  "commons_api_page": {
+    "pageid": 115164319,
+    "ns": 6,
+    "title": "File:L.A. Coliseum Busch Light Clash.jpg",
+    "imagerepository": "local",
+    "imageinfo": [
+      {
+        "timestamp": "2022-02-11T06:58:22Z",
+        "size": 4833724,
+        "width": 4032,
+        "height": 3024,
+        "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/L.A._Coliseum_Busch_Light_Clash.jpg/3840px-L.A._Coliseum_Busch_Light_Clash.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumbwidth": 3840,
+        "thumbheight": 2880,
+        "thumbattribs": {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/L.A._Coliseum_Busch_Light_Clash.jpg/3840px-L.A._Coliseum_Busch_Light_Clash.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "decoding": "async",
+          "loading": "lazy",
+          "width": 3840,
+          "height": 2880
+        },
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/60/L.A._Coliseum_Busch_Light_Clash.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "descriptionurl": "https://commons.wikimedia.org/wiki/File:L.A._Coliseum_Busch_Light_Clash.jpg",
+        "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/115164319",
+        "sha1": "9ce51e735d676713a001dd9d8e747bf1386c9f30",
+        "extmetadata": {
+          "DateTime": {
+            "value": "2022-02-11 06:58:22",
+            "source": "mediawiki-metadata",
+            "hidden": ""
+          },
+          "ObjectName": {
+            "value": "L.A. Coliseum Busch Light Clash",
+            "source": "mediawiki-metadata"
+          },
+          "CommonsMetadataExtension": {
+            "value": 1.2,
+            "source": "extension",
+            "hidden": ""
+          },
+          "Categories": {
+            "value": "Interior of the Los Angeles Memorial Coliseum|2022 Busch Light Clash at The Coliseum|Self-published work|Photographs by TaurusEmerald",
+            "source": "commons-categories",
+            "hidden": ""
+          },
+          "Assessments": {
+            "value": "",
+            "source": "commons-categories",
+            "hidden": ""
+          },
+          "ImageDescription": {
+            "value": "The racing setup for the Busch Light Clash at the L.A. Coliseum.",
+            "source": "commons-desc-page"
+          },
+          "DateTimeOriginal": {
+            "value": "2022-02-06 11:41:08",
+            "source": "commons-desc-page"
+          },
+          "Credit": {
+            "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+            "source": "commons-desc-page"
+          },
+          "Artist": {
+            "value": "<a href=\"//commons.wikimedia.org/wiki/User:TaurusEmerald\" title=\"User:TaurusEmerald\">TaurusEmerald</a>",
+            "source": "commons-desc-page"
+          },
+          "LicenseShortName": {
+            "value": "CC BY-SA 4.0",
+            "source": "commons-desc-page",
+            "hidden": ""
+          },
+          "UsageTerms": {
+            "value": "Creative Commons Attribution-Share Alike 4.0",
+            "source": "commons-desc-page"
+          },
+          "AttributionRequired": {
+            "value": "true",
+            "source": "commons-desc-page",
+            "hidden": ""
+          },
+          "LicenseUrl": {
+            "value": "https://creativecommons.org/licenses/by-sa/4.0",
+            "source": "commons-desc-page"
+          },
+          "Copyrighted": {
+            "value": "True",
+            "source": "commons-desc-page",
+            "hidden": ""
+          },
+          "Restrictions": {
+            "value": "",
+            "source": "commons-desc-page",
+            "hidden": ""
+          },
+          "License": {
+            "value": "cc-by-sa-4.0",
+            "source": "commons-templates",
+            "hidden": ""
+          }
+        }
+      }
+    ],
+    "revisions": [
+      {
+        "revid": 1013635672,
+        "parentid": 1004576392,
+        "timestamp": "2025-03-25T21:44:41Z",
+        "slots": {
+          "main": {
+            "contentmodel": "wikitext",
+            "contentformat": "text/x-wiki",
+            "*": "=={{int:filedesc}}==\n{{Information\n|description={{en|1=The racing setup for the Busch Light Clash at the L.A. Coliseum.}}\n|date=2022-02-06 11:41:08\n|source={{own}}\n|author=[[User:TaurusEmerald|TaurusEmerald]]\n|permission=\n|other versions=\n}}\n\n=={{int:license-header}}==\n{{self|cc-by-sa-4.0}}\n\n[[Category:2022 Busch Light Clash at The Coliseum]]\n[[Category:Interior of the Los Angeles Memorial Coliseum]]\n[[Category:Photographs by TaurusEmerald]]"
+          }
+        }
+      }
+    ]
+  },
+  "curation": {
+    "label": "Lower red seats during 2022 event",
+    "components": [
+      "seats",
+      "bowl",
+      "circulation"
+    ],
+    "priority": "primary",
+    "capture_date": "2022-02-06",
+    "configuration": "nascar",
+    "model_use": "Visible red foreground seats, bowl row regularity and access-aisle pattern.",
+    "limitations": "Temporary track and crowd occlusion; no calibrated seat dimensions or mounting survey."
+  }
+}

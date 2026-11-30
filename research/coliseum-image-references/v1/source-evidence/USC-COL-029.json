@@ -1,0 +1,135 @@
+{
+  "retrieved_date": "2026-11-30",
+  "permalink": "https://commons.wikimedia.org/w/index.php?curid=49629930&oldid=1187421824",
+  "commons_api_page": {
+    "pageid": 49629930,
+    "ns": 6,
+    "title": "File:Los Angeles Memorial Coliseum (2010).jpg",
+    "imagerepository": "local",
+    "imageinfo": [
+      {
+        "timestamp": "2016-06-21T19:53:57Z",
+        "size": 3183401,
+        "width": 3008,
+        "height": 2000,
+        "thumburl": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Los_Angeles_Memorial_Coliseum_%282010%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "thumbwidth": 3840,
+        "thumbheight": 2553,
+        "thumbattribs": {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Los_Angeles_Memorial_Coliseum_%282010%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "decoding": "async",
+          "loading": "lazy",
+          "width": 3840,
+          "height": 2553
+        },
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Los_Angeles_Memorial_Coliseum_%282010%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "descriptionurl": "https://commons.wikimedia.org/wiki/File:Los_Angeles_Memorial_Coliseum_(2010).jpg",
+        "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/49629930",
+        "sha1": "7229e72121f60c27bcded2167f7b2b20ce6624b6",
+        "extmetadata": {
+          "DateTime": {
+            "value": "2016-06-21 19:53:57",
+            "source": "mediawiki-metadata",
+            "hidden": ""
+          },
+          "ObjectName": {
+            "value": "Los Angeles Memorial Coliseum (2010)",
+            "source": "mediawiki-metadata"
+          },
+          "CommonsMetadataExtension": {
+            "value": 1.2,
+            "source": "extension",
+            "hidden": ""
+          },
+          "Categories": {
+            "value": "Los Angeles Memorial Coliseum|Images with extracted images|Flickr images reviewed by trusted users",
+            "source": "commons-categories",
+            "hidden": ""
+          },
+          "Assessments": {
+            "value": "",
+            "source": "commons-categories",
+            "hidden": ""
+          },
+          "ImageDescription": {
+            "value": "Los Angeles Memorial Coliseum (year 2010)",
+            "source": "commons-desc-page"
+          },
+          "DateTimeOriginal": {
+            "value": "2010-08-12 11:50:34",
+            "source": "commons-desc-page"
+          },
+          "Credit": {
+            "value": "<a rel=\"nofollow\" class=\"external free\" href=\"https://www.flickr.com/photos/84263554@N00/4886735183/\">https://www.flickr.com/photos/84263554@N00/4886735183/</a>",
+            "source": "commons-desc-page"
+          },
+          "Artist": {
+            "value": "Ron Reiring",
+            "source": "commons-desc-page"
+          },
+          "LicenseShortName": {
+            "value": "CC BY 2.0",
+            "source": "commons-desc-page",
+            "hidden": ""
+          },
+          "UsageTerms": {
+            "value": "Creative Commons Attribution 2.0",
+            "source": "commons-desc-page"
+          },
+          "AttributionRequired": {
+            "value": "true",
+            "source": "commons-desc-page",
+            "hidden": ""
+          },
+          "LicenseUrl": {
+            "value": "https://creativecommons.org/licenses/by/2.0",
+            "source": "commons-desc-page"
+          },
+          "Copyrighted": {
+            "value": "True",
+            "source": "commons-desc-page",
+            "hidden": ""
+          },
+          "Restrictions": {
+            "value": "",
+            "source": "commons-desc-page",
+            "hidden": ""
+          },
+          "License": {
+            "value": "cc-by-2.0",
+            "source": "commons-templates",
+            "hidden": ""
+          }
+        }
+      }
+    ],
+    "revisions": [
+      {
+        "revid": 1187421824,
+        "parentid": 896114138,
+        "timestamp": "2026-03-27T05:47:20Z",
+        "slots": {
+          "main": {
+            "contentmodel": "wikitext",
+            "contentformat": "text/x-wiki",
+            "*": "=={{int:filedesc}}==\n{{Information\n|description={{en|1=Los Angeles Memorial Coliseum (year 2010)}}\n|date=2010-08-12 11:50:34\n|source=https://www.flickr.com/photos/84263554@N00/4886735183/\n|author=Ron Reiring\n|permission=\n|other versions={{Image extracted|1=Los Angeles Memorial Coliseum (USA) 2010.jpg}}\n}}\n\n=={{int:license-header}}==\n{{Flickrreview|INeverCry|2016-06-21}}{{cc-by-2.0}}\n\n[[Category:Los Angeles Memorial Coliseum]]"
+          }
+        }
+      }
+    ]
+  },
+  "curation": {
+    "label": "Historical aerial in 2010",
+    "components": [
+      "bowl",
+      "field",
+      "peristyle",
+      "context"
+    ],
+    "priority": "historical_only",
+    "capture_date": "2010-08-12",
+    "configuration": "pre2019_aerial",
+    "model_use": "Pre-renovation bowl and exterior footprint for comparison with modern aerial.",
+    "limitations": "Predates modern tower and seating renovation; do not transfer historical layout into the current model."
+  }
+}

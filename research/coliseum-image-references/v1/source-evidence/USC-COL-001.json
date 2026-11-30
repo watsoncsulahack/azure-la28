@@ -1,0 +1,137 @@
+{
+  "retrieved_date": "2026-11-30",
+  "permalink": "https://commons.wikimedia.org/w/index.php?curid=174716422&oldid=1173422166",
+  "commons_api_page": {
+    "pageid": 174716422,
+    "ns": 6,
+    "title": "File:Los Angeles Memorial Coliseum.png",
+    "imagerepository": "local",
+    "imageinfo": [
+      {
+        "timestamp": "2025-09-08T22:43:10Z",
+        "size": 78322622,
+        "width": 8064,
+        "height": 5644,
+        "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Los_Angeles_Memorial_Coliseum.png/3840px-Los_Angeles_Memorial_Coliseum.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumbwidth": 3840,
+        "thumbheight": 2688,
+        "thumbattribs": {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Los_Angeles_Memorial_Coliseum.png/3840px-Los_Angeles_Memorial_Coliseum.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "decoding": "async",
+          "loading": "lazy",
+          "width": 3840,
+          "height": 2688
+        },
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Los_Angeles_Memorial_Coliseum.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "descriptionurl": "https://commons.wikimedia.org/wiki/File:Los_Angeles_Memorial_Coliseum.png",
+        "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/174716422",
+        "sha1": "874c8d1029f01229e1ff390460e93c9ca8e34138",
+        "extmetadata": {
+          "DateTime": {
+            "value": "2025-09-08 22:43:10",
+            "source": "mediawiki-metadata",
+            "hidden": ""
+          },
+          "ObjectName": {
+            "value": "Los Angeles Memorial Coliseum",
+            "source": "mediawiki-metadata"
+          },
+          "CommonsMetadataExtension": {
+            "value": 1.2,
+            "source": "extension",
+            "hidden": ""
+          },
+          "Categories": {
+            "value": "Los Angeles Memorial Coliseum|Self-published work|Aerial photographs of American football venues in the United States|Sports venues in the United States photographed in 2025|Photographs by Quintin Soloviev",
+            "source": "commons-categories",
+            "hidden": ""
+          },
+          "Assessments": {
+            "value": "",
+            "source": "commons-categories",
+            "hidden": ""
+          },
+          "ImageDescription": {
+            "value": "Aerial view of Los Angeles Memorial Coliseum",
+            "source": "commons-desc-page"
+          },
+          "DateTimeOriginal": {
+            "value": "2025-08-18",
+            "source": "commons-desc-page"
+          },
+          "Credit": {
+            "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+            "source": "commons-desc-page"
+          },
+          "Artist": {
+            "value": "<a href=\"//commons.wikimedia.org/wiki/User:Quintinsoloviev\" class=\"mw-redirect\" title=\"User:Quintinsoloviev\">Quintin Soloviev</a>",
+            "source": "commons-desc-page"
+          },
+          "LicenseShortName": {
+            "value": "CC BY 4.0",
+            "source": "commons-desc-page",
+            "hidden": ""
+          },
+          "UsageTerms": {
+            "value": "Creative Commons Attribution 4.0",
+            "source": "commons-desc-page"
+          },
+          "AttributionRequired": {
+            "value": "true",
+            "source": "commons-desc-page",
+            "hidden": ""
+          },
+          "LicenseUrl": {
+            "value": "https://creativecommons.org/licenses/by/4.0",
+            "source": "commons-desc-page"
+          },
+          "Copyrighted": {
+            "value": "True",
+            "source": "commons-desc-page",
+            "hidden": ""
+          },
+          "Restrictions": {
+            "value": "",
+            "source": "commons-desc-page",
+            "hidden": ""
+          },
+          "License": {
+            "value": "cc-by-4.0",
+            "source": "commons-templates",
+            "hidden": ""
+          }
+        }
+      }
+    ],
+    "revisions": [
+      {
+        "revid": 1173422166,
+        "parentid": 1153073577,
+        "timestamp": "2026-02-28T11:09:17Z",
+        "slots": {
+          "main": {
+            "contentmodel": "wikitext",
+            "contentformat": "text/x-wiki",
+            "*": "=={{int:filedesc}}==\n{{Information\n|description={{en|1=Aerial view of Los Angeles Memorial Coliseum}}\n|date=2025-08-18\n|source={{own}}\n|author=[[User:Quintinsoloviev|Quintin Soloviev]]\n|permission=\n|other versions=\n}}\n\n=={{int:license-header}}==\n{{self|cc-by-4.0}}\n\n[[Category:Los Angeles Memorial Coliseum| ]]\n[[Category:Aerial photographs of American football venues in the United States]]\n[[Category:Photographs by Quintin Soloviev]]\n[[Category:Sports venues in the United States photographed in 2025]]"
+          }
+        }
+      }
+    ]
+  },
+  "curation": {
+    "label": "Modern stadium aerial",
+    "components": [
+      "bowl",
+      "seats",
+      "tower",
+      "field",
+      "peristyle",
+      "context"
+    ],
+    "priority": "primary",
+    "capture_date": "2025-08-18",
+    "configuration": "modern_aerial",
+    "model_use": "Overall bowl footprint, radial aisles, seat blocks, modern tower massing and field-to-stands relationship.",
+    "limitations": "Oblique aerial perspective; use controls to solve camera pose before inferring dimensions."
+  }
+}

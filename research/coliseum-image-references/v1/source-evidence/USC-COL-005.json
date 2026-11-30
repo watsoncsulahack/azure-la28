@@ -1,0 +1,148 @@
+{
+  "retrieved_date": "2026-11-30",
+  "permalink": "https://commons.wikimedia.org/w/index.php?curid=195181716&oldid=1298707594",
+  "commons_api_page": {
+    "pageid": 195181716,
+    "ns": 6,
+    "title": "File:LA Coliseum America250 July 4 II.jpg",
+    "imagerepository": "local",
+    "imageinfo": [
+      {
+        "timestamp": "2026-07-05T16:50:09Z",
+        "size": 2726371,
+        "width": 3952,
+        "height": 2222,
+        "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/LA_Coliseum_America250_July_4_II.jpg/3840px-LA_Coliseum_America250_July_4_II.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumbwidth": 3840,
+        "thumbheight": 2159,
+        "thumbattribs": {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/LA_Coliseum_America250_July_4_II.jpg/3840px-LA_Coliseum_America250_July_4_II.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "decoding": "async",
+          "loading": "lazy",
+          "width": 3840,
+          "height": 2159
+        },
+        "url": "https://upload.wikimedia.org/wikipedia/commons/1/1c/LA_Coliseum_America250_July_4_II.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "descriptionurl": "https://commons.wikimedia.org/wiki/File:LA_Coliseum_America250_July_4_II.jpg",
+        "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/195181716",
+        "sha1": "7f6e12c03acdd43630e9cafd750f8a5fa9b55038",
+        "extmetadata": {
+          "DateTime": {
+            "value": "2026-07-05 16:50:09",
+            "source": "mediawiki-metadata",
+            "hidden": ""
+          },
+          "ObjectName": {
+            "value": "LA Coliseum America250 July 4 II",
+            "source": "mediawiki-metadata"
+          },
+          "CommonsMetadataExtension": {
+            "value": 1.2,
+            "source": "extension",
+            "hidden": ""
+          },
+          "Categories": {
+            "value": "CC-Zero|Interior of the Los Angeles Memorial Coliseum|Self-published work|Files with coordinates missing SDC location of creation|Photographs by Alexis Doine|United States photographs taken on 2026-07-04|July 2026 in Los Angeles|LA Coliseum America250 July 4",
+            "source": "commons-categories",
+            "hidden": ""
+          },
+          "Assessments": {
+            "value": "",
+            "source": "commons-categories",
+            "hidden": ""
+          },
+          "GPSLatitude": {
+            "value": "34.013553",
+            "source": "commons-desc-page"
+          },
+          "GPSLongitude": {
+            "value": "-118.288964",
+            "source": "commons-desc-page"
+          },
+          "GPSMapDatum": {
+            "value": "WGS-84",
+            "source": "commons-desc-page",
+            "hidden": ""
+          },
+          "ImageDescription": {
+            "value": "LA Coliseum America250 July.",
+            "source": "commons-desc-page"
+          },
+          "DateTimeOriginal": {
+            "value": "2026-07-04 18:36:04",
+            "source": "commons-desc-page"
+          },
+          "Credit": {
+            "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+            "source": "commons-desc-page"
+          },
+          "Artist": {
+            "value": "Alexis Doine",
+            "source": "commons-desc-page"
+          },
+          "LicenseShortName": {
+            "value": "CC0",
+            "source": "commons-desc-page",
+            "hidden": ""
+          },
+          "UsageTerms": {
+            "value": "Creative Commons Zero, Public Domain Dedication",
+            "source": "commons-desc-page"
+          },
+          "AttributionRequired": {
+            "value": "false",
+            "source": "commons-desc-page",
+            "hidden": ""
+          },
+          "LicenseUrl": {
+            "value": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+            "source": "commons-desc-page"
+          },
+          "Copyrighted": {
+            "value": "True",
+            "source": "commons-desc-page",
+            "hidden": ""
+          },
+          "Restrictions": {
+            "value": "",
+            "source": "commons-desc-page",
+            "hidden": ""
+          },
+          "License": {
+            "value": "cc0",
+            "source": "commons-templates",
+            "hidden": ""
+          }
+        }
+      }
+    ],
+    "revisions": [
+      {
+        "revid": 1298707594,
+        "parentid": 1250709508,
+        "timestamp": "2026-11-09T23:33:58Z",
+        "slots": {
+          "main": {
+            "contentmodel": "wikitext",
+            "contentformat": "text/x-wiki",
+            "*": "=={{int:filedesc}}==\n{{Information\n|description={{en|1=LA Coliseum America250 July.}}\n|date=2026-07-04 18:36:04\n|source={{own}}\n|author=Alexis Doine\n|permission=\n|other versions=\n}}\n{{Location|34.013553|-118.288964|heading:79.26998904709748}}\n\n=={{int:license-header}}==\n{{self|cc-zero}}\n\n[[Category:Photographs by Alexis Doine]]\n[[Category:United States photographs taken on 2026-07-04]]\n[[Category:July 2026 in Los Angeles]]\n[[Category:LA Coliseum America250 July 4]]\n[[Category:Interior of the Los Angeles Memorial Coliseum]]"
+          }
+        }
+      }
+    ]
+  },
+  "curation": {
+    "label": "Recent peristyle and seating view",
+    "components": [
+      "peristyle",
+      "bowl",
+      "seats",
+      "circulation"
+    ],
+    "priority": "primary",
+    "capture_date": "2026-07-04",
+    "configuration": "concert",
+    "model_use": "Peristyle openings, adjacent seating terraces and broad access-stair pattern.",
+    "limitations": "Concert stage, event signage and field seating are temporary; same capture session as other July 4 views."
+  }
+}

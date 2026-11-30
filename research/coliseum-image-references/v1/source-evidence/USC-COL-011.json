@@ -1,0 +1,146 @@
+{
+  "retrieved_date": "2026-11-30",
+  "permalink": "https://commons.wikimedia.org/w/index.php?curid=145938067&oldid=970878943",
+  "commons_api_page": {
+    "pageid": 145938067,
+    "ns": 6,
+    "title": "File:2024 Busch Light Clash at The Coliseum - Sarah Stierch 10.jpg",
+    "imagerepository": "local",
+    "imageinfo": [
+      {
+        "timestamp": "2024-02-29T05:49:00Z",
+        "size": 1993365,
+        "width": 4032,
+        "height": 3024,
+        "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/2024_Busch_Light_Clash_at_The_Coliseum_-_Sarah_Stierch_10.jpg/3840px-2024_Busch_Light_Clash_at_The_Coliseum_-_Sarah_Stierch_10.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumbwidth": 3840,
+        "thumbheight": 2880,
+        "thumbattribs": {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/2024_Busch_Light_Clash_at_The_Coliseum_-_Sarah_Stierch_10.jpg/3840px-2024_Busch_Light_Clash_at_The_Coliseum_-_Sarah_Stierch_10.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "decoding": "async",
+          "loading": "lazy",
+          "width": 3840,
+          "height": 2880
+        },
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/2e/2024_Busch_Light_Clash_at_The_Coliseum_-_Sarah_Stierch_10.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "descriptionurl": "https://commons.wikimedia.org/wiki/File:2024_Busch_Light_Clash_at_The_Coliseum_-_Sarah_Stierch_10.jpg",
+        "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/145938067",
+        "sha1": "5dad4aed737acde9445ff32f535d0935709ff81f",
+        "extmetadata": {
+          "DateTime": {
+            "value": "2024-02-29 05:49:00",
+            "source": "mediawiki-metadata",
+            "hidden": ""
+          },
+          "ObjectName": {
+            "value": "2024 Busch Light Clash at The Coliseum - Sarah Stierch 10",
+            "source": "mediawiki-metadata"
+          },
+          "CommonsMetadataExtension": {
+            "value": 1.2,
+            "source": "extension",
+            "hidden": ""
+          },
+          "Categories": {
+            "value": "Interior of the Los Angeles Memorial Coliseum|Self-published work|Photos by Sarah Stierch|Files with coordinates missing SDC location of creation|United States photographs taken on 2024-02-03|2024 Busch Light Clash at The Coliseum",
+            "source": "commons-categories",
+            "hidden": ""
+          },
+          "Assessments": {
+            "value": "",
+            "source": "commons-categories",
+            "hidden": ""
+          },
+          "GPSLatitude": {
+            "value": "34.013367",
+            "source": "commons-desc-page"
+          },
+          "GPSLongitude": {
+            "value": "-118.287536",
+            "source": "commons-desc-page"
+          },
+          "GPSMapDatum": {
+            "value": "WGS-84",
+            "source": "commons-desc-page",
+            "hidden": ""
+          },
+          "ImageDescription": {
+            "value": "2024 Busch Light Clash at The Coliseum",
+            "source": "commons-desc-page"
+          },
+          "DateTimeOriginal": {
+            "value": "Taken on 3 February 2024",
+            "source": "commons-desc-page"
+          },
+          "Credit": {
+            "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+            "source": "commons-desc-page"
+          },
+          "Artist": {
+            "value": "<a href=\"//commons.wikimedia.org/wiki/User:Missvain\" title=\"User:Missvain\">Missvain</a>",
+            "source": "commons-desc-page"
+          },
+          "LicenseShortName": {
+            "value": "CC BY 4.0",
+            "source": "commons-desc-page",
+            "hidden": ""
+          },
+          "UsageTerms": {
+            "value": "Creative Commons Attribution 4.0",
+            "source": "commons-desc-page"
+          },
+          "AttributionRequired": {
+            "value": "true",
+            "source": "commons-desc-page",
+            "hidden": ""
+          },
+          "LicenseUrl": {
+            "value": "https://creativecommons.org/licenses/by/4.0",
+            "source": "commons-desc-page"
+          },
+          "Copyrighted": {
+            "value": "True",
+            "source": "commons-desc-page",
+            "hidden": ""
+          },
+          "Restrictions": {
+            "value": "",
+            "source": "commons-desc-page",
+            "hidden": ""
+          },
+          "License": {
+            "value": "cc-by-4.0",
+            "source": "commons-templates",
+            "hidden": ""
+          }
+        }
+      }
+    ],
+    "revisions": [
+      {
+        "revid": 970878943,
+        "parentid": 903478460,
+        "timestamp": "2024-12-16T05:03:35Z",
+        "slots": {
+          "main": {
+            "contentmodel": "wikitext",
+            "contentformat": "text/x-wiki",
+            "*": "==Want to use this image on your website, in your publication, or remix it for artistic purposes?==\n{{Sarah Stierch attribution}}\n\n\n=={{int:filedesc}}==\n{{Information\n|description={{en|1=2024 Busch Light Clash at The Coliseum}}\n|date={{Taken on|2024-02-03|location=United States}}\n|source={{own}}\n|author=[[User:Missvain|Missvain]]\n|permission=\n|other versions=\n}}\n{{Location|34.013367|-118.287536|heading:47.97979736328125}}\n\n=={{int:license-header}}==\n{{self|cc-by-4.0}}\n\n[[Category:2024 Busch Light Clash at The Coliseum]]\n[[Category:Interior of the Los Angeles Memorial Coliseum]]\n[[Category:Photos by Sarah Stierch]]"
+          }
+        }
+      }
+    ]
+  },
+  "curation": {
+    "label": "Interior peristyle elevation",
+    "components": [
+      "peristyle",
+      "circulation"
+    ],
+    "priority": "primary",
+    "capture_date": "2024-02-03",
+    "configuration": "nascar",
+    "model_use": "Interior rhythm of arch bays, central tower and cauldron silhouette.",
+    "limitations": "Stage, screen and red banners are event installations; avoid baking them into architecture."
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "retrieved_date": "2026-11-30",
+  "permalink": "https://commons.wikimedia.org/w/index.php?curid=145970084&oldid=970879004",
+  "commons_api_page": {
+    "pageid": 145970084,
+    "ns": 6,
+    "title": "File:2024 Busch Light Clash at The Coliseum - Sarah Stierch 25.jpg",
+    "imagerepository": "local",
+    "imageinfo": [
+      {
+        "timestamp": "2024-03-01T04:28:54Z",
+        "size": 3494018,
+        "width": 4284,
+        "height": 5712,
+        "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/2024_Busch_Light_Clash_at_The_Coliseum_-_Sarah_Stierch_25.jpg/3840px-2024_Busch_Light_Clash_at_The_Coliseum_-_Sarah_Stierch_25.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumbwidth": 2880,
+        "thumbheight": 3840,
+        "thumbattribs": {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/2024_Busch_Light_Clash_at_The_Coliseum_-_Sarah_Stierch_25.jpg/3840px-2024_Busch_Light_Clash_at_The_Coliseum_-_Sarah_Stierch_25.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "decoding": "async",
+          "loading": "lazy",
+          "width": 2880,
+          "height": 3840
+        },
+        "url": "https://upload.wikimedia.org/wikipedia/commons/f/f1/2024_Busch_Light_Clash_at_The_Coliseum_-_Sarah_Stierch_25.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "descriptionurl": "https://commons.wikimedia.org/wiki/File:2024_Busch_Light_Clash_at_The_Coliseum_-_Sarah_Stierch_25.jpg",
+        "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/145970084",
+        "sha1": "2a096a40be5d13e7a55d2c481fa9a9f910d85f3f",
+        "extmetadata": {
+          "DateTime": {
+            "value": "2024-03-01 04:28:54",
+            "source": "mediawiki-metadata",
+            "hidden": ""
+          },
+          "ObjectName": {
+            "value": "2024 Busch Light Clash at The Coliseum - Sarah Stierch 25",
+            "source": "mediawiki-metadata"
+          },
+          "CommonsMetadataExtension": {
+            "value": 1.2,
+            "source": "extension",
+            "hidden": ""
+          },
+          "Categories": {
+            "value": "Interior of the Los Angeles Memorial Coliseum|Self-published work|Photos by Sarah Stierch|Files with coordinates missing SDC location of creation|United States photographs taken on 2024-02-03|2024 Busch Light Clash at The Coliseum",
+            "source": "commons-categories",
+            "hidden": ""
+          },
+          "Assessments": {
+            "value": "",
+            "source": "commons-categories",
+            "hidden": ""
+          },
+          "GPSLatitude": {
+            "value": "34.011867",
+            "source": "commons-desc-page"
+          },
+          "GPSLongitude": {
+            "value": "-118.289489",
+            "source": "commons-desc-page"
+          },
+          "GPSMapDatum": {
+            "value": "WGS-84",
+            "source": "commons-desc-page",
+            "hidden": ""
+          },
+          "ImageDescription": {
+            "value": "2024 Busch Light Clash at The Coliseum",
+            "source": "commons-desc-page"
+          },
+          "DateTimeOriginal": {
+            "value": "Taken on 3 February 2024",
+            "source": "commons-desc-page"
+          },
+          "Credit": {
+            "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+            "source": "commons-desc-page"
+          },
+          "Artist": {
+            "value": "<a href=\"//commons.wikimedia.org/wiki/User:Missvain\" title=\"User:Missvain\">Missvain</a>",
+            "source": "commons-desc-page"
+          },
+          "LicenseShortName": {
+            "value": "CC BY 4.0",
+            "source": "commons-desc-page",
+            "hidden": ""
+          },
+          "UsageTerms": {
+            "value": "Creative Commons Attribution 4.0",
+            "source": "commons-desc-page"
+          },
+          "AttributionRequired": {
+            "value": "true",
+            "source": "commons-desc-page",
+            "hidden": ""
+          },
+          "LicenseUrl": {
+            "value": "https://creativecommons.org/licenses/by/4.0",
+            "source": "commons-desc-page"
+          },
+          "Copyrighted": {
+            "value": "True",
+            "source": "commons-desc-page",
+            "hidden": ""
+          },
+          "Restrictions": {
+            "value": "",
+            "source": "commons-desc-page",
+            "hidden": ""
+          },
+          "License": {
+            "value": "cc-by-4.0",
+            "source": "commons-templates",
+            "hidden": ""
+          }
+        }
+      }
+    ],
+    "revisions": [
+      {
+        "revid": 970879004,
+        "parentid": 903478539,
+        "timestamp": "2024-12-16T05:03:50Z",
+        "slots": {
+          "main": {
+            "contentmodel": "wikitext",
+            "contentformat": "text/x-wiki",
+            "*": "==Want to use this image on your website, in your publication, or remix it for artistic purposes?==\n{{Sarah Stierch attribution}}\n\n=={{int:filedesc}}==\n{{Information\n|description={{en|1=2024 Busch Light Clash at The Coliseum}}\n|date={{Taken on|2024-02-03|location=United States}}\n|source={{own}}\n|author=[[User:Missvain|Missvain]]\n|permission=\n|other versions=\n}}\n{{Location|34.011867|-118.289489|heading:296.4601132269686}}\n\n=={{int:license-header}}==\n{{self|cc-by-4.0}}\n\n[[Category:2024 Busch Light Clash at The Coliseum]]\n[[Category:Photos by Sarah Stierch]]\n[[Category:Interior of the Los Angeles Memorial Coliseum]]"
+          }
+        }
+      }
+    ]
+  },
+  "curation": {
+    "label": "Facade detail near Olympic rings",
+    "components": [
+      "peristyle"
+    ],
+    "priority": "secondary",
+    "capture_date": "2024-02-03",
+    "configuration": "nascar_exterior",
+    "model_use": "Stone surface tone, shallow openings, coping and wall-plane offsets.",
+    "limitations": "Strong upward perspective; Olympic rings are trademarks, not a cleared branding asset."
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "retrieved_date": "2026-11-30",
+  "permalink": "https://commons.wikimedia.org/w/index.php?curid=195183007&oldid=1299546050",
+  "commons_api_page": {
+    "pageid": 195183007,
+    "ns": 6,
+    "title": "File:Olympic Gateway from interior of the LA Coliseum.jpg",
+    "imagerepository": "local",
+    "imageinfo": [
+      {
+        "timestamp": "2026-07-05T17:26:44Z",
+        "size": 1568092,
+        "width": 2268,
+        "height": 4032,
+        "thumburl": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Olympic_Gateway_from_interior_of_the_LA_Coliseum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "thumbwidth": 2160,
+        "thumbheight": 3840,
+        "thumbattribs": {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Olympic_Gateway_from_interior_of_the_LA_Coliseum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "decoding": "async",
+          "loading": "lazy",
+          "width": 2160,
+          "height": 3840
+        },
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Olympic_Gateway_from_interior_of_the_LA_Coliseum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "descriptionurl": "https://commons.wikimedia.org/wiki/File:Olympic_Gateway_from_interior_of_the_LA_Coliseum.jpg",
+        "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/195183007",
+        "sha1": "7accfe3044548aa6c6be488e2498fd225a288c72",
+        "extmetadata": {
+          "DateTime": {
+            "value": "2026-07-05 17:26:44",
+            "source": "mediawiki-metadata",
+            "hidden": ""
+          },
+          "ObjectName": {
+            "value": "Olympic Gateway from interior of the LA Coliseum",
+            "source": "mediawiki-metadata"
+          },
+          "CommonsMetadataExtension": {
+            "value": 1.2,
+            "source": "extension",
+            "hidden": ""
+          },
+          "Categories": {
+            "value": "CC-Zero|Interior of the Los Angeles Memorial Coliseum|Self-published work|Files with coordinates missing SDC location of creation|Olympic Gateway (sculpture)|Photographs by Alexis Doine|United States photographs taken on 2026-07-04|July 2026 in Los Angeles|LA Coliseum America250 July 4",
+            "source": "commons-categories",
+            "hidden": ""
+          },
+          "Assessments": {
+            "value": "",
+            "source": "commons-categories",
+            "hidden": ""
+          },
+          "GPSLatitude": {
+            "value": "34.013389",
+            "source": "commons-desc-page"
+          },
+          "GPSLongitude": {
+            "value": "-118.288972",
+            "source": "commons-desc-page"
+          },
+          "GPSMapDatum": {
+            "value": "WGS-84",
+            "source": "commons-desc-page",
+            "hidden": ""
+          },
+          "ImageDescription": {
+            "value": "Olympic Gateway from interior of the LA Coliseum.",
+            "source": "commons-desc-page"
+          },
+          "DateTimeOriginal": {
+            "value": "2026-07-04 19:10:56",
+            "source": "commons-desc-page"
+          },
+          "Credit": {
+            "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+            "source": "commons-desc-page"
+          },
+          "Artist": {
+            "value": "Alexis Doine",
+            "source": "commons-desc-page"
+          },
+          "LicenseShortName": {
+            "value": "CC0",
+            "source": "commons-desc-page",
+            "hidden": ""
+          },
+          "UsageTerms": {
+            "value": "Creative Commons Zero, Public Domain Dedication",
+            "source": "commons-desc-page"
+          },
+          "AttributionRequired": {
+            "value": "false",
+            "source": "commons-desc-page",
+            "hidden": ""
+          },
+          "LicenseUrl": {
+            "value": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+            "source": "commons-desc-page"
+          },
+          "Copyrighted": {
+            "value": "True",
+            "source": "commons-desc-page",
+            "hidden": ""
+          },
+          "Restrictions": {
+            "value": "",
+            "source": "commons-desc-page",
+            "hidden": ""
+          },
+          "License": {
+            "value": "cc0",
+            "source": "commons-templates",
+            "hidden": ""
+          }
+        }
+      }
+    ],
+    "revisions": [
+      {
+        "revid": 1299546050,
+        "parentid": 1250709520,
+        "timestamp": "2026-11-11T10:19:37Z",
+        "slots": {
+          "main": {
+            "contentmodel": "wikitext",
+            "contentformat": "text/x-wiki",
+            "*": "=={{int:filedesc}}==\n{{Information\n|description={{en|1=Olympic Gateway from interior of the LA Coliseum.}}\n|date=2026-07-04 19:10:56\n|source={{own}}\n|author=Alexis Doine\n|permission=\n|other versions=\n}}\n{{Location|34.013389|-118.288972|heading:67.61860652436569}}\n\n=={{int:license-header}}==\n{{self|cc-zero}}\n\n[[Category:Photographs by Alexis Doine]]\n[[Category:United States photographs taken on 2026-07-04]]\n[[Category:July 2026 in Los Angeles]]\n[[Category:LA Coliseum America250 July 4]]\n[[Category:Olympic Gateway (sculpture)]]\n[[Category:Interior of the Los Angeles Memorial Coliseum]]"
+          }
+        }
+      }
+    ]
+  },
+  "curation": {
+    "label": "Central peristyle from inside",
+    "components": [
+      "peristyle",
+      "circulation"
+    ],
+    "priority": "primary",
+    "capture_date": "2026-07-04",
+    "configuration": "concert",
+    "model_use": "Central arch tower, cauldron profile and lower interior wall/stair relationship.",
+    "limitations": "Long-range narrow view; event screens and banners are temporary. Filename mentions gateway but this view primarily shows the peristyle."
+  }
+}
