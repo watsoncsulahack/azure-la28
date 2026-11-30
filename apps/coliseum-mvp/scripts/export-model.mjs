@@ -22,7 +22,7 @@ for(const mode of ['native','reference','hybrid']){
   const jsonSize=bytes.readUInt32LE(12),gltf=JSON.parse(bytes.toString('utf8',20,20+jsonSize).trim());
   for(const c of spec.components)if(!gltf.nodes.some(n=>n.name===c.id))throw Error(`Missing exported component ${c.id}`);
   if(mode==='reference'&&!gltf.extensionsUsed?.includes('EXT_mesh_gpu_instancing'))throw Error('Reference seating instance transforms lost');
-  const name=mode==='hybrid'?`coliseum-hybrid-${spec.revision}.glb`:mode==='native'?`coliseum-${spec.revision}.glb`:`coliseum-reference-${spec.revision}.glb`;
+  const name=mode==='hybrid'?`coliseum-hybrid-${spec.viewerVersion??spec.revision}.glb`:mode==='native'?`coliseum-${spec.viewerVersion??spec.revision}.glb`:`coliseum-reference-${spec.viewerVersion??spec.revision}.glb`;
   const target=new URL(`../dist/${name}`,import.meta.url);await writeFile(target,bytes);
   console.log(JSON.stringify({file:name,representation:mode,bytes:bytes.length,nodes:gltf.nodes.length,componentIdentitiesPreserved:true}));
 }

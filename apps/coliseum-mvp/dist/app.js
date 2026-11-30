@@ -1,13 +1,13 @@
 import * as THREE from './vendor/three.module.js';
 import {OrbitControls} from './vendor/OrbitControls.js';
-import {buildVenue,checkModel} from './model.js?v=0.4.0';
-import {moveAgent,findSurface,movementVector,EXPLORE_SPEED,FAST_SPEED} from './navigation.js?v=0.4.0';
-import {attachJoystick} from './joystick.js?v=0.4.0';
-import {createMapCamera,resizeMapCamera,createOrbitCamera,fitOrbitCamera,zoomOrbitCamera} from './cameras.js?v=0.4.0';
-import {attachLookControls} from './touch-look.js?v=0.4.0';
-import {buildEvidenceOverlay} from './geospatial-overlay.js?v=0.4.0';
-import {loadNativeSurface} from './native-surface.js?v=0.4.0';
-import {setEvidenceColors} from './hybrid-model.js?v=0.4.0';
+import {buildVenue,checkModel} from './model.js?v=0.4.1';
+import {moveAgent,findSurface,movementVector,EXPLORE_SPEED,FAST_SPEED} from './navigation.js?v=0.4.1';
+import {attachJoystick} from './joystick.js?v=0.4.1';
+import {createMapCamera,resizeMapCamera,createOrbitCamera,fitOrbitCamera,zoomOrbitCamera} from './cameras.js?v=0.4.1';
+import {attachLookControls} from './touch-look.js?v=0.4.1';
+import {buildEvidenceOverlay} from './geospatial-overlay.js?v=0.4.1';
+import {loadNativeSurface} from './native-surface.js?v=0.4.1';
+import {setEvidenceColors} from './hybrid-model.js?v=0.4.1';
 
 const $=s=>document.querySelector(s);
 let toastTimer;
@@ -15,7 +15,7 @@ function toast(message){$('#toast').textContent=message;$('#toast').classList.ad
 function download(data,name,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);}
 
 async function main(){
-  const spec=await fetch('./data/venue.json?v=0.4.0').then(r=>{if(!r.ok)throw Error('Model inputs could not be loaded.');return r.json();});
+  const spec=await fetch('./data/venue.json?v=0.4.1').then(r=>{if(!r.ok)throw Error('Model inputs could not be loaded.');return r.json();});
   const viewport=$('#viewport'),touchDevice=matchMedia('(pointer:coarse)').matches,motionQuery=matchMedia('(prefers-reduced-motion:reduce)');
   let renderer;
   try{renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});}catch{throw Error('This viewer requires WebGL and hardware acceleration.');}
@@ -43,17 +43,17 @@ async function main(){
   try{nativeData=await loadNativeSurface();}catch(error){nativeError=error;console.warn(error);}
   let hybridFit=null,comparison=null,hybridError=null;
   try{
-    const r=await fetch('./data/hybrid-fit.json?v=0.4.0');if(!r.ok)throw Error('Hybrid fit unavailable');hybridFit=await r.json();
+    const r=await fetch('./data/hybrid-fit.json?v=0.4.1');if(!r.ok)throw Error('Hybrid fit unavailable');hybridFit=await r.json();
     if(hybridFit.revision!==spec.revision||JSON.stringify(hybridFit.sourceHashes)!==JSON.stringify(nativeData?.metadata.sources.map(s=>s.sha256)))throw Error('Hybrid source/version mismatch');
   }catch(error){hybridError=error;hybridFit=null;console.warn(error);}
-  try{const r=await fetch('./data/hybrid-comparison.json?v=0.4.0');if(r.ok)comparison=await r.json();}catch(error){console.warn(error);}
+  try{const r=await fetch('./data/hybrid-comparison.json?v=0.4.1');if(r.ok)comparison=await r.json();}catch(error){console.warn(error);}
   let geometryMode=hybridFit&&nativeData?'hybrid':nativeData?'native':'reference';
   const models={};
   function getModel(kind){return models[kind]??=buildVenue(spec,{mode:kind,nativeData,hybridFit,includeScan:true});}
   let model=getModel(geometryMode);scene.add(model.root);
   // GIS evidence is a visual-only layer. It is intentionally excluded from walkables/colliders.
   let evidence=null;
-  try{const r=await fetch('./data/geospatial-evidence.json?v=0.4.0');if(!r.ok)throw Error('GIS unavailable');evidence=await r.json();}catch(error){console.warn(error);}
+  try{const r=await fetch('./data/geospatial-evidence.json?v=0.4.1');if(!r.ok)throw Error('GIS unavailable');evidence=await r.json();}catch(error){console.warn(error);}
   const overlay=evidence?buildEvidenceOverlay(spec,evidence):{group:new THREE.Group(),streets:0,curbRamps:0};
   scene.add(overlay.group);
   overlay.group.visible=true;
@@ -117,7 +117,7 @@ async function main(){
       selectedPoint=null;$('#map-entry').hidden=true;$('#selected-pin').hidden=true;fitOrbit(false);
     }else{
       selectedPoint=null;$('#map-entry').hidden=true;$('#selected-pin').hidden=true;visualY=player.y;updateEye();
-      $('#location-name').textContent='Explore the Coliseum';$('#location-detail').textContent=geometryMode==='hybrid'?'Experimental fit · inspection movement; routes unverified':'Joystick to move · swipe to look';
+      $('#location-name').textContent='Explore the Coliseum';$('#location-detail').textContent=geometryMode==='hybrid'?'Uniform concrete rows · estimated architecture':'Joystick to move · swipe to look';
     }
   }
   function teleport(key){
@@ -158,7 +158,7 @@ async function main(){
   if(comparison){
     const group=comparison.groups.spatialBowl;
     for(const[groupName,selector]of [['spatialBowl','#comparison-rows'],['recordBowl','#comparison-record-rows']])
-      for(const[key,label]of [['reference','Reference'],['nativeTrainingSurface','LiDAR training surface'],['hybrid','Experimental hybrid']]){
+      for(const[key,label]of [['reference','Reference'],['nativeTrainingSurface','LiDAR training surface'],['hybrid','Original scan fit 0.4.0']]){
         const m=comparison.groups[groupName].candidates[key],row=document.createElement('tr');
         for(const value of [label,m.count?m.rmseM.toFixed(2)+' m':'No support',(m.coverageFraction*100).toFixed(1)+'%']){const cell=document.createElement('td');cell.textContent=value;row.append(cell);}
         $(selector).append(row);
@@ -169,13 +169,13 @@ async function main(){
   $('#evidence-toggle').addEventListener('change',e=>{setEvidenceColors(model,e.target.checked);$('#evidence-legend').hidden=!e.target.checked||geometryMode!=='hybrid';});
   function updateGeometryUI(){
     $('#geometry-select').value=geometryMode;
-    $('#geometry-status').textContent=geometryMode==='hybrid'?'Hybrid · fitted north/west bowl + reference details':geometryMode==='native'?'LiDAR · 1 m visible surfaces · gaps retained':nativeError?'Reference only · LiDAR failed to load':'Reference · estimated architectural geometry';
+    $('#geometry-status').textContent=geometryMode==='hybrid'?'Hybrid · uniform rows + observed ground':geometryMode==='native'?'LiDAR · 1 m visible surfaces · gaps retained':nativeError?'Reference only · LiDAR failed to load':'Reference · estimated architectural geometry';
     $('#geometry-status').dataset.state=geometryMode;
     $('#seats-toggle').disabled=geometryMode==='native';
     $('#scan-toggle').disabled=geometryMode==='reference';
     $('#evidence-toggle').disabled=geometryMode!=='hybrid';$('#evidence-legend').hidden=geometryMode!=='hybrid'||!$('#evidence-toggle').checked;
     $('.tower-places').hidden=geometryMode==='native';
-    $('#export-model').textContent=`Download ${geometryMode==='hybrid'?'hybrid':geometryMode==='native'?'LiDAR surface':'reference'} GLB (0.4)`;
+    $('#export-model').textContent=`Download ${geometryMode==='hybrid'?'hybrid':geometryMode==='native'?'LiDAR surface':'reference'} GLB (0.4.1)`;
     document.querySelectorAll('[data-place] small').forEach(node=>{
       node.dataset.referenceText??=node.textContent;
       node.textContent=geometryMode==='hybrid'?'Inspect hybrid geometry nearby':geometryMode==='native'?'Inspect supported surface nearby':node.dataset.referenceText;
@@ -242,7 +242,7 @@ async function main(){
   $('#export-model').addEventListener('click',async()=>{
     const button=$('#export-model');button.disabled=true;toast('Preparing the model download…');
     try{
-      const name=geometryMode==='hybrid'?`coliseum-hybrid-${spec.revision}.glb`:geometryMode==='native'?`coliseum-${spec.revision}.glb`:`coliseum-reference-${spec.revision}.glb`;
+      const name=geometryMode==='hybrid'?`coliseum-hybrid-${spec.viewerVersion??spec.revision}.glb`:geometryMode==='native'?`coliseum-${spec.viewerVersion??spec.revision}.glb`:`coliseum-reference-${spec.viewerVersion??spec.revision}.glb`;
       const r=await fetch('./'+name);if(!r.ok)throw Error('GLB unavailable');
       download(await r.arrayBuffer(),name,'model/gltf-binary');
       toast('Downloaded current representation in metres. Evidence and validation are available separately.');
@@ -289,7 +289,7 @@ async function main(){
             if(player.y<1){name='Field level';detail='Explore the field and seating aisles';}
             else{const side=Math.abs(player.x)/(p.bowlLength/2)>Math.abs(player.z)/(p.bowlWidth/2)?(player.x>0?'east':'west'):(player.z>0?'south':'north');name=`${player.y<p.rimHeight*.5?'Lower':'Upper'} ${side} bowl`;detail='Open aisles connect the field and upper rim';}
           }
-          $('#location-name').textContent=name;$('#location-detail').textContent=geometryMode==='hybrid'?'Hybrid inspection · fitted envelope and estimated architecture':geometryMode==='native'?'Observed surface preview · gaps block movement · route usability unverified':detail;
+          $('#location-name').textContent=name;$('#location-detail').textContent=geometryMode==='hybrid'?'Hybrid inspection · uniform rows and estimated architecture':geometryMode==='native'?'Observed surface preview · gaps block movement · route usability unverified':detail;
         }
       }
       updateEye(dt);

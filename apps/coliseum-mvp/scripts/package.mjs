@@ -14,7 +14,7 @@ with zipfile.ZipFile(root/'dist/coliseum-mvp-source.zip','w',zipfile.ZIP_DEFLATE
   p=root/name
   for f in ([p] if p.is_file() else sorted(p.rglob('*'))):
    if not f.is_file() or f.suffix in ['.zip','.pyc'] or '__pycache__' in f.parts: continue
-   if f.suffix=='.glb' and ${JSON.stringify(spec.revision)} not in f.name: continue
+   if f.suffix=='.glb' and ${JSON.stringify(spec.viewerVersion??spec.revision)} not in f.name: continue
    z.write(f,f.relative_to(root))
 print('Source ZIP packaged')`],{stdio:'inherit'});
 if(result.status!==0)process.exit(result.status??1);

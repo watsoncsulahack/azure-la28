@@ -8,7 +8,7 @@ import {readNativeData} from './native-data.mjs';
 const spec=JSON.parse(await readFile(new URL('../dist/data/venue.json',import.meta.url)));
 const nativeData=await readNativeData(),hybridFit=JSON.parse(await readFile(new URL('../dist/data/hybrid-fit.json',import.meta.url))),expected=buildVenue(spec,{mode:'native',nativeData}),expectedHybrid=buildVenue(spec,{mode:'hybrid',nativeData,hybridFit}),results={};
 for(const mode of ['native','reference','hybrid']){
-  const name=mode==='hybrid'?`coliseum-hybrid-${spec.revision}.glb`:mode==='native'?`coliseum-${spec.revision}.glb`:`coliseum-reference-${spec.revision}.glb`;
+  const name=mode==='hybrid'?`coliseum-hybrid-${spec.viewerVersion??spec.revision}.glb`:mode==='native'?`coliseum-${spec.viewerVersion??spec.revision}.glb`:`coliseum-reference-${spec.viewerVersion??spec.revision}.glb`;
   const file=await readFile(new URL('../dist/'+name,import.meta.url));
   const gltf=await new GLTFLoader().parseAsync(file.buffer.slice(file.byteOffset,file.byteOffset+file.byteLength),'');
   gltf.scene.updateMatrixWorld(true);

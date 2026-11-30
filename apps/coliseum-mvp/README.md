@@ -1,3 +1,29 @@
+# Coliseum viewer 0.4.1
+
+The default architectural hybrid has 80 level concrete terrace rows, upright inward-facing seats with horizontal pans and pedestal supports, and college football markings. It retains the source dimensions and the 0.4.0 evidence dataset. The estimated seat inventory is 46,338; this is not a capacity claim.
+
+The original 0.4.0 scan envelope was applied directly to terraces, producing dips and humps. The viewer now retains constant row rise instead of treating visible seat/fixture elevations as concrete slab elevations. Native LiDAR surfaces, the original profile coefficients and the archived 0.4.0 comparison remain available. Those original residual metrics do not validate the current regularized rows. Field plane and exterior observed ground remain scan-derived.
+
+## Component construction
+
+The root contains eight groups: `context`, `field`, `bowl`, `seats`, `circulation`, `tower`, `peristyle` and `displays`. `model.js` constructs the reference using boxes, extruded arch profiles, cylinders and annular terrace meshes. Two instanced meshes reuse the seat back and seat pan/support geometry. `hybrid-model.js` keeps structural rows uniform, fits the field to the measured plane and substitutes native exterior ground. `surface-index.js` indexes actual upward triangles for navigation. `app.js` manages representation selection, cameras, controls and dialogs. The help panel explains all eight groups.
+
+The football rectangle is 120 × 53⅓ yards, including two 10-yard end zones. Five-yard lines, one-yard sideline ticks, NCAA hashes 40 feet from each sideline, yard numerals and directional indicators are separate exportable geometry. Seat assemblies use local -Z as their front and rotate toward the inward ellipse normal.
+
+This is a visual reconstruction. Foundations, reinforcement, hidden beams, structural connections and accessible routes are not established. All original physical-accuracy limitations remain.
+
+## Checks and downloads
+
+Run `npm run check` from this directory. Evidence checks require the full upstream research tree at its original relative location. `npm run export` regenerates and reimports all three 0.4.1 GLBs. `stadium-details-validation.json` checks every seat assembly and terrace in both architectural modes, plus football dimensions and marking spacing. Browser rendering is unverified because the required managed browser tool is unavailable.
+
+The viewer download button serves the current 0.4.1 GLB for the selected representation. The source ZIP contains the matching runtime and scripts. The `Compare` panel explicitly labels the original scan-fit study as archived 0.4.0 results.
+
+## Image references and methods
+
+The [32-image reference dataset](../../research/coliseum-image-references/README.md) includes source/license evidence, credits, dates, component tags and a refinement plan. The [methods inventory](../../analysis/coliseum-model/methods-and-literature.md) records the project research basis, including the four papers supplied on 2026-11-30, and distinguishes implemented code from next-stage SfM/photogrammetry. See [third-party licensing](../../THIRD_PARTY_NOTICES.md) before redistributing photographs or derived textures.
+
+## Original 0.4.0 research notes
+
 # Coliseum MVP 0.4.0 — experimental hybrid and 3D orbit
 
 The viewer now opens in a **perspective 3D orbit** around the **Experimental hybrid** model. Drag to rotate, wheel/pinch to zoom, and right-drag/two-finger pan to move the target. First-person exploration and the overhead orthographic map remain separate view choices.

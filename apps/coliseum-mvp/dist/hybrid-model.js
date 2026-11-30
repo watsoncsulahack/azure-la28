@@ -1,6 +1,6 @@
 import * as THREE from './vendor/three.module.js';
-import {buildObservedVenue} from './native-surface.js?v=0.4.0';
-import {createSurfaceIndex} from './surface-index.js?v=0.4.0';
+import {buildObservedVenue} from './native-surface.js?v=0.4.1';
+import {createSurfaceIndex} from './surface-index.js?v=0.4.1';
 
 const clamp=THREE.MathUtils.clamp,lerp=THREE.MathUtils.lerp;
 export function bowlCoordinates(x,z,p){
@@ -33,8 +33,8 @@ function transformY(mesh,fn){
 
 export function buildHybridVenue(spec,fit,nativeData,{includeScan=false,referenceModel}={}){
   if(!fit||!nativeData||!referenceModel)throw Error('Hybrid fit, native observations and reference model are required');
-  const model=referenceModel,p=spec.parameters,step=p.rimHeight/p.visualRows;
-  const materials=new Map();let fittedMeshes=0,movedInstances=0;
+  const model=referenceModel,p=spec.parameters;
+  const materials=new Map();let regularizedMeshes=0;
   function evidence(mesh,kind,{mixed=false}={}){
     mesh.userData={...mesh.userData,evidenceClass:kind,physicalAcceptance:'NOT_VALIDATED'};
     const originals=Array.isArray(mesh.material)?mesh.material:[mesh.material];
@@ -68,19 +68,12 @@ export function buildHybridVenue(spec,fit,nativeData,{includeScan=false,referenc
   // Native ground replaces the old flat surrounding park/drive/path hypotheses.
   for(const name of ['park-ground','north-context-drive','south-context-drive','east-context-drive','west-context-drive'])remove(model.components.context.getObjectByName(name));
   for(const name of ['outer-grounds-loop','east-approach-plaza','north-approach-path','south-approach-path','west-approach-path','exterior-stairs-2','exterior-stairs-3'])remove(model.components.circulation.getObjectByName(name));
-  const rowTop=(x,z,t,old)=>{const{angle}=bowlCoordinates(x,z,p);return lerp(old,profileHeight(fit,angle,t),fitWeight(fit,angle));};
+  // Visible scan envelopes include seats/fixtures. They must not warp concrete rows.
+  // Keep the documentary reference rise and level annular treads throughout the bowl.
   for(const mesh of model.components.bowl.children){
-    const match=/^terrace-(\d+)$/.exec(mesh.name);
-    if(match){
-      const row=Number(match[1]),t=row/p.visualRows,old=row*step;
-      transformY(mesh,(x,y,z)=>{
-        const{angle}=bowlCoordinates(x,z,p),weight=fitWeight(fit,angle);
-        const top=profileHeight(fit,angle,t),prev=profileHeight(fit,angle,t-1/p.visualRows);
-        return lerp(y,top+(y-old)*(Math.max(.02,top-prev)+.05)/(step+.05),weight);
-      });fittedMeshes++;evidence(mesh,'SCAN_FIT_TOP_WITH_INFERRED_BANDS',{mixed:true});
-    }else if(mesh.name==='rim-coping'){
-      transformY(mesh,(x,y,z)=>{const{angle,t}=bowlCoordinates(x,z,p);return y+fitWeight(fit,angle)*(profileHeight(fit,angle,t)-p.rimHeight);});
-      evidence(mesh,'SCAN_FIT_TOP_WITH_INFERRED_COPING',{mixed:true});fittedMeshes++;
+    if(/^terrace-\d+$/.test(mesh.name)||mesh.name==='rim-coping'){
+      regularizedMeshes++;evidence(mesh,'INFERRED_UNIFORM_CONCRETE_ROWS');
+      mesh.userData.rowConstruction='Level elliptical treads with constant rise; structural inference, not scan-fitted slab';
     }
   }
   // Source-reported football dimensions are retained; field markings remain a
@@ -88,43 +81,26 @@ export function buildHybridVenue(spec,fit,nativeData,{includeScan=false,referenc
   model.components.field.traverse(mesh=>{if(mesh.isMesh){transformY(mesh,(x,y,z)=>y+fieldHeight(fit,x,z));evidence(mesh,mesh.name==='field-envelope'?'SCAN_FIT_VISIBLE_FIELD_PLANE':'REFERENCE_FOOTBALL_CONFIGURATION');}});
   const apron=model.components.circulation.getObjectByName('field-service-apron');
   transformY(apron,(x,y,z)=>{
-    const {angle}=bowlCoordinates(x,z,p),ri=Math.hypot(x/(p.innerBowlLength/2),z/(p.innerBowlWidth/2)),rf=Math.hypot(x/(p.fieldLength/2),z/(p.fieldWidth/2));
+    const ri=Math.hypot(x/(p.innerBowlLength/2),z/(p.innerBowlWidth/2)),rf=Math.hypot(x/(p.fieldLength/2),z/(p.fieldWidth/2));
     const u=clamp((rf-1)/Math.max(1e-6,rf-ri),0,1),base=fieldHeight(fit,x,z);
-    return y+base+fitWeight(fit,angle)*u*(profileHeight(fit,angle,0)-base);
+    return y+base*(1-u);
   });evidence(apron,'INFERRED_FIELD_TO_BOWL_TRANSITION');
-  const aisles=model.components.circulation.getObjectByName('bowl-exploration-aisles');
-  transformY(aisles,(x,y,z)=>{const row=Math.round((y-.015)/step);return rowTop(x,z,row/p.visualRows,row*step)+(y-row*step);});
-  evidence(aisles,'INFERRED_AISLES_FOLLOWING_FITTED_ENVELOPE');
-  const streetRing=model.components.circulation.getObjectByName('street-reference-walk');
-  transformY(streetRing,(x,y,z)=>rowTop(x,z,p.streetHeight/p.rimHeight,p.streetHeight)+(y-p.streetHeight));
-  const shell=model.components.context.getObjectByName('bowl-exterior-shell');
-  transformY(shell,(x,y,z)=>{const{angle,t}=bowlCoordinates(x,z,p),top=p.rimHeight-1.1;return y+fitWeight(fit,angle)*clamp((y-p.streetHeight)/(top-p.streetHeight),0,1)*(profileHeight(fit,angle,t)-1.1-top);});
-  evidence(shell,'INFERRED_SHELL_FOLLOWING_FITTED_TOP');
-  for(const mesh of model.components.context.children.filter(m=>m.name.startsWith('perimeter-pier-'))){
-    transformY(mesh,(x,y,z)=>{const{angle,t}=bowlCoordinates(x,z,p);return y+fitWeight(fit,angle)*clamp((y-p.streetHeight)/(p.rimHeight-2-p.streetHeight),0,1)*(profileHeight(fit,angle,t)-p.rimHeight);});
-  }
-  for(const mesh of model.components.seats.children){
-    const matrix=new THREE.Matrix4(),pos=new THREE.Vector3(),rotation=new THREE.Quaternion(),scale=new THREE.Vector3(),offset=mesh.name.includes('backs')?.31:.11;
-    for(let i=0;i<mesh.count;i++){
-      mesh.getMatrixAt(i,matrix);matrix.decompose(pos,rotation,scale);const old=pos.y-offset,row=Math.round(old/step);
-      const next=rowTop(pos.x,pos.z,row/p.visualRows,row*step)+offset;if(Math.abs(next-pos.y)>.001)movedInstances++;
-      pos.y=next;matrix.compose(pos,rotation,scale);mesh.setMatrixAt(i,matrix);
-    }
-    mesh.instanceMatrix.needsUpdate=true;mesh.computeBoundingBox();mesh.computeBoundingSphere();evidence(mesh,'ESTIMATED_SEAT_INSTANCES_ON_FITTED_ENVELOPE');
-  }
+  evidence(model.components.circulation.getObjectByName('bowl-exploration-aisles'),'INFERRED_AISLES_ON_UNIFORM_ROWS');
+  // Retain the regular exterior shell, piers and rigid seat assemblies.
+  for(const mesh of model.components.seats.children)evidence(mesh,'ESTIMATED_FIELD_FACING_SEATS_ON_UNIFORM_ROWS');
   const observed=buildObservedVenue(spec,nativeData,{includeScan,surfaceFilter:ids=>ids.every(i=>{
     const g=nativeData.metadata.grid,x=g.minX+i%g.nx*g.stepM,z=g.minZ+Math.floor(i/g.nx)*g.stepM;
     return (nativeData.flags[i]&3)===3&&(x/(p.bowlLength/2+2))**2+(z/(p.bowlWidth/2+2))**2>1;
   })});
   for(const mesh of [...observed.components.context.children]){mesh.removeFromParent();mesh.name='hybrid-observed-ground';model.components.context.add(mesh);model.walkables.push(mesh);evidence(mesh,'OBSERVED_NATIVE_SURFACE');}
   if(observed.scan){observed.scan.removeFromParent();model.root.add(observed.scan);model.scan=observed.scan;}
-  model.root.userData={...model.root.userData,revision:spec.revision,generatorVersion:'0.4.0',representation:'experimental-hybrid',registrationStatus:'PROVISIONAL',
+  model.root.userData={...model.root.userData,revision:spec.revision,generatorVersion:'0.4.1',representation:'experimental-hybrid',registrationStatus:'PROVISIONAL',
     threejsToNative:fit.sourceFrame.threejs_to_utm_matrix_row_major,sourceHashes:fit.sourceHashes,fitConfigSHA256:fit.configSHA256,
-    limitations:fit.limitations,omittedReferenceConnectors:omitted};
-  for(const [id,group]of Object.entries(model.components))group.userData={...group.userData,hybridScope:id==='bowl'?'Fitted vertical envelope with inferred schematic bands':'Mixed evidence; inspect child evidenceClass properties'};
+    limitations:[...fit.limitations,'Concrete rows regularized in 0.4.1; original scan-fit comparison metrics do not describe these rows.'],rowPolicy:'uniform-level-reference-terraces',omittedReferenceConnectors:omitted};
+  for(const [id,group]of Object.entries(model.components))group.userData={...group.userData,hybridScope:id==='bowl'?'Uniform inferred concrete terraces; scan envelope deformation disabled':'Mixed evidence; inspect child evidenceClass properties'};
   model.root.updateMatrixWorld(true);model.surfaceIndex=createSurfaceIndex(model.walkables);
   model.navigationWalkables=model.walkables;model.navigationSurfaces=[];model.hybridFit=fit;model.representation='hybrid';model.evidenceMaterials=materials;
-  model.hybridChanges={fittedMeshes,movedSeatParts:movedInstances,observedGroundTriangles:observed.triangleCount,omittedReferenceConnectors:omitted};
+  model.hybridChanges={fittedMeshes:0,regularizedMeshes,movedSeatParts:0,observedGroundTriangles:observed.triangleCount,omittedReferenceConnectors:omitted};
   return model;
 }
 
@@ -134,10 +110,10 @@ export function setEvidenceColors(model,visible){
 
 export function checkHybridVenue(model){
   const bounds=Object.fromEntries(Object.entries(model.components).map(([id,c])=>{const b=new THREE.Box3().setFromObject(c);return[id,b.isEmpty()?null:{min:b.min.toArray(),max:b.max.toArray()}];}));
-  return {revision:model.spec.revision,generatorVersion:'0.4.0',representation:'experimental-hybrid',scope:model.hybridFit.config.scope,
+  return {revision:model.spec.revision,generatorVersion:'0.4.1',representation:'experimental-hybrid',scope:'Uniform reference concrete terraces and estimated seating; scan-fitted field plane and native exterior ground',
     physicalAcceptance:{status:'NOT_VALIDATED',targetStatus:'provisional engineering target',requirementId:'SR-3D-10',featureTolerancesApproved:false},
     independentPhysicalChecks:0,targetPhysicalToleranceM:model.spec.targetPhysicalToleranceM,
     changes:model.hybridChanges,componentBounds:bounds,registration:model.hybridFit.coordinateRegistration,
-    checks:[{id:'fitted-reference-bowl-bands',actual:model.hybridChanges.fittedMeshes,expected:81,pass:model.hybridChanges.fittedMeshes===81}],
-    limitations:model.hybridFit.limitations};
+    checks:[{id:'uniform-concrete-bowl-bands',actual:model.hybridChanges.regularizedMeshes,expected:81,pass:model.hybridChanges.regularizedMeshes===81}],
+    limitations:model.root.userData.limitations};
 }

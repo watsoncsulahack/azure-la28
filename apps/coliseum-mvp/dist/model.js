@@ -1,9 +1,10 @@
 import * as THREE from './vendor/three.module.js';
-import {buildObservedVenue,checkObservedVenue} from './native-surface.js?v=0.4.0';
-import {buildHybridVenue,checkHybridVenue} from './hybrid-model.js?v=0.4.0';
+import {mergeGeometries} from './vendor/BufferGeometryUtils.js';
+import {buildObservedVenue,checkObservedVenue} from './native-surface.js?v=0.4.1';
+import {buildHybridVenue,checkHybridVenue} from './hybrid-model.js?v=0.4.1';
 
-export const GENERATOR_VERSION = '0.4.0';
-export const REFERENCE_GENERATOR_VERSION = '0.2.0';
+export const GENERATOR_VERSION = '0.4.1';
+export const REFERENCE_GENERATOR_VERSION = '0.4.1';
 const TAU = Math.PI * 2;
 const lerp = THREE.MathUtils.lerp;
 const radial = (rx, rz, a, y) => [rx * Math.cos(a), y, rz * Math.sin(a)];
@@ -124,14 +125,46 @@ function buildReferenceVenue(spec) {
   // An ellipse is a provisional interpolation of the stated field envelope, not a traced as-built outline.
   ring(field,'field-envelope',[0,0],[p.fieldLength/2,p.fieldWidth/2],0,.25,turf,{walk:true});
   ring(circulation,'field-service-apron',[p.fieldLength/2,p.fieldWidth/2],inner,.03,.25,asphalt,{walk:true});
-  const fl=p.footballLength,fw=p.footballWidth,end=fl/12;
+  // College football: 120 x 53 1/3 yards, with a 100-yard playing area.
+  const fl=p.footballLength,fw=p.footballWidth,yard=fl/120,end=10*yard;
   box(field,'football-playing-surface',[fl,.04,fw],[0,.035,0],turf,true);
-  for(let i=0;i<10;i++)if(i%2===0)box(field,`turf-band-${i}`,[fl/12,.012,fw],[-fl/2+end+(i+.5)*fl/12,.061,0],stripe);
+  for(let i=0;i<20;i++)if(i%2===0)box(field,`turf-band-${i}`,[5*yard,.012,fw],[-50*yard+(i+.5)*5*yard,.061,0],stripe);
   for(const sign of [-1,1])box(field,`end-zone-${sign}`,[end,.025,fw],[sign*(fl/2-end/2),.075,0],cardinal);
   function line(name,x,z,w,d){return box(field,name,[w,.018,d],[x,.095,z],paint);}
-  line('sideline-north',0,-fw/2,fl,.15);line('sideline-south',0,fw/2,fl,.15);
-  for(let i=0;i<=12;i++)line(`yard-line-${i}`,-fl/2+i*end,0,.13,fw);
-  for(let i=0;i<=100;i++){const x=-fl/2+end+i*(fl-2*end)/100;for(const z of [-3.1,3.1])line(`hash-${i}-${z}`,x,z,.1,.6);}
+  const paintWidth=.1016,hashZ=fw/2-40*.3048,tickLength=2*.3048;
+  line('sideline-north',0,-fw/2,fl,paintWidth);line('sideline-south',0,fw/2,fl,paintWidth);
+  for(const sign of [-1,1])line(`end-line-${sign}`,sign*fl/2,0,paintWidth,fw);
+  for(let i=0;i<=20;i++)line(`yard-line-${i}`,-50*yard+i*5*yard,0,paintWidth,fw);
+  for(let i=1;i<100;i++){
+    const x=-50*yard+i*yard;
+    // Full-width five-yard lines already cross both hash and sideline positions.
+    if(i%5===0)continue;
+    for(const sign of [-1,1]){
+      line(`hash-${i}-${sign}`,x,sign*hashZ,paintWidth,tickLength);
+      line(`sideline-tick-${i}-${sign}`,x,sign*(fw/2-tickLength/2),paintWidth,tickLength);
+    }
+  }
+  // Vector yard numerals stay crisp in orbit and survive texture-free GLB export.
+  const glyphs={0:'abcedf',1:'bc',2:'abged',3:'abgcd',4:'fgbc',5:'afgcd'};
+  const segments={a:[0,-.84,.82,.12],g:[0,0,.82,.12],d:[0,.84,.82,.12],
+    f:[-.44,-.42,.12,.78],b:[.44,-.42,.12,.78],e:[-.44,.42,.12,.78],c:[.44,.42,.12,.78]};
+  for(let distance=10;distance<=90;distance+=10)for(const side of [-1,1]){
+    const value=String(Math.min(distance,100-distance)),x=(distance-50)*yard;
+    const z=side*(fw/2-9*.9144-1.8288/2),angle=side<0?Math.PI:0;
+    for(let digit=0;digit<2;digit++)for(const seg of glyphs[value[digit]]){
+      const [sx,sz,w,d]=segments[seg],lx=(digit-.5)*1.16+sx;
+      const mark=line(`yard-number-${distance}-${side}-${digit}-${seg}`,x+lx*Math.cos(angle)+sz*Math.sin(angle),z-lx*Math.sin(angle)+sz*Math.cos(angle),w,d);
+      mark.rotation.y=angle;
+    }
+    // Direction indicators point toward the nearer goal line, except at midfield.
+    if(distance!==50){
+      const direction=distance<50?-1:1,cx=x+direction*1.9;
+      const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.Float32BufferAttribute([
+        cx+direction*.48,.108,z,cx-direction*.28,.108,z-.32,cx-direction*.28,.108,z+.32
+      ],3));geometry.computeVertexNormals();
+      const arrow=new THREE.Mesh(geometry,new THREE.MeshStandardMaterial({color:paint.color,roughness:.84,side:THREE.DoubleSide}));arrow.name=`yard-direction-${distance}-${side}`;field.add(arrow);
+    }
+  }
   for(const sign of [-1,1]){
     const x=sign*(fl/2+.6);
     cylinder(field,`goalpost-base-${sign}`,.12,.12,3,[x,1.5,0],gold);
@@ -153,15 +186,20 @@ function buildReferenceVenue(spec) {
       const a=s/count*TAU;
       const aisleDistance=Math.abs(((a+TAU/72)%(TAU/36))-TAU/72);
       if(gap(a)||towerGap(a,t1)||aisleDistance<1.1/Math.min(rx,rz))continue;
-      seatTransforms.push({x:rx*Math.cos(a),y:y+.31,z:rz*Math.sin(a),a:Math.atan2(-Math.cos(a)/rx,-Math.sin(a)/rz)});
+      seatTransforms.push({x:rx*Math.cos(a),y:y+.67,z:rz*Math.sin(a),a:Math.atan2(Math.cos(a)/rx,Math.sin(a)/rz)});
     }
   }
-  const backs=new THREE.InstancedMesh(new THREE.BoxGeometry(.45,.48,.075),seatMat,seatTransforms.length);
-  const pans=new THREE.InstancedMesh(new THREE.BoxGeometry(.45,.075,.38),seatMat,seatTransforms.length);
+  const backs=new THREE.InstancedMesh(new THREE.BoxGeometry(.45,.52,.075),seatMat,seatTransforms.length);
+  const panGeometry=mergeGeometries([
+    new THREE.BoxGeometry(.45,.075,.38),
+    new THREE.BoxGeometry(.09,.37,.10).translate(0,-.2225,.08)
+  ]);
+  const pans=new THREE.InstancedMesh(panGeometry,seatMat,seatTransforms.length);
   backs.name='instanced-seat-backs';pans.name='instanced-seat-pans';
+  backs.userData={seatPart:'upright backrest',localFacingAxis:'-Z'};pans.userData={seatPart:'horizontal seat pan with pedestal support',localFacingAxis:'-Z'};
   for(let i=0;i<seatTransforms.length;i++){
-    const s=seatTransforms[i];dummy.position.set(s.x,s.y,s.z);dummy.rotation.set(0,s.a,0);dummy.updateMatrix();backs.setMatrixAt(i,dummy.matrix);
-    dummy.translateZ(-.15);dummy.position.y-=.20;dummy.updateMatrix();pans.setMatrixAt(i,dummy.matrix);
+    const s=seatTransforms[i];dummy.position.set(s.x,s.y,s.z);dummy.rotation.set(.10,s.a,0,'YXZ');dummy.updateMatrix();backs.setMatrixAt(i,dummy.matrix);
+    dummy.rotation.set(0,s.a,0);dummy.translateZ(-.17);dummy.position.y-=.26;dummy.updateMatrix();pans.setMatrixAt(i,dummy.matrix);
   }
   backs.instanceMatrix.needsUpdate=true;pans.instanceMatrix.needsUpdate=true;backs.receiveShadow=true;pans.receiveShadow=true;seats.add(backs,pans);
   // Street-level reference ring follows the interpolated bowl at its matching height.

@@ -1,0 +1,17 @@
+{
+  "viewerVersion": "0.4.1",
+  "rowsChecked": 160,
+  "seatsChecked": 92676,
+  "checks": {
+    "levelConcreteRows": true,
+    "constantRowRise": true,
+    "fieldFacingUprightSeats": true,
+    "horizontalSeatPans": true,
+    "consistentSeatMountHeight": true,
+    "fiveYardLines": true,
+    "oneYardSidelineTicks": true,
+    "collegeHashSpacing": true,
+    "yardNumerals": true
+  },
+  "browserRendering": "Unverified: required cua_repl browser tool unavailable in this session."
+}

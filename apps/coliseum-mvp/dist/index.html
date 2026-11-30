@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#15232c">
-  <title>Coliseum — Explorer 0.4</title>
+  <title>Coliseum — Explorer 0.4.1</title>
   <meta name="description" content="Compare hybrid, LiDAR and reference Coliseum geometry in perspective 3D orbit, first-person and overhead views.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2315232c'/%3E%3Cellipse cx='32' cy='32' rx='23' ry='16' fill='none' stroke='%23e5b763' stroke-width='5'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="./style.css?v=0.4.0">
+  <link rel="stylesheet" href="./style.css?v=0.4.1">
   <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
 </head>
 <body>
@@ -15,7 +15,7 @@
   <div id="viewport" tabindex="0" aria-label="Coliseum explorer. In 3D orbit, drag to rotate and pinch or wheel to zoom. First-person uses the joystick and swipe look. The overhead map supports pan and zoom."></div>
   <header class="topbar">
     <a class="brand" href="./" aria-label="Coliseum home"><span class="brand-mark">C</span><span>COLISEUM<small>LOS ANGELES MEMORIAL</small></span></a>
-    <span class="version">MVP 0.4</span>
+    <span class="version">MVP 0.4.1</span>
     <button id="help-open" class="round-button" aria-label="Help and model information">?</button>
   </header>
   <nav class="mode-tabs" aria-label="View perspective">
@@ -23,7 +23,7 @@
     <button data-mode="first" aria-pressed="false">First-person</button>
     <button data-mode="map" aria-pressed="false" aria-label="Overhead orthographic map">Overhead map</button>
   </nav>
-  <div class="geometry-control"><label for="geometry-select">Geometry</label><select id="geometry-select"><option value="hybrid">Experimental hybrid</option><option value="native">LiDAR surfaces</option><option value="reference">Reference reconstruction</option></select><label class="evidence-setting"><input type="checkbox" id="evidence-toggle"> Evidence colors</label><span id="geometry-status" role="status">Loading source surfaces…</span></div>
+  <div class="geometry-control"><label for="geometry-select">Geometry</label><select id="geometry-select"><option value="hybrid">Architectural hybrid</option><option value="native">LiDAR surfaces</option><option value="reference">Reference reconstruction</option></select><label class="evidence-setting"><input type="checkbox" id="evidence-toggle"> Evidence colors</label><span id="geometry-status" role="status">Loading source surfaces…</span></div>
   <div id="evidence-legend" hidden><span class="legend-fit">Scan-fitted surface</span><span class="legend-observed">Observed ground</span><span class="legend-inferred">Reference / inferred detail</span></div>
   <div class="location-caption"><span id="location-name">On the field</span><span id="location-detail">Explore the Coliseum</span></div>
   <div class="compass" aria-label="Provisional local north"><span>N*</span><div id="compass-needle"></div></div>
@@ -67,21 +67,35 @@
     <details class="tower-places"><summary>South tower terraces</summary><div id="tower-destinations" class="destinations"></div></details>
   </dialog>
   <dialog id="help-dialog" class="sheet">
-    <div class="dialog-heading"><div><span class="eyebrow">COLISEUM · MVP 0.4</span><h2>Find your way around.</h2></div><button data-close="help-dialog" class="round-button" aria-label="Close information">×</button></div>
+    <div class="dialog-heading"><div><span class="eyebrow">COLISEUM · MVP 0.4.1</span><h2>Find your way around.</h2></div><button data-close="help-dialog" class="round-button" aria-label="Close information">×</button></div>
     <p><strong>3D orbit:</strong> rotate around the stadium by dragging with one finger or the left mouse button. Pinch or use the mouse wheel to zoom; use two fingers or the right mouse button to pan. Reset restores the stadium view.</p>
-    <p><strong>Experimental hybrid:</strong> the north/west bowl follows fitted LiDAR profiles, with a fitted field plane, observed surrounding ground, and retained reference architecture. The 80 bands and seat positions remain schematic. Evidence colors distinguish fitted surfaces from inferred detail.</p>
+    <p><strong>Architectural hybrid:</strong> uniform concrete terraces support upright, field-facing seats. The field follows a fitted plane, and the surroundings use observed LiDAR ground. The original scan envelope remains available through LiDAR surfaces and the archived fit study. Evidence colors distinguish fitted surfaces from inferred architecture.</p>
     <p><strong>First-person:</strong> move with your left thumb on the joystick. Swipe anywhere on the scene with your right thumb to look around. Choose Fast to cover more ground. Desktop also supports WASD and Shift.</p>
     <p><strong>Overhead map:</strong> drag to pan and pinch to zoom. Tap a named place to jump there, or tap a walking surface and choose Explore here. The map is orthographic, oriented to the provisional local frame.</p>
     <p><strong>LiDAR surfaces:</strong> this comparison view uses the USGS 2023–2024 survey. The 1 m surface shows visible field, bowl, roof and terrain observations. Holes mark missing or discontinuous support. Colors identify approximate analysis zones.</p>
     <p>First-person follows supported surfaces for inspection. Seats, fixtures and vegetation may affect the scan. It does not establish walking surfaces or accessible routes. Tower interiors are unavailable in this view.</p>
     <p><strong>Reference reconstruction:</strong> switch Geometry to inspect the earlier architectural model, estimated seats, stairs and tower levels. Its published dimension controls remain unchanged.</p>
+    <details class="model-notes" open><summary>How the 3D stadium is assembled</summary>
+      <p>The scene contains eight component groups, all positioned in metres. Shared parameters set the overall size; each group contains smaller reusable shapes.</p>
+      <ol class="architecture-list">
+        <li><strong>Ground and exterior:</strong> observed terrain triangles, an elliptical exterior shell, perimeter piers and simplified trees.</li>
+        <li><strong>Field:</strong> a rectangular 120 × 53⅓ yard football surface over the wider field envelope, with two 10-yard end zones, five-yard lines, one-yard ticks, college hashes, yard numbers and goalposts.</li>
+        <li><strong>Concrete bowl:</strong> 80 nested elliptical terrace bands. Each has a level tread and vertical riser; the next row rises by about 0.44 m. Rows stop at the east opening and the south tower.</li>
+        <li><strong>Seats:</strong> repeated upright backrests and horizontal pans, placed on the terraces with their fronts pointing inward. Instancing reuses one shape for every back and one for every pan.</li>
+        <li><strong>Circulation:</strong> aisles, stairs, an apron, promenade and peristyle terrace are separate surfaces.</li>
+        <li><strong>South tower:</strong> seven floor slabs, side cores, rear wall, glazing, balconies, mullions and a roof.</li>
+        <li><strong>Peristyle:</strong> 15 extruded arch profiles with open holes, plus cornices, pedestal and Olympic cauldron.</li>
+        <li><strong>Displays:</strong> a screen face, frame and support posts.</li>
+      </ol>
+      <p>The ground supports the scene; the stepped bowl supports the seats; circulation connects the levels. The tower and peristyle are independent assemblies alongside the bowl. This is a visual reconstruction: foundations, reinforcement, beams and structural connections are not modeled. Row count and seat locations remain estimates.</p>
+    </details>
     <details class="model-notes"><summary>Evidence and limitations</summary><p>Alignment to the reference model remains provisional. The map uses the candidate frame, not a surveyed true-north alignment. Hidden floors, vertical walls and underpasses are incomplete. The historical GIS overlay contains 10 road centerlines, 20 ramp records and a 2008 bounds rectangle; it does not describe current pedestrian routes. The 0.30 m physical target remains unvalidated.</p></details>
-    <div class="dialog-links"><button id="export-model">Download hybrid GLB (0.4)</button><a href="./data/geospatial-evidence.json?v=0.4.0" download>GIS evidence JSON</a><a href="https://github.com/watsoncsulahack/azure-la28/tree/feature/coliseum-mvp-0.3.0-evidence-overlay/apps/coliseum-mvp">Source code</a><a href="./data/venue.json?v=0.4.0" download>Model inputs</a><a href="./data/manifest.json?v=0.4.0" download>Evidence manifest</a><a href="./data/native-surface.json" download>LiDAR source and coverage</a><a href="./data/validation.json?v=0.4.0" download>Validation report</a></div>
+    <div class="dialog-links"><button id="export-model">Download hybrid GLB (0.4.1)</button><a href="./data/geospatial-evidence.json?v=0.4.1" download>GIS evidence JSON</a><a href="./coliseum-mvp-source.zip" download>Download source (0.4.1)</a><a href="./data/venue.json?v=0.4.1" download>Model inputs</a><a href="./data/manifest.json?v=0.4.1" download>Evidence manifest</a><a href="./data/native-surface.json" download>LiDAR source and coverage</a><a href="./data/validation.json?v=0.4.1" download>Validation report</a></div>
     <div class="settings"><label><input type="checkbox" id="scan-toggle"> Show sampled scan points</label><label><input type="checkbox" id="seats-toggle" checked> Show estimated seating</label><label><input type="checkbox" id="labels-toggle" checked> Show map places</label><label><input type="checkbox" id="gis-toggle" checked> GIS observations (provisional)</label></div>
   </dialog>
   <dialog id="compare-dialog" class="sheet">
-    <div class="dialog-heading"><div><span class="eyebrow">EXPERIMENTAL HYBRID</span><h2>Compare the geometry</h2></div><button data-close="compare-dialog" class="round-button" aria-label="Close comparison">×</button></div>
-    <p>Switch Geometry to compare all three models from the same 3D camera position.</p>
+    <div class="dialog-heading"><div><span class="eyebrow">ORIGINAL SCAN FIT STUDY</span><h2>Compare the geometry</h2></div><button data-close="compare-dialog" class="round-button" aria-label="Close comparison">×</button></div>
+    <p>Switch Geometry to compare current representations from the same camera position. The measurements and plots below are archived results for the original 0.4.0 scan-deformed bowl. They do not measure the uniform architectural rows introduced in viewer 0.4.1.</p>
     <p id="comparison-samples"></p>
     <h3>Bowl: withheld angular sections</h3>
     <table class="comparison-table"><thead><tr><th>Model</th><th>Bowl RMSE</th><th>Support</th></tr></thead><tbody id="comparison-rows"></tbody></table>
@@ -90,10 +104,10 @@
     <table class="comparison-table"><thead><tr><th>Model</th><th>Bowl RMSE</th><th>Support</th></tr></thead><tbody id="comparison-record-rows"></tbody></table>
     <a href="./data/hybrid-profiles.png" target="_blank" rel="noopener"><img class="profile-comparison" src="./data/hybrid-profiles.png" alt="Three withheld bowl sections: fitted curves follow LiDAR returns more closely than the uniform reference profile."></a>
     <p>These are vertical differences against withheld returns from the same survey. Missing LiDAR support is reported separately. This is not an independent physical-accuracy or accessible-route test.</p>
-    <p>The hybrid fits vertical profiles in the north/west bowl. Alignment, other architecture, individual rows, hidden floors and circulation remain provisional or estimated.</p>
+    <p>The archived hybrid fit uses vertical profiles in the north/west bowl. The current viewer uses level concrete rows instead of those deformed bands. Alignment, individual rows, hidden floors and circulation remain provisional or estimated.</p>
     <div class="dialog-links"><a href="./data/hybrid-comparison.json" download>Full comparison report</a><a href="./data/hybrid-fit.json" download>Fit and provenance</a></div>
   </dialog>
 </main>
-<script type="module" src="./app.js?v=0.4.0"></script>
+<script type="module" src="./app.js?v=0.4.1"></script>
 </body>
 </html>

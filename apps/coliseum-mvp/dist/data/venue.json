@@ -122,7 +122,7 @@
       "configuration": "operational-reference",
       "originalMeasurement": "250 ft",
       "sourceUrl": "https://lacoliseum.com/wp-content/uploads/2024/12/Coliseum_Technical_Guide_Draft2024.pdf#page=21",
-      "notes": "Source presents 250 ft – 222 ft; station locations are not supplied.",
+      "notes": "Source presents 250 ft \u2013 222 ft; station locations are not supplied.",
       "datumOrScope": ""
     },
     "footballLength": {
@@ -409,7 +409,7 @@
       "components": [
         "tower"
       ],
-      "description": "Tower footprint, façade, balcony depths and individual floor heights are estimates. Seven level identities come from the official layouts. Overall top uses the guide height with an ambiguous top endpoint."
+      "description": "Tower footprint, fa\u00e7ade, balcony depths and individual floor heights are estimates. Seven level identities come from the official layouts. Overall top uses the guide height with an ambiguous top endpoint."
     },
     {
       "id": "A005",
@@ -480,5 +480,11 @@
     "architecturalRegistration": "PROVISIONAL; reversible source-coordinate frame does not establish correspondence to reference origins or feature boundaries",
     "hybridFitFile": "hybrid-fit.json",
     "hybridScope": "Experimental vertical bowl fit in 150-310 degree pilot, fitted field plane, observed exterior ground and retained reference architecture."
+  },
+  "viewerVersion": "0.4.1",
+  "rowConstruction": {
+    "policy": "uniform level elliptical terraces",
+    "rows": 80,
+    "evidence": "Inferred architectural regularization; visible LiDAR envelope is not a concrete slab survey"
   }
 }

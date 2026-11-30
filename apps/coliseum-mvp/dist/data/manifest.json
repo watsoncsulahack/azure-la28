@@ -1270,12 +1270,13 @@
     "hybrid-validation.json",
     "reference-validation.json",
     "orbit-validation.json",
-    "browser-validation.json"
+    "browser-validation.json",
+    "stadium-details-validation.json"
   ],
   "artifacts": {
-    "hybridGLB": "coliseum-hybrid-0.4.0.glb",
-    "nativeGLB": "coliseum-0.4.0.glb",
-    "referenceGLB": "coliseum-reference-0.4.0.glb"
+    "hybridGLB": "coliseum-hybrid-0.4.1.glb",
+    "nativeGLB": "coliseum-0.4.1.glb",
+    "referenceGLB": "coliseum-reference-0.4.1.glb"
   },
   "cadPackage": "research/coliseum-cad/hybrid-0.4.0",
   "cadChecks": {
@@ -1290,12 +1291,25 @@
     "revision": "0.4.0",
     "status": "NOT_RUN_IN_THIS_ENVIRONMENT",
     "passed": null,
-    "reason": "Managed Sites browser-control tool is unavailable. No substitute browser/server was started under the Sites workflow.",
+    "reason": "Required managed cua_repl browser tool unavailable; browser rendering and layout not verified for 0.4.1.",
     "verifiedInstead": [
       "Actual Three.js camera projection and OrbitControls mouse/touch events tested in Node; see orbit-validation.json.",
       "Hybrid mesh, navigation, source integrity, comparisons and export/import checked in Node/Python."
     ],
     "previousBrowserReport": "browser-validation-0.3.0.json",
-    "physicalPhoneTesting": "NOT_RUN"
-  }
+    "physicalPhoneTesting": "NOT_RUN",
+    "viewerVersion": "0.4.1"
+  },
+  "viewerVersion": "0.4.1",
+  "rowConstruction": {
+    "policy": "uniform level elliptical terraces",
+    "rows": 80,
+    "evidence": "Inferred architectural regularization; visible LiDAR envelope is not a concrete slab survey"
+  },
+  "archivedFitStudy": {
+    "revision": "0.4.0",
+    "file": "hybrid-comparison.json",
+    "appliesToCurrentConcreteRows": false
+  },
+  "cadNotice": "Existing CAD artifacts describe original 0.4.0 scan-fit research and were not regenerated for viewer 0.4.1."
 }

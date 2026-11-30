@@ -1,0 +1,65 @@
+{
+  "viewerVersion": "0.4.1",
+  "files": {
+    "index.html": {
+      "bytes": 13260,
+      "sha256": "653c58712bab570aeb9abb0e6ed49cea7e7ab9902261f07bf950683267224be1"
+    },
+    "model.js": {
+      "bytes": 23994,
+      "sha256": "ec3777995fd898069f5b2b543ebf9a3fdc53f0d4246d6604e7aad39cda59cf19"
+    },
+    "hybrid-model.js": {
+      "bytes": 9862,
+      "sha256": "bccd731496703290a557b26a677b3ca03bff5270c8a42355dfa48948d4841b89"
+    },
+    "app.js": {
+      "bytes": 26488,
+      "sha256": "af98135ac837b1d4747308748f96e996b092ef9bef25765f05da48aa7de46f72"
+    },
+    "coliseum-hybrid-0.4.1.glb": {
+      "bytes": 21091996,
+      "sha256": "1d75f051234cfab05d817b5b5db9b9a3f2685becb91eb4959cfda41bfe0e6265"
+    },
+    "coliseum-0.4.1.glb": {
+      "bytes": 10083528,
+      "sha256": "8ca02f1ffe3f9469152189373fd5f4e9e7ac1cc5552ef4abc0950666840cebfa"
+    },
+    "coliseum-reference-0.4.1.glb": {
+      "bytes": 16946900,
+      "sha256": "bb026fb5224e4eab33d577fb84b52d427247590a6f630374a91a0704fa2e02eb"
+    },
+    "data/validation.json": {
+      "bytes": 23752,
+      "sha256": "5f54ccb641368d7af6bf836c4bd79579800d9060578d696cf2a102924b743ceb"
+    },
+    "data/hybrid-validation.json": {
+      "bytes": 4398,
+      "sha256": "3ba4599b5528e678a22881de8948e772255ee3a22b0e2666b274198eb7b6cf46"
+    },
+    "data/reference-validation.json": {
+      "bytes": 9285,
+      "sha256": "1f3ff48b6a1cbcc260afc9cb6c5b021a6b51b2791883dbc58e5b0fcd2a406f87"
+    },
+    "data/orbit-validation.json": {
+      "bytes": 530,
+      "sha256": "e882b0d86f3c7f0964c9defdea7913f14e93d5e790d95073cbb42d09484c44cd"
+    },
+    "data/browser-validation.json": {
+      "bytes": 584,
+      "sha256": "6a296f9640bff5677674c98fa31136226a90f8f834730b6920961c721d882f4c"
+    },
+    "data/stadium-details-validation.json": {
+      "bytes": 480,
+      "sha256": "8f07fc810c3289652cb993927cb6d1b07a501a36ef8dcc22c8c51961528d76fb"
+    },
+    "data/venue.json": {
+      "bytes": 16444,
+      "sha256": "43b3f3acd4bce877ad83766ae7508007da0b3f40f3602d28d8a631b906f10312"
+    },
+    "data/manifest.json": {
+      "bytes": 48720,
+      "sha256": "17aadfa21cc84723e865b917f6694e3fcfcb9a98123a98102e85d4e125da6a8d"
+    }
+  }
+}

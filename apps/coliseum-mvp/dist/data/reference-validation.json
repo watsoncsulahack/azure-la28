@@ -1,6 +1,6 @@
 {
   "revision": "0.4.0",
-  "generatorVersion": "0.2.0",
+  "generatorVersion": "0.4.1",
   "units": "meters",
   "targetPhysicalToleranceM": 0.3,
   "scope": "Generated geometry checked against chosen published controls. These are source-consistency checks, not independent measurements of the venue.",
@@ -177,14 +177,14 @@
     },
     "seats": {
       "min": [
-        -154.42271919029426,
-        0.510689988732338,
-        -108.69775892130544
+        -154.14605302389282,
+        0.4431900084018707,
+        -108.42103910938313
       ],
       "max": [
-        136.9594706134934,
-        35.805200800299644,
-        91.4724242105943
+        136.73741260543306,
+        36.187646245743046,
+        91.22039526741541
       ]
     },
     "circulation": {
@@ -314,7 +314,7 @@
     "openCentralArch": true,
     "solidArchPier": true,
     "fieldAndBowlSurfaces": true,
-    "triangles": 1277672,
+    "triangles": 1837524,
     "visualSeatInstances": 46338
   },
   "navigationChecks": {
