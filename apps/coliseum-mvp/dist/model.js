@@ -1,10 +1,11 @@
 import * as THREE from './vendor/three.module.js';
 import {mergeGeometries} from './vendor/BufferGeometryUtils.js';
-import {buildObservedVenue,checkObservedVenue} from './native-surface.js?v=0.4.1';
-import {buildHybridVenue,checkHybridVenue} from './hybrid-model.js?v=0.4.1';
+import {buildObservedVenue,checkObservedVenue} from './native-surface.js?v=0.4.2';
+import {buildHybridVenue,checkHybridVenue} from './hybrid-model.js?v=0.4.2';
+import {buildEntranceDetails,entranceLayout,terraceX} from './entrance.js?v=0.4.2';
 
-export const GENERATOR_VERSION = '0.4.1';
-export const REFERENCE_GENERATOR_VERSION = '0.4.1';
+export const GENERATOR_VERSION = '0.4.2';
+export const REFERENCE_GENERATOR_VERSION = '0.4.2';
 const TAU = Math.PI * 2;
 const lerp = THREE.MathUtils.lerp;
 const radial = (rx, rz, a, y) => [rx * Math.cos(a), y, rz * Math.sin(a)];
@@ -22,6 +23,7 @@ export function buildVenue(spec,options={}) {
 
 function buildReferenceVenue(spec) {
   const p = spec.parameters;
+  const entrance=entranceLayout(spec);
   const root = new THREE.Group();
   root.name = spec.id;
   root.userData = {venueId: spec.id, revision: spec.revision, units: 'meters', generatorVersion: REFERENCE_GENERATOR_VERSION, representation:'reference-reconstruction'};
@@ -114,6 +116,12 @@ function buildReferenceVenue(spec) {
   const inner=[p.innerBowlLength/2,p.innerBowlWidth/2];
   const step=p.rimHeight/p.visualRows;
   const gap=a=>Math.cos(a)>Math.cos(p.peristyleOpeningHalfAngle);
+  const entranceCut=(a,rx,rz)=>{
+    const x=rx*Math.cos(a),z=rz*Math.sin(a);
+    if(Math.abs(z)>entrance.halfSpan)return false;
+    const t=Math.max(0,(Math.abs(z)-entrance.lowerHalfWidth)/(entrance.halfSpan-entrance.lowerHalfWidth));
+    return x>=terraceX(entrance,t,z)-.3;
+  };
   const exteriorStairAngles=[Math.PI/2,Math.PI,3*Math.PI/2];
   const stairGap=a=>exteriorStairAngles.some(b=>Math.abs(Math.atan2(Math.sin(a-b),Math.cos(a-b)))<.045);
   const towerGap=(a,t)=>t>.36 && a>1.00 && a<2.14;
@@ -178,14 +186,14 @@ function buildReferenceVenue(spec) {
     const r0=[lerp(inner[0],outer[0]-3.8,t0),lerp(inner[1],outer[1]-3.8,t0)];
     const r1=[lerp(inner[0],outer[0]-3.8,t1),lerp(inner[1],outer[1]-3.8,t1)];
     const y=(row+1)*step;
-    ring(bowl,`terrace-${String(row+1).padStart(3,'0')}`,r0,r1,y,step+.05,row%7===0?slab:concrete,{skip:a=>gap(a)||towerGap(a,t1),walk:true});
+    ring(bowl,`terrace-${String(row+1).padStart(3,'0')}`,r0,r1,y,step+.05,row%7===0?slab:concrete,{skip:a=>gap(a)||entranceCut(a,...r1)||towerGap(a,t1),walk:true});
     const rx=lerp(r0[0],r1[0],.62),rz=lerp(r0[1],r1[1],.62);
     const circumference=Math.PI*(3*(rx+rz)-Math.sqrt((3*rx+rz)*(rx+3*rz)));
     const count=Math.floor(circumference/p.visualSeatSpacing);
     for(let s=0;s<count;s++){
       const a=s/count*TAU;
       const aisleDistance=Math.abs(((a+TAU/72)%(TAU/36))-TAU/72);
-      if(gap(a)||towerGap(a,t1)||aisleDistance<1.1/Math.min(rx,rz))continue;
+      if(gap(a)||entranceCut(a,rx,rz)||towerGap(a,t1)||aisleDistance<1.1/Math.min(rx,rz))continue;
       seatTransforms.push({x:rx*Math.cos(a),y:y+.67,z:rz*Math.sin(a),a:Math.atan2(Math.cos(a)/rx,Math.sin(a)/rz)});
     }
   }
@@ -206,14 +214,14 @@ function buildReferenceVenue(spec) {
   const streetT=p.streetHeight/p.rimHeight;
   const streetRx=lerp(...[inner[0],outer[0]-3.8,streetT]);
   const streetRz=lerp(...[inner[1],outer[1]-3.8,streetT]);
-  ring(circulation,'street-reference-walk',[streetRx-.8,streetRz-.8],[streetRx+1.7,streetRz+1.7],p.streetHeight+.10,.16,slab,{skip:gap,walk:true});
+  ring(circulation,'street-reference-walk',[streetRx-.8,streetRz-.8],[streetRx+1.7,streetRz+1.7],p.streetHeight+.10,.16,slab,{skip:a=>gap(a)||entranceCut(a,streetRx+1.7,streetRz+1.7),walk:true});
   // Peristyle terrace connects the east opening to the surrounding street-level landscape.
-  box(circulation,'peristyle-terrace',[48,.7,112],[142,p.streetHeight-.35,0],stone,true);
-  stairs('east-field-to-plaza-stairs',[inner[0]-.6,.03,0],[119,p.streetHeight,0],6);
+  // Entrance terrace and stairs are built together below the historic arches.
   for(const [i,a]of exteriorStairAngles.entries())stairs(`exterior-stairs-${i+1}`,radial(outer[0]+37,outer[1]+37,a,p.streetHeight+.04),radial(outer[0]-.2,outer[1]-.2,a,p.rimHeight),5);
   const aisleVertices=[];
   for(let row=0;row<p.visualRows;row++)for(let j=0;j<36;j++){
-    const a=j/36*TAU,t0=row/p.visualRows,t1=(row+1)/p.visualRows;if(gap(a)||towerGap(a,t1))continue;
+    const a=j/36*TAU,t0=row/p.visualRows,t1=(row+1)/p.visualRows;
+    if(gap(a)||entranceCut(a,lerp(inner[0],outer[0]-3.8,t1),lerp(inner[1],outer[1]-3.8,t1))||towerGap(a,t1))continue;
     const y=(row+1)*step+.015,rx0=lerp(inner[0],outer[0]-3.8,t0),rz0=lerp(inner[1],outer[1]-3.8,t0),rx1=lerp(inner[0],outer[0]-3.8,t1),rz1=lerp(inner[1],outer[1]-3.8,t1);
     const half=.85/Math.min(rx0,rz0),v0=radial(rx0,rz0,a-half,y),v1=radial(rx0,rz0,a+half,y),v2=radial(rx1,rz1,a+half,y),v3=radial(rx1,rz1,a-half,y);
     aisleVertices.push(...v0,...v1,...v2,...v0,...v2,...v3);
@@ -232,29 +240,34 @@ function buildReferenceVenue(spec) {
   box(context,'east-context-drive',[15,.12,441],[255,p.streetHeight-.02,0],asphalt,true);
   // Curved historic wall assembled from fifteen actual open arch profiles.
   let z=-p.peristyleSpan/2;
-  const smallWidth=(p.peristyleSpan-p.centralArchBay)/14;
+  const smallWidth=(p.peristyleSpan-entrance.centralBayWidth)/14;
   const wallThickness=p.peristyleDepth;
+  const bays=[];
   for(let i=0;i<15;i++) {
-    const bay=i===7?p.centralArchBay:smallWidth;
+    const bay=i===7?entrance.centralBayWidth:smallWidth;
     const cz=z+bay/2;z+=bay;
-    const h=i===7?p.centralArchHeight:p.smallArchHeight;
-    const opening=bay-p.archPierWidth;
-    const radius=opening/2,centerY=h-p.archCrownThickness-radius;
+    const h=i===7?entrance.centralTowerHeight:p.smallArchHeight;
+    const opening=i===7?entrance.centralOpeningWidth:bay-p.archPierWidth;
+    const radius=opening/2,centerY=(i===7?entrance.centralOpeningHeight:entrance.smallOpeningHeight)-radius;
     const shape=new THREE.Shape();shape.moveTo(-bay/2,0);shape.lineTo(bay/2,0);shape.lineTo(bay/2,h);shape.lineTo(-bay/2,h);shape.closePath();
     const hole=new THREE.Path();hole.moveTo(-radius,0);hole.lineTo(-radius,centerY);hole.absarc(0,centerY,radius,Math.PI,0,true);hole.lineTo(radius,0);hole.closePath();shape.holes.push(hole);
     const geo=new THREE.ExtrudeGeometry(shape,{depth:wallThickness,bevelEnabled:false,curveSegments:14});geo.translate(0,0,-wallThickness/2);
     const mesh=new THREE.Mesh(geo,stone);mesh.name=`arch-${String(i+1).padStart(2,'0')}`;mesh.rotation.y=Math.PI/2;
     const px=p.peristyleX-.0028*cz*cz;mesh.position.set(px,p.streetHeight,cz);mesh.castShadow=true;mesh.receiveShadow=true;peristyle.add(mesh);
+    mesh.userData={evidenceClass:'PHOTO_GUIDED_ESTIMATE',sourceImageIds:spec.entranceRefinement.sourceImageIds,physicalAcceptance:'NOT_VALIDATED',syntheticImagePixelsUsed:false};
+    bays.push({index:i,z:cz,x:px,width:bay,opening});
     for(const zz of [cz-bay/2+.34,cz+bay/2-.34]){
       const c=new THREE.Box3(new THREE.Vector3(px-wallThickness/2,p.streetHeight,zz-.45),new THREE.Vector3(px+wallThickness/2,p.streetHeight+h,zz+.45));colliders.push(c);
     }
     box(peristyle,`arch-cornice-${i}`,[wallThickness+1,.55,bay+.08],[px,p.streetHeight+h+.25,cz],slab);
   }
   const cauldronTop=p.streetHeight+p.cauldronAboveStreet;
-  const centralTop=p.streetHeight+p.centralArchHeight;
-  const columnBase=centralTop+.6;
-  cylinder(peristyle,'cauldron-pedestal',1.75,2.4,cauldronTop-columnBase-2,[p.peristyleX,(columnBase+cauldronTop-2)/2,0],darkStone,16);
-  cylinder(peristyle,'olympic-cauldron',3.4,1.6,2,[p.peristyleX,cauldronTop-1,0],gold,24);
+  const centralTop=p.streetHeight+entrance.centralTowerHeight;
+  const columnBase=centralTop+1.05;
+  box(peristyle,'cauldron-plinth',[3.5,.5,3.5],[p.peristyleX,centralTop+.75,0],stone);
+  cylinder(peristyle,'cauldron-pedestal',.58,1.0,cauldronTop-columnBase-1.1,[p.peristyleX,(columnBase+cauldronTop-1.1)/2,0],stone,16);
+  cylinder(peristyle,'olympic-cauldron',.85,.65,1.1,[p.peristyleX,cauldronTop-.55,0],dark,24);
+  buildEntranceDetails(spec,{peristyle,circulation,box,cylinder,walkables,navigationSurfaces,colliders,bays,stone,slab,cardinal,dark});
   // Modern south tower: seven plan levels; floor heights and footprint are estimates.
   const tx=p.towerLength,td=p.towerDepth,tz=p.towerZ,base=p.streetHeight,top=base+p.towerAboveStreet;
   box(tower,'tower-rear-wall',[tx,p.towerAboveStreet-1,1.8],[0,(base+top-1)/2,tz+td/2],stone,false,true);

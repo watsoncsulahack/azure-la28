@@ -1,45 +1,73 @@
 {
-  "viewerVersion": "0.4.1",
+  "viewerVersion": "0.4.2",
   "files": {
     "index.html": {
-      "bytes": 13260,
-      "sha256": "653c58712bab570aeb9abb0e6ed49cea7e7ab9902261f07bf950683267224be1"
+      "bytes": 13725,
+      "sha256": "b228a769bc2d20b8479f4cce6c87d9b20d1f98af542009735b913ccb2b6a7c05"
+    },
+    "style.css": {
+      "bytes": 16367,
+      "sha256": "09fca98a93e2c229f8617bf596f9fa2dd58ed3c0648c8d9ae03fd1a414b02800"
     },
     "model.js": {
-      "bytes": 23994,
-      "sha256": "ec3777995fd898069f5b2b543ebf9a3fdc53f0d4246d6604e7aad39cda59cf19"
+      "bytes": 25066,
+      "sha256": "e48abda93f8c3122c45bade4e663ad017a6b506fb9898c0791589fc0ac4a01a1"
     },
     "hybrid-model.js": {
-      "bytes": 9862,
-      "sha256": "bccd731496703290a557b26a677b3ca03bff5270c8a42355dfa48948d4841b89"
+      "bytes": 9937,
+      "sha256": "73f7660996c48feffea21d4a233c5b9ea6adb5c045ac4727a325e7a1e5ad9319"
     },
     "app.js": {
-      "bytes": 26488,
-      "sha256": "af98135ac837b1d4747308748f96e996b092ef9bef25765f05da48aa7de46f72"
+      "bytes": 27642,
+      "sha256": "fd61ebf9363c9deb68b4ddc14e1d85a800caa035cfd894d23ff275a7bdfe314c"
     },
-    "coliseum-hybrid-0.4.1.glb": {
-      "bytes": 21091996,
-      "sha256": "1d75f051234cfab05d817b5b5db9b9a3f2685becb91eb4959cfda41bfe0e6265"
+    "entrance.js": {
+      "bytes": 15122,
+      "sha256": "6c64e64f7ffa279b6003188efa7ccd1ab4d7b87c00ed3ac93aa81cb72d87f45a"
     },
-    "coliseum-0.4.1.glb": {
-      "bytes": 10083528,
-      "sha256": "8ca02f1ffe3f9469152189373fd5f4e9e7ac1cc5552ef4abc0950666840cebfa"
+    "entrance-glyphs.js": {
+      "bytes": 14798,
+      "sha256": "0c1698451f7b11ffbe70e2bdee7bb9fdd651d6d6e1db43be29fb18cbb56da88e"
     },
-    "coliseum-reference-0.4.1.glb": {
-      "bytes": 16946900,
-      "sha256": "bb026fb5224e4eab33d577fb84b52d427247590a6f630374a91a0704fa2e02eb"
+    "navigation.js": {
+      "bytes": 4225,
+      "sha256": "92e9415fc6699d71da96d7a14614e59007ffa82969ab1607dbc23cb71aa49c63"
+    },
+    "cameras.js": {
+      "bytes": 1788,
+      "sha256": "5dd020b1316549e14079f476dec7c129fed978069648734dd8659c6d94f30a52"
+    },
+    "vendor/DEJAVU-LICENSE.txt": {
+      "bytes": 2516,
+      "sha256": "4f3894de8c146fc7ab7a6f177bd1c9c230d2f2cd43d21db1e0d4ffecc67d6a66"
+    },
+    "data/entrance-refinement.json": {
+      "bytes": 5709,
+      "sha256": "c1626115e3a0f8ecb0c574cb34bd71a27a97f523abd4bb2a6cffc7a6abe18810"
+    },
+    "coliseum-hybrid-0.4.2.glb": {
+      "bytes": 25200824,
+      "sha256": "1bab7880fa65ad0699e620c39b72a993a776e04e3b22afefb66884d15f6e8fe1"
+    },
+    "coliseum-0.4.2.glb": {
+      "bytes": 10083544,
+      "sha256": "87e20e29a6b2b79ac17f1be3f96ee02f3872cc562bceb251efeef77bd68bb04e"
+    },
+    "coliseum-reference-0.4.2.glb": {
+      "bytes": 21059412,
+      "sha256": "8d61c66f72fcd04ea228402dcdebab795e98171dd80e134dd8b763eb8c8c9dd4"
     },
     "data/validation.json": {
-      "bytes": 23752,
-      "sha256": "5f54ccb641368d7af6bf836c4bd79579800d9060578d696cf2a102924b743ceb"
+      "bytes": 25148,
+      "sha256": "ec209ae72e5fc5874f830e5d75e108af322b38606c5f0298135d9a5c4f14671a"
     },
     "data/hybrid-validation.json": {
-      "bytes": 4398,
-      "sha256": "3ba4599b5528e678a22881de8948e772255ee3a22b0e2666b274198eb7b6cf46"
+      "bytes": 4390,
+      "sha256": "ebfc16dc7e301c07838fa7303c4e4662ce67ef50ada68459980b682eddd7b8a9"
     },
     "data/reference-validation.json": {
-      "bytes": 9285,
-      "sha256": "1f3ff48b6a1cbcc260afc9cb6c5b021a6b51b2791883dbc58e5b0fcd2a406f87"
+      "bytes": 9648,
+      "sha256": "df9f4557c85dcd5a2ede0f75f0ba763350a8fba4ab6965f0faec8bb5e4878748"
     },
     "data/orbit-validation.json": {
       "bytes": 530,
@@ -47,19 +75,23 @@
     },
     "data/browser-validation.json": {
       "bytes": 584,
-      "sha256": "6a296f9640bff5677674c98fa31136226a90f8f834730b6920961c721d882f4c"
+      "sha256": "5dd2e8adb6bc249deefe686bebed79797f08a1f465ebfc4c4148154c4520faf9"
     },
     "data/stadium-details-validation.json": {
       "bytes": 480,
-      "sha256": "8f07fc810c3289652cb993927cb6d1b07a501a36ef8dcc22c8c51961528d76fb"
+      "sha256": "31258bf672e40c47e198cd40174ee2bb96fdd1903636d354bf82ba2e9296e38f"
+    },
+    "data/entrance-validation.json": {
+      "bytes": 929,
+      "sha256": "97aa7c4743604f2d6508a5f69c503dc5a615207000efc6716852ac552a078402"
     },
     "data/venue.json": {
-      "bytes": 16444,
-      "sha256": "43b3f3acd4bce877ad83766ae7508007da0b3f40f3602d28d8a631b906f10312"
+      "bytes": 18861,
+      "sha256": "5ee0fe5b52fa5aea05b8751e2086eb52423f20753e20abbd11771153f5ddc3bb"
     },
     "data/manifest.json": {
-      "bytes": 48720,
-      "sha256": "17aadfa21cc84723e865b917f6694e3fcfcb9a98123a98102e85d4e125da6a8d"
+      "bytes": 51225,
+      "sha256": "4d745e2e913bef422c81c1f5b23b4a16f200bbb5133039230b54f06535973e00"
     }
   }
 }

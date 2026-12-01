@@ -16,3 +16,5 @@
 .profile-comparison{display:block;width:100%;height:auto;margin:18px 0;border-radius:6px;background:#fff}@media(max-width:650px){#evidence-legend:not([hidden])~.location-caption{top:332px}#evidence-legend:not([hidden])~.compass{top:330px}}
 
 .architecture-list{padding-left:1.4rem;color:#b8c7cf;font-size:1rem}.architecture-list li{margin:.85rem 0}.architecture-list strong{color:#d9e1e5}
+
+@media(max-height:600px){.quick-actions{max-width:calc(100vw - 32px);flex-wrap:wrap;justify-content:flex-end}}

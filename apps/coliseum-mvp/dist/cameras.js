@@ -26,7 +26,7 @@ export function fitOrbitCamera(camera,width,height,{grounds=false,target=new THR
   return {target:target.clone(),distance,radius};
 }
 
-export function zoomOrbitCamera(camera,target,factor,minDistance=85,maxDistance=2400){
+export function zoomOrbitCamera(camera,target,factor,minDistance=18,maxDistance=2400){
   const direction=camera.position.clone().sub(target),distance=THREE.MathUtils.clamp(direction.length()*factor,minDistance,maxDistance);
   camera.position.copy(target).addScaledVector(direction.normalize(),distance);camera.updateMatrixWorld();
 }

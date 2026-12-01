@@ -1,6 +1,6 @@
 {
   "revision": "0.4.0",
-  "generatorVersion": "0.4.1",
+  "generatorVersion": "0.4.2",
   "representation": "experimental-hybrid",
   "scope": "Uniform reference concrete terraces and estimated seating; scan-fitted field plane and native exterior ground",
   "physicalAcceptance": {
@@ -75,7 +75,7 @@
         -108.42103910938313
       ],
       "max": [
-        136.73741260543306,
+        134.9450246237256,
         36.187646245743046,
         91.22039526741541
       ]
@@ -106,14 +106,14 @@
     },
     "peristyle": {
       "min": [
-        123.98794285714285,
-        12.4206,
-        -52.540000029972624
+        83.25,
+        -0.05000000074505806,
+        -56.65000009536743
       ],
       "max": [
-        137.40000009536743,
-        50.0634,
-        52.540000029972624
+        206,
+        50.06340001192093,
+        56.65000009536743
       ]
     },
     "displays": {
@@ -158,7 +158,7 @@
     "fittedProfileCount": 17,
     "movedSeatParts": 0,
     "groundTriangles": 175460,
-    "totalVisualTriangles": 2000081,
+    "totalVisualTriangles": 2046569,
     "meshSamplerAgreementSamples": 63,
     "evidenceTogglePreservesGeometry": true,
     "unsupportedHolesAndVisibility": true
@@ -168,11 +168,11 @@
     "actualDeformedTriangles": true,
     "interpretation": "Exploration only; Inferred uniform terraces and reference floors are not verified walking surfaces."
   },
-  "viewerVersion": "0.4.1",
+  "viewerVersion": "0.4.2",
   "defaultRepresentation": "hybrid",
   "referenceValidation": {
     "revision": "0.4.0",
-    "generatorVersion": "0.4.1",
+    "generatorVersion": "0.4.2",
     "units": "meters",
     "targetPhysicalToleranceM": 0.3,
     "scope": "Generated geometry checked against chosen published controls. These are source-consistency checks, not independent measurements of the venue.",
@@ -276,9 +276,9 @@
       {
         "id": "cauldron-above-street",
         "measurementId": "M015",
-        "actual": 37.6428,
+        "actual": 37.64280001192093,
         "expected": 37.6428,
-        "error": 0,
+        "error": 1.1920931797249068e-8,
         "implementationTolerance": 0.005,
         "pass": true
       },
@@ -354,7 +354,7 @@
           -108.42103910938313
         ],
         "max": [
-          136.73741260543306,
+          134.9450246237256,
           36.187646245743046,
           91.22039526741541
         ]
@@ -385,14 +385,14 @@
       },
       "peristyle": {
         "min": [
-          123.98794285714285,
-          12.4206,
-          -52.540000029972624
+          83.25,
+          -0.05000000074505806,
+          -56.65000009536743
         ],
         "max": [
-          137.40000009536743,
-          50.0634,
-          52.540000029972624
+          206,
+          50.06340001192093,
+          56.65000009536743
         ]
       },
       "displays": {
@@ -476,6 +476,14 @@
           "context"
         ],
         "description": "MVP 0.2 adds schematic exterior approach paths, plazas, drives, bowl aisle treads and stair connections to improve exploration. Locations and stair details are unverified; these are not a real-world route inventory."
+      },
+      {
+        "id": "A010",
+        "components": [
+          "peristyle",
+          "circulation"
+        ],
+        "description": "Entrance 0.4.2 is manually proportioned from original photo references. Terraces, stair count, rails, gates, lettering, rings and flagpoles are estimated; no synthetic inpainting pixels are treated as evidence."
       }
     ],
     "independentPhysicalChecks": 0,
@@ -486,8 +494,8 @@
       "openCentralArch": true,
       "solidArchPier": true,
       "fieldAndBowlSurfaces": true,
-      "triangles": 1837524,
-      "visualSeatInstances": 46338
+      "triangles": 1884012,
+      "visualSeatInstances": 45684
     },
     "navigationChecks": {
       "axisMovement": true,
@@ -665,23 +673,23 @@
     ],
     "referenceComparison": {
       "scope": "Conditional provisional-frame shape diagnostic against actual reference navigation surfaces, on identical supported same-survey withheld records. No physical acceptance test.",
-      "eligibleReferenceReturns": 4649,
-      "comparedReturns": 4536,
-      "observedCoverageFraction": 0.9756936975693697,
+      "eligibleReferenceReturns": 4842,
+      "comparedReturns": 4728,
+      "observedCoverageFraction": 0.976456009913259,
       "referenceResidual": {
-        "count": 4536,
-        "signedMedianM": 5.879679618530275,
-        "medianAbsoluteM": 6.557249961853028,
-        "rmseM": 8.113302674332315,
-        "p95AbsoluteM": 17.19439938964844,
+        "count": 4728,
+        "signedMedianM": 5.707259847412111,
+        "medianAbsoluteM": 6.327260686645509,
+        "rmseM": 7.94448051531191,
+        "p95AbsoluteM": 16.984400305175782,
         "maxAbsoluteM": 22.364401373291017
       },
       "observedResidual": {
-        "count": 4536,
-        "signedMedianM": 0.003945922851563921,
-        "medianAbsoluteM": 0.03542263031005888,
-        "rmseM": 1.484894023924908,
-        "p95AbsoluteM": 0.1876422786712646,
+        "count": 4728,
+        "signedMedianM": 0.0038363075256344636,
+        "medianAbsoluteM": 0.034635801315307635,
+        "rmseM": 1.4545784759983595,
+        "p95AbsoluteM": 0.18410246372222971,
         "maxAbsoluteM": 17.305992736816407
       }
     },
@@ -726,9 +734,9 @@
     }
   },
   "detailValidation": {
-    "viewerVersion": "0.4.1",
+    "viewerVersion": "0.4.2",
     "rowsChecked": 160,
-    "seatsChecked": 92676,
+    "seatsChecked": 91368,
     "checks": {
       "levelConcreteRows": true,
       "constantRowRise": true,
@@ -741,6 +749,41 @@
       "yardNumerals": true
     },
     "browserRendering": "Unverified: required cua_repl browser tool unavailable in this session."
+  },
+  "entranceValidation": {
+    "viewerVersion": "0.4.2",
+    "sourceImageIds": [
+      "USC-COL-005",
+      "USC-COL-006",
+      "USC-COL-009",
+      "USC-COL-011",
+      "USC-COL-014"
+    ],
+    "geometrySamples": 640,
+    "results": {
+      "reference": {
+        "meshNavigationAgreement": true,
+        "constantRisers": true,
+        "connectedOpenCentralPassage": true,
+        "exteriorLettering": true,
+        "letteringClearsArch": true,
+        "fiveOlympicRings": true,
+        "noSeatsInStairs": true,
+        "syntheticPixelsExcluded": true
+      },
+      "hybrid": {
+        "meshNavigationAgreement": true,
+        "constantRisers": true,
+        "connectedOpenCentralPassage": true,
+        "exteriorLettering": true,
+        "letteringClearsArch": true,
+        "fiveOlympicRings": true,
+        "noSeatsInStairs": true,
+        "syntheticPixelsExcluded": true
+      }
+    },
+    "physicalAccuracy": "NOT_VALIDATED",
+    "browserRendering": "Not verified: required managed browser tool unavailable."
   },
   "orbitValidation": {
     "revision": "0.4.0",
@@ -759,14 +802,14 @@
     "revision": "0.4.0",
     "status": "NOT_RUN_IN_THIS_ENVIRONMENT",
     "passed": null,
-    "reason": "Required managed cua_repl browser tool unavailable; browser rendering and layout not verified for 0.4.1.",
+    "reason": "Required managed cua_repl browser tool unavailable; browser rendering and layout not verified for 0.4.2.",
     "verifiedInstead": [
       "Actual Three.js camera projection and OrbitControls mouse/touch events tested in Node; see orbit-validation.json.",
       "Hybrid mesh, navigation, source integrity, comparisons and export/import checked in Node/Python."
     ],
     "previousBrowserReport": "browser-validation-0.3.0.json",
     "physicalPhoneTesting": "NOT_RUN",
-    "viewerVersion": "0.4.1"
+    "viewerVersion": "0.4.2"
   },
   "exportImportChecks": {
     "native": {
@@ -791,5 +834,5 @@
     "file": "hybrid-comparison.json",
     "appliesToCurrentConcreteRows": false
   },
-  "cadNotice": "Existing CAD artifacts describe original 0.4.0 scan-fit research and were not regenerated for viewer 0.4.1."
+  "cadNotice": "Existing CAD artifacts describe original 0.4.0 scan-fit research and were not regenerated for viewer 0.4.2."
 }

@@ -1,6 +1,6 @@
 {
   "revision": "0.4.0",
-  "generatorVersion": "0.4.1",
+  "generatorVersion": "0.4.2",
   "units": "meters",
   "targetPhysicalToleranceM": 0.3,
   "scope": "Generated geometry checked against chosen published controls. These are source-consistency checks, not independent measurements of the venue.",
@@ -104,9 +104,9 @@
     {
       "id": "cauldron-above-street",
       "measurementId": "M015",
-      "actual": 37.6428,
+      "actual": 37.64280001192093,
       "expected": 37.6428,
-      "error": 0,
+      "error": 1.1920931797249068e-8,
       "implementationTolerance": 0.005,
       "pass": true
     },
@@ -182,7 +182,7 @@
         -108.42103910938313
       ],
       "max": [
-        136.73741260543306,
+        134.9450246237256,
         36.187646245743046,
         91.22039526741541
       ]
@@ -213,14 +213,14 @@
     },
     "peristyle": {
       "min": [
-        123.98794285714285,
-        12.4206,
-        -52.540000029972624
+        83.25,
+        -0.05000000074505806,
+        -56.65000009536743
       ],
       "max": [
-        137.40000009536743,
-        50.0634,
-        52.540000029972624
+        206,
+        50.06340001192093,
+        56.65000009536743
       ]
     },
     "displays": {
@@ -304,6 +304,14 @@
         "context"
       ],
       "description": "MVP 0.2 adds schematic exterior approach paths, plazas, drives, bowl aisle treads and stair connections to improve exploration. Locations and stair details are unverified; these are not a real-world route inventory."
+    },
+    {
+      "id": "A010",
+      "components": [
+        "peristyle",
+        "circulation"
+      ],
+      "description": "Entrance 0.4.2 is manually proportioned from original photo references. Terraces, stair count, rails, gates, lettering, rings and flagpoles are estimated; no synthetic inpainting pixels are treated as evidence."
     }
   ],
   "independentPhysicalChecks": 0,
@@ -314,8 +322,8 @@
     "openCentralArch": true,
     "solidArchPier": true,
     "fieldAndBowlSurfaces": true,
-    "triangles": 1837524,
-    "visualSeatInstances": 46338
+    "triangles": 1884012,
+    "visualSeatInstances": 45684
   },
   "navigationChecks": {
     "axisMovement": true,

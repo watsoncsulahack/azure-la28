@@ -1,0 +1,35 @@
+{
+  "viewerVersion": "0.4.2",
+  "sourceImageIds": [
+    "USC-COL-005",
+    "USC-COL-006",
+    "USC-COL-009",
+    "USC-COL-011",
+    "USC-COL-014"
+  ],
+  "geometrySamples": 640,
+  "results": {
+    "reference": {
+      "meshNavigationAgreement": true,
+      "constantRisers": true,
+      "connectedOpenCentralPassage": true,
+      "exteriorLettering": true,
+      "letteringClearsArch": true,
+      "fiveOlympicRings": true,
+      "noSeatsInStairs": true,
+      "syntheticPixelsExcluded": true
+    },
+    "hybrid": {
+      "meshNavigationAgreement": true,
+      "constantRisers": true,
+      "connectedOpenCentralPassage": true,
+      "exteriorLettering": true,
+      "letteringClearsArch": true,
+      "fiveOlympicRings": true,
+      "noSeatsInStairs": true,
+      "syntheticPixelsExcluded": true
+    }
+  },
+  "physicalAccuracy": "NOT_VALIDATED",
+  "browserRendering": "Not verified: required managed browser tool unavailable."
+}

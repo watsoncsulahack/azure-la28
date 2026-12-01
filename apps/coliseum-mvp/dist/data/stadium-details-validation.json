@@ -1,7 +1,7 @@
 {
-  "viewerVersion": "0.4.1",
+  "viewerVersion": "0.4.2",
   "rowsChecked": 160,
-  "seatsChecked": 92676,
+  "seatsChecked": 91368,
   "checks": {
     "levelConcreteRows": true,
     "constantRowRise": true,

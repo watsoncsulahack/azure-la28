@@ -1,6 +1,11 @@
-# Coliseum viewer 0.4.1
+# Coliseum viewer 0.4.2
+The entrance refinement adds six pale concrete terrace banks, a finer red central stair and four side stair aisles, continuous handrails and landing guards, open central gate leaves and barred side gates. The exterior face carries raised “LOS ANGELES / MEMORIAL / COLISEUM” lettering and five silver Olympic rings. A stepped cauldron base, slender cauldron, flagpoles with schematic cardinal/gold flags, pier plaques and globe-topped forecourt pillars complete this first pass.
 
-The default architectural hybrid has 80 level concrete terrace rows, upright inward-facing seats with horizontal pans and pedestal supports, and college football markings. It retains the source dimensions and the 0.4.0 evidence dataset. The estimated seat inventory is 46,338; this is not a capacity claim.
+Use **Entrance** and **Stairs** in the viewer, or open `?view=entrance` / `?view=terraces`. These details are reusable geometry nested beneath `peristyle`; the other seven top-level component groups remain available. Both architectural modes include the refinement; the native LiDAR comparison remains observation-only.
+
+New dimensions are manually interpreted from original, uncalibrated photographs, with repeated-feature and constant-rise architectural constraints. AI-cleaned derivatives are excluded from measurements. No camera calibration, photogrammetric reconstruction or independent physical validation is claimed. Exact rail/gate design, pole inventory and flag graphics remain estimates. `dist/data/entrance-refinement.json` records sources and the assembly; `entrance-validation.json` checks 640 stair mesh/navigation samples, ascent/descent, the open central passage and exterior lettering placement. The DejaVu Sans outline subset retains its license in `dist/vendor/DEJAVU-LICENSE.txt`.
+
+The default architectural hybrid has 80 level concrete terrace rows, upright inward-facing seats with horizontal pans and pedestal supports, and college football markings. It retains the source dimensions and the 0.4.0 evidence dataset. The estimated seat inventory is 45,684; this is not a capacity claim.
 
 The original 0.4.0 scan envelope was applied directly to terraces, producing dips and humps. The viewer now retains constant row rise instead of treating visible seat/fixture elevations as concrete slab elevations. Native LiDAR surfaces, the original profile coefficients and the archived 0.4.0 comparison remain available. Those original residual metrics do not validate the current regularized rows. Field plane and exterior observed ground remain scan-derived.
 
@@ -14,13 +19,9 @@ This is a visual reconstruction. Foundations, reinforcement, hidden beams, struc
 
 ## Checks and downloads
 
-Run `npm run check` from this directory. Evidence checks require the full upstream research tree at its original relative location. `npm run export` regenerates and reimports all three 0.4.1 GLBs. `stadium-details-validation.json` checks every seat assembly and terrace in both architectural modes, plus football dimensions and marking spacing. Browser rendering is unverified because the required managed browser tool is unavailable.
+Run `npm run check` from this directory. Evidence checks require the full upstream research tree at its original relative location. `npm run export` regenerates and reimports all three 0.4.2 GLBs. `stadium-details-validation.json` checks every seat assembly and terrace in both architectural modes, plus football dimensions and marking spacing. Browser rendering is unverified because the required managed browser tool is unavailable.
 
-The viewer download button serves the current 0.4.1 GLB for the selected representation. The source ZIP contains the matching runtime and scripts. The `Compare` panel explicitly labels the original scan-fit study as archived 0.4.0 results.
-
-## Image references and methods
-
-The [32-image reference dataset](../../research/coliseum-image-references/README.md) includes source/license evidence, credits, dates, component tags and a refinement plan. The [methods inventory](../../analysis/coliseum-model/methods-and-literature.md) records the project research basis, including the four papers supplied on 2026-11-30, and distinguishes implemented code from next-stage SfM/photogrammetry. See [third-party licensing](../../THIRD_PARTY_NOTICES.md) before redistributing photographs or derived textures.
+The viewer download button serves the current 0.4.2 GLB for the selected representation. The source ZIP contains the matching runtime and scripts. The `Compare` panel explicitly labels the original scan-fit study as archived 0.4.0 results.
 
 ## Original 0.4.0 research notes
 

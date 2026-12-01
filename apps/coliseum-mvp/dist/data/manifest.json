@@ -299,14 +299,21 @@
     },
     {
       "id": "peristyle",
-      "label": "Peristyle and cauldron",
-      "evidenceClass": "source count and height; estimated form",
+      "label": "Historic entrance, terraces and cauldron",
+      "evidenceClass": "Source arch count and cauldron height; photo-guided estimated entrance details",
       "measurementIds": [
         "M015",
         "M016"
       ],
       "assumptionIds": [
         "A005"
+      ],
+      "sourceImageIds": [
+        "USC-COL-005",
+        "USC-COL-006",
+        "USC-COL-009",
+        "USC-COL-011",
+        "USC-COL-014"
       ]
     },
     {
@@ -447,14 +454,22 @@
         "context"
       ],
       "description": "MVP 0.2 adds schematic exterior approach paths, plazas, drives, bowl aisle treads and stair connections to improve exploration. Locations and stair details are unverified; these are not a real-world route inventory."
+    },
+    {
+      "id": "A010",
+      "components": [
+        "peristyle",
+        "circulation"
+      ],
+      "description": "Entrance 0.4.2 is manually proportioned from original photo references. Terraces, stair count, rails, gates, lettering, rings and flagpoles are estimated; no synthetic inpainting pixels are treated as evidence."
     }
   ],
   "omissions": [
     "LA28 temporary overlays",
     "survey-grade control and independent physical validation",
     "as-built individual row inventory and floor-to-floor heights",
-    "photo collection and photo-driven updates",
-    "complete as-built interiors, tunnels and access network"
+    "complete as-built interiors, tunnels and access network",
+    "calibrated photo reconstruction and independently measured entrance details"
   ],
   "navigation": {
     "defaultSpeedMps": 8,
@@ -475,11 +490,11 @@
   "surfaceModel": {
     "defaultMode": "hybrid",
     "metadataFile": "native-surface.json",
-    "referenceMode": "Unchanged 0.2 procedural reconstruction, selected explicitly for comparison",
+    "referenceMode": "Architectural reconstruction with photo-guided entrance refinement; documentary controls preserved.",
     "representation": "1m native LiDAR visible-surface medians; unsupported triangles omitted; no inferred walking floors",
     "architecturalRegistration": "PROVISIONAL; reversible source-coordinate frame does not establish correspondence to reference origins or feature boundaries",
     "hybridFitFile": "hybrid-fit.json",
-    "hybridScope": "Experimental vertical bowl fit in 150-310 degree pilot, fitted field plane, observed exterior ground and retained reference architecture."
+    "hybridScope": "Uniform inferred concrete rows and photo-guided entrance; fitted field plane and observed exterior ground."
   },
   "observationMetadata": {
     "schemaVersion": 1,
@@ -1271,12 +1286,13 @@
     "reference-validation.json",
     "orbit-validation.json",
     "browser-validation.json",
-    "stadium-details-validation.json"
+    "stadium-details-validation.json",
+    "entrance-validation.json"
   ],
   "artifacts": {
-    "hybridGLB": "coliseum-hybrid-0.4.1.glb",
-    "nativeGLB": "coliseum-0.4.1.glb",
-    "referenceGLB": "coliseum-reference-0.4.1.glb"
+    "hybridGLB": "coliseum-hybrid-0.4.2.glb",
+    "nativeGLB": "coliseum-0.4.2.glb",
+    "referenceGLB": "coliseum-reference-0.4.2.glb"
   },
   "cadPackage": "research/coliseum-cad/hybrid-0.4.0",
   "cadChecks": {
@@ -1291,16 +1307,16 @@
     "revision": "0.4.0",
     "status": "NOT_RUN_IN_THIS_ENVIRONMENT",
     "passed": null,
-    "reason": "Required managed cua_repl browser tool unavailable; browser rendering and layout not verified for 0.4.1.",
+    "reason": "Required managed cua_repl browser tool unavailable; browser rendering and layout not verified for 0.4.2.",
     "verifiedInstead": [
       "Actual Three.js camera projection and OrbitControls mouse/touch events tested in Node; see orbit-validation.json.",
       "Hybrid mesh, navigation, source integrity, comparisons and export/import checked in Node/Python."
     ],
     "previousBrowserReport": "browser-validation-0.3.0.json",
     "physicalPhoneTesting": "NOT_RUN",
-    "viewerVersion": "0.4.1"
+    "viewerVersion": "0.4.2"
   },
-  "viewerVersion": "0.4.1",
+  "viewerVersion": "0.4.2",
   "rowConstruction": {
     "policy": "uniform level elliptical terraces",
     "rows": 80,
@@ -1311,5 +1327,42 @@
     "file": "hybrid-comparison.json",
     "appliesToCurrentConcreteRows": false
   },
-  "cadNotice": "Existing CAD artifacts describe original 0.4.0 scan-fit research and were not regenerated for viewer 0.4.1."
+  "cadNotice": "Existing CAD artifacts describe original 0.4.0 scan-fit research and were not regenerated for viewer 0.4.2.",
+  "entranceRefinement": {
+    "revision": "0.4.2",
+    "scope": "Photo-guided peristyle entrance, pale terrace banks and red central stair; gates, handrails, flags, facade lettering and Olympic rings.",
+    "sourceImageIds": [
+      "USC-COL-005",
+      "USC-COL-006",
+      "USC-COL-009",
+      "USC-COL-011",
+      "USC-COL-014"
+    ],
+    "method": "Manual architectural interpretation with shared proportions, constant-rise steps and repeated details. No photogrammetric camera solution or measured image fit has been established.",
+    "syntheticDerivativesUsedForMeasurement": false,
+    "physicalAcceptance": "NOT_VALIDATED",
+    "parameters": {
+      "centralBayWidth": 16.5,
+      "centralTowerHeight": 28.5,
+      "centralOpeningWidth": 9.7,
+      "centralOpeningHeight": 17.4,
+      "smallOpeningHeight": 11.6,
+      "terraceRun": 38,
+      "lowerHalfWidth": 20,
+      "terraceRows": 32,
+      "stairSteps": 64,
+      "centralStairWidth": 6,
+      "sideStairWidth": 1.8,
+      "flagPoleHeight": 8.5
+    },
+    "parameterEvidence": "All new dimensions are architectural estimates from uncalibrated original photographs, anchored only to the existing provisional stadium frame. Base scan-fit input parameters and source-reported count/height controls remain separately preserved.",
+    "flags": "Permanent poles with schematic cardinal/gold cloth. Flag graphics and exact pole inventory are not an asserted event or historic configuration.",
+    "limitations": [
+      "Photo perspective and event occlusions limit hidden stair and gate detail.",
+      "Terrace boundaries, arch sizes, pier dimensions and rail spacing require further calibration.",
+      "The entrance is inspection geometry, not a verified circulation or accessible-route design.",
+      "Cleaned AI derivatives are excluded from geometric measurement."
+    ]
+  },
+  "entranceRefinementFile": "entrance-refinement.json"
 }

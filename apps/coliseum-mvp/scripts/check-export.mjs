@@ -13,6 +13,16 @@ for(const mode of ['native','reference','hybrid']){
   const gltf=await new GLTFLoader().parseAsync(file.buffer.slice(file.byteOffset,file.byteOffset+file.byteLength),'');
   gltf.scene.updateMatrixWorld(true);
   for(const c of spec.components){const node=gltf.scene.getObjectByName(c.id);assert(node,`Imported ${mode} component ${c.id}`);assert.equal(node.userData.componentId,c.id);}
+  if(mode!=='native'){
+    const entrance=gltf.scene.getObjectByName('peristyle');
+    for(const name of ['entrance-terraces','entrance-gates','entrance-flags','entrance-inscription-and-rings'])assert(entrance.getObjectByName(name),'Entrance subassemblies must survive export');
+    assert.equal(entrance.getObjectByName('entrance-olympic-rings').children.length,5);
+    assert.equal(entrance.getObjectByName('entrance-lettering-los-angeles').userData.text,'LOS ANGELES');
+    const stair=entrance.getObjectByName('east-field-to-plaza-stairs');assert.equal(stair.userData.rows,spec.entranceRefinement.parameters.stairSteps);
+    const expectedEntrance=(mode==='hybrid'?expectedHybrid:buildVenue(spec,{mode:'reference'})).components.peristyle;
+    const a=new THREE.Box3().setFromObject(entrance),b=new THREE.Box3().setFromObject(expectedEntrance);
+    assert(a.min.distanceTo(b.min)<.0001&&a.max.distanceTo(b.max)<.0001,'Entrance scale and placement must survive export/import');
+  }
   let triangles=0;
   if(mode==='native'){
     assert.equal(gltf.scene.getObjectByName(spec.id).userData.nativeHorizontalCRS,nativeData.metadata.horizontalCRS);

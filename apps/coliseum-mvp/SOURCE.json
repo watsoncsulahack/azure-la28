@@ -1,18 +1,18 @@
 {
   "previousMvpCommit": "99048f36227199fa0d4ccf098249949b02e994f7",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "hostedViewer": "https://coliseum-model-explorer.csulb-4544.chatgpt.site",
   "excluded": "Site deployment identity, Git internals, credentials and ignored scratch files",
   "baseMainCommit": "4fcb721735f3beaecc7f1c03a1046e80cbd72ded",
   "initialPR4Commit": "018e90dfaa1c4f6db70f2e1c72d7fdc0a3a47f6c",
-  "implementation": "Uniform architectural concrete rows, inward-facing seats, college football markings and component construction guide",
+  "implementation": "Photo-guided peristyle entrance, pale terrace banks and red central stair; gates, handrails, flags, facade lettering and Olympic rings.",
   "hostedViewerStatus": "Deployment status is tracked by the native Sites saved version; this source file identifies the repository implementation.",
   "originalMvpSourceCommit": "3adf2b353a29bb942588e8940b99083392d6c0ff",
   "sourcePR": "https://github.com/watsoncsulahack/azure-la28/pull/4",
   "repository": "https://github.com/watsoncsulahack/azure-la28",
   "branch": "feature/coliseum-mvp-0.3.0-evidence-overlay",
   "sourceDirectory": "apps/coliseum-mvp",
-  "sitePackaging": "Current 0.4.1 runtime and GLB exports; original fit evidence retained; hosting identity preserved separately",
+  "sitePackaging": "Current 0.4.2 runtime and GLB exports; original fit evidence retained; entrance photo-guided and estimated",
   "researchDatasetRevision": "0.4.0",
   "upstreamSourceCommit": "01ad9d15c6e5f11979be1838bb979825ba668993"
 }

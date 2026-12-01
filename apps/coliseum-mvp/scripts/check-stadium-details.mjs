@@ -37,5 +37,5 @@ for(const mode of ['reference','hybrid']){
  for(let i=1;i<centers.length;i++)assert(Math.abs(centers[i]-centers[i-1]-4.572)<1e-8);
  assert(field.getObjectByName('yard-number-50-1-0-a'));
 }
-const report={viewerVersion:'0.4.1',rowsChecked,seatsChecked,checks:{levelConcreteRows:true,constantRowRise:true,fieldFacingUprightSeats:true,horizontalSeatPans:true,consistentSeatMountHeight:true,fiveYardLines:true,oneYardSidelineTicks:true,collegeHashSpacing:true,yardNumerals:true},browserRendering:'Unverified: required cua_repl browser tool unavailable in this session.'};
+const report={viewerVersion:spec.viewerVersion,rowsChecked,seatsChecked,checks:{levelConcreteRows:true,constantRowRise:true,fieldFacingUprightSeats:true,horizontalSeatPans:true,consistentSeatMountHeight:true,fiveYardLines:true,oneYardSidelineTicks:true,collegeHashSpacing:true,yardNumerals:true},browserRendering:'Unverified: required cua_repl browser tool unavailable in this session.'};
 await writeFile(new URL('../dist/data/stadium-details-validation.json',import.meta.url),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report,null,2));

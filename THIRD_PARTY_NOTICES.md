@@ -25,6 +25,7 @@ Photo licenses do not clear USC/Olympic/event trademarks, separately protected p
 ## Other materials
 
 - Three.js and bundled examples: MIT; retain `apps/coliseum-mvp/dist/vendor/LICENSE`.
+- Entrance lettering uses a DejaVu Sans outline subset. Retain `apps/coliseum-mvp/dist/vendor/DEJAVU-LICENSE.txt` (Bitstream Vera font license; DejaVu changes public domain). The generator uses fontTools only as an optional authoring dependency.
 - USGS LiDAR: source-specific public-domain statements and attribution/provenance are recorded in the geospatial evidence catalog. These do not license unrelated research documents or municipal layers.
 - Research papers and venue documents: retain their publishers' and authors' terms. Literature entries link to papers; no new paper PDFs or figures are redistributed by this update.
 - Existing scraped and municipal datasets: retain their original source notices and rights classifications.
