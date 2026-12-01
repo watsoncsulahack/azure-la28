@@ -1,0 +1,32 @@
+[
+  {
+    "name": "CC0 1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "commercial_use": "Permitted by dedication. Credit retained as provenance.",
+    "conditions": "Other rights may still apply."
+  },
+  {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "Permitted.",
+    "conditions": "Credit creator, link license, retain supplied notices and indicate changes; no additional restrictions."
+  },
+  {
+    "name": "CC BY 2.0",
+    "url": "https://creativecommons.org/licenses/by/2.0/",
+    "commercial_use": "Permitted.",
+    "conditions": "Credit creator and supplied title/source/license; retain notices and identify adaptations."
+  },
+  {
+    "name": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "commercial_use": "Permitted.",
+    "conditions": "Attribution plus ShareAlike for shared photo adaptations; use the same or a compatible license as specified in the license."
+  },
+  {
+    "name": "CC BY-SA 3.0",
+    "url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "commercial_use": "Permitted.",
+    "conditions": "Attribution plus ShareAlike for distributed photo adaptations; follow the actual license for version and compatibility choices."
+  }
+]

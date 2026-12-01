@@ -1,10 +1,23 @@
 {
   "name": "coliseum-model-mvp",
-  "version": "0.2.0",
+  "version": "0.4.2",
   "private": true,
   "type": "module",
   "scripts": {
-    "check": "node scripts/check-model.mjs && node scripts/check-navigation.mjs",
-    "check:evidence": "node scripts/audit-evidence.mjs"
+    "check": "node scripts/check-model.mjs && node scripts/check-navigation.mjs && node scripts/check-geospatial.mjs && node scripts/check-native.mjs && node scripts/check-hybrid.mjs && node scripts/check-orbit.mjs && node scripts/check-stadium-details.mjs && node scripts/check-entrance.mjs",
+    "build:surfaces": "python scripts/build-native-surfaces.py",
+    "export": "node scripts/export-model.mjs && node scripts/check-export.mjs",
+    "check:browser": "node scripts/check-browser.mjs",
+    "check:evidence": "node scripts/audit-evidence.mjs",
+    "package": "node scripts/package.mjs",
+    "report": "node scripts/refresh-viewer-report.mjs",
+    "check:v03": "node scripts/check-geospatial.mjs && node scripts/check-native.mjs",
+    "check:cad": "node scripts/check-cad-observed.mjs",
+    "build:hybrid": "python scripts/build-hybrid.py && node scripts/compare-hybrid.mjs && python scripts/plot-hybrid.py",
+    "check:hybrid-cad": "node scripts/check-hybrid-cad.mjs",
+    "report:original-study": "node scripts/build-hybrid-report.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.65.1"
   }
 }

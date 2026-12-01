@@ -1,0 +1,147 @@
+{
+  "retrieved_date": "2026-11-30",
+  "permalink": "https://commons.wikimedia.org/w/index.php?curid=145936428&oldid=970878904",
+  "commons_api_page": {
+    "pageid": 145936428,
+    "ns": 6,
+    "title": "File:2024 Busch Light Clash at The Coliseum - Sarah Stierch 04.jpg",
+    "imagerepository": "local",
+    "imageinfo": [
+      {
+        "timestamp": "2024-02-29T03:58:48Z",
+        "size": 3340680,
+        "width": 4032,
+        "height": 3024,
+        "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/2024_Busch_Light_Clash_at_The_Coliseum_-_Sarah_Stierch_04.jpg/3840px-2024_Busch_Light_Clash_at_The_Coliseum_-_Sarah_Stierch_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumbwidth": 3840,
+        "thumbheight": 2880,
+        "thumbattribs": {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/2024_Busch_Light_Clash_at_The_Coliseum_-_Sarah_Stierch_04.jpg/3840px-2024_Busch_Light_Clash_at_The_Coliseum_-_Sarah_Stierch_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "decoding": "async",
+          "loading": "lazy",
+          "width": 3840,
+          "height": 2880
+        },
+        "url": "https://upload.wikimedia.org/wikipedia/commons/0/06/2024_Busch_Light_Clash_at_The_Coliseum_-_Sarah_Stierch_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "descriptionurl": "https://commons.wikimedia.org/wiki/File:2024_Busch_Light_Clash_at_The_Coliseum_-_Sarah_Stierch_04.jpg",
+        "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/145936428",
+        "sha1": "c8762061bbc759180bd668051a2230c3b56c36ec",
+        "extmetadata": {
+          "DateTime": {
+            "value": "2024-02-29 03:58:48",
+            "source": "mediawiki-metadata",
+            "hidden": ""
+          },
+          "ObjectName": {
+            "value": "2024 Busch Light Clash at The Coliseum - Sarah Stierch 04",
+            "source": "mediawiki-metadata"
+          },
+          "CommonsMetadataExtension": {
+            "value": 1.2,
+            "source": "extension",
+            "hidden": ""
+          },
+          "Categories": {
+            "value": "Self-published work|Photos by Sarah Stierch|Files with coordinates missing SDC location of creation|United States photographs taken on 2024-02-03|2024 Busch Light Clash at The Coliseum",
+            "source": "commons-categories",
+            "hidden": ""
+          },
+          "Assessments": {
+            "value": "",
+            "source": "commons-categories",
+            "hidden": ""
+          },
+          "GPSLatitude": {
+            "value": "34.013328",
+            "source": "commons-desc-page"
+          },
+          "GPSLongitude": {
+            "value": "-118.287483",
+            "source": "commons-desc-page"
+          },
+          "GPSMapDatum": {
+            "value": "WGS-84",
+            "source": "commons-desc-page",
+            "hidden": ""
+          },
+          "ImageDescription": {
+            "value": "2024 Busch Light Clash at The Coliseum",
+            "source": "commons-desc-page"
+          },
+          "DateTimeOriginal": {
+            "value": "Taken on 3 February 2024",
+            "source": "commons-desc-page"
+          },
+          "Credit": {
+            "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+            "source": "commons-desc-page"
+          },
+          "Artist": {
+            "value": "<a href=\"//commons.wikimedia.org/wiki/User:Missvain\" title=\"User:Missvain\">Missvain</a>",
+            "source": "commons-desc-page"
+          },
+          "LicenseShortName": {
+            "value": "CC BY 4.0",
+            "source": "commons-desc-page",
+            "hidden": ""
+          },
+          "UsageTerms": {
+            "value": "Creative Commons Attribution 4.0",
+            "source": "commons-desc-page"
+          },
+          "AttributionRequired": {
+            "value": "true",
+            "source": "commons-desc-page",
+            "hidden": ""
+          },
+          "LicenseUrl": {
+            "value": "https://creativecommons.org/licenses/by/4.0",
+            "source": "commons-desc-page"
+          },
+          "Copyrighted": {
+            "value": "True",
+            "source": "commons-desc-page",
+            "hidden": ""
+          },
+          "Restrictions": {
+            "value": "",
+            "source": "commons-desc-page",
+            "hidden": ""
+          },
+          "License": {
+            "value": "cc-by-4.0",
+            "source": "commons-templates",
+            "hidden": ""
+          }
+        }
+      }
+    ],
+    "revisions": [
+      {
+        "revid": 970878904,
+        "parentid": 922090998,
+        "timestamp": "2024-12-16T05:03:24Z",
+        "slots": {
+          "main": {
+            "contentmodel": "wikitext",
+            "contentformat": "text/x-wiki",
+            "*": "==Want to use this image on your website, in your publication, or remix it for artistic purposes?==\n{{Sarah Stierch attribution}}\n\n=={{int:filedesc}}==\n{{Information\n|description={{en|1=2024 Busch Light Clash at The Coliseum}}\n|date={{Taken on|2024-02-03|location=United States}}\n|source={{own}}\n|author=[[User:Missvain|Missvain]]\n|permission=\n|other versions=\n}}\n{{Location|34.013328|-118.287483|heading:345.8009340338587}}\n\n=={{int:license-header}}==\n{{self|cc-by-4.0}}\n\n[[Category:2024 Busch Light Clash at The Coliseum]]\n[[Category:Photos by Sarah Stierch]]"
+          }
+        }
+      }
+    ]
+  },
+  "curation": {
+    "label": "Bowl under stadium lighting",
+    "components": [
+      "bowl",
+      "seats",
+      "displays"
+    ],
+    "priority": "secondary",
+    "capture_date": "2024-02-03",
+    "configuration": "nascar",
+    "model_use": "Bowl silhouette, radial aisles, seating blocks and light positions.",
+    "limitations": "Temporary NASCAR track and barriers; twilight and crowds limit seat detail."
+  }
+}

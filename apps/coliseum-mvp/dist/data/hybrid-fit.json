@@ -1,0 +1,589 @@
+{
+  "schemaVersion": 1,
+  "revision": "0.4.0",
+  "generator": "scripts/build-hybrid.py",
+  "config": {
+    "schemaVersion": 1,
+    "revision": "0.4.0",
+    "scope": "Experimental vertical-profile fit in north/west bowl; reference XY and documentary controls unchanged",
+    "pilotDegrees": [
+      150,
+      310
+    ],
+    "boundaryBlendDegrees": 12,
+    "profileStationStepDegrees": 10,
+    "profileHalfWindowDegrees": 12,
+    "radialBinCount": 40,
+    "minimumBinReturns": 12,
+    "polynomialDegree": 3,
+    "huberDeltaM": 0.25,
+    "profileEvaluationRange": [
+      -0.15,
+      1.15
+    ],
+    "trainingRadialRange": [
+      0,
+      1
+    ],
+    "spatialHoldoutCentersDegrees": [
+      180,
+      210,
+      240,
+      270,
+      300
+    ],
+    "spatialHoldoutHalfWidthDegrees": 2,
+    "spatialTrainingBufferDegrees": 1,
+    "fieldFitBoxXZ": [
+      -60,
+      -18,
+      40,
+      18
+    ],
+    "fieldSpatialHoldoutX": [
+      10,
+      20
+    ],
+    "fieldTrainingBufferM": 1,
+    "fieldSeedHeightRangeM": [
+      -0.6,
+      0.6
+    ],
+    "trainingExclusions": [
+      {
+        "id": "west-display-analysis-box",
+        "boundsXZ": [
+          -170,
+          -28,
+          -130,
+          28
+        ],
+        "evidence": "Engineering exclusion around reference display; not a surveyed boundary. Exception returns reported separately."
+      }
+    ],
+    "maximumValidationSamplesPerGroup": 6000,
+    "benchmarkGrid": {
+      "minX": -270,
+      "minZ": -230,
+      "stepM": 1,
+      "nx": 541,
+      "nz": 461,
+      "heightScaleM": 0.01,
+      "noData": -32768,
+      "maxTriangleHeightSpreadM": 2
+    },
+    "interpretation": "Fit targets visible seating envelopes, not verified floor slabs, individual rows, stairs or accessible routes. Thresholds and masks are declared engineering choices.",
+    "minimumProfileBinFraction": 0.8,
+    "missingProfilePolicy": "Interpolate coefficients between neighbouring adequately supported stations; record angular inference explicitly."
+  },
+  "configSHA256": "ff4d3a573ca779c8ce1b2fb1fa0dffc95b08228138a19fa0b615fe69a29e7085",
+  "sourceHashes": [
+    "04fbf708b94c843b17f962f475617ff7d0535b0bc64a8da768e11d03fde12de9",
+    "1c91034cda5a3cd11213602e504635b86ea296c38af9d5929c6acefba5866c5e"
+  ],
+  "sources": [
+    {
+      "file": "research/coliseum-geospatial/evidence/raw/native/USGS_LPC_CA_LosAngeles_B23_11SLT038000376400.laz",
+      "sha256": "04fbf708b94c843b17f962f475617ff7d0535b0bc64a8da768e11d03fde12de9",
+      "bytes": 64160267,
+      "points": 14070854,
+      "receipt": "research/coliseum-geospatial/evidence/raw/native/USGS_LPC_CA_LosAngeles_B23_11SLT038000376400.laz.receipt.json",
+      "crs": "COMPD_CS[\"NAD83(2011) / UTM zone 11N + NAVD88 height - Geoid18 (m)\",PROJCS[\"NAD83(2011) / UTM zone 11N\",GEOGCS[\"NAD83(2011)\",DATUM[\"NAD83 (National Spatial Reference System 2011)\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"1116\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"6318\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-117],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"meter\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"X\",EAST],AXIS[\"Y\",NORTH],AUTHORITY[\"EPSG\",\"6340\"]],VERT_CS[\"NAVD88 height - Geoid18 (m)\",VERT_DATUM[\"North American Vertical Datum 1988\",2005,AUTHORITY[\"EPSG\",\"5103\"]],UNIT[\"meter\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Up\",UP],AUTHORITY[\"EPSG\",\"5703\"]]]"
+    },
+    {
+      "file": "research/coliseum-geospatial/evidence/raw/native/USGS_LPC_CA_LosAngeles_B23_11SLT038100376400.laz",
+      "sha256": "1c91034cda5a3cd11213602e504635b86ea296c38af9d5929c6acefba5866c5e",
+      "bytes": 63589240,
+      "points": 15047857,
+      "receipt": "research/coliseum-geospatial/evidence/raw/native/USGS_LPC_CA_LosAngeles_B23_11SLT038100376400.laz.receipt.json",
+      "crs": "COMPD_CS[\"NAD83(2011) / UTM zone 11N + NAVD88 height - Geoid18 (m)\",PROJCS[\"NAD83(2011) / UTM zone 11N\",GEOGCS[\"NAD83(2011)\",DATUM[\"NAD83 (National Spatial Reference System 2011)\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"1116\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"6318\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-117],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"meter\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"X\",EAST],AXIS[\"Y\",NORTH],AUTHORITY[\"EPSG\",\"6340\"]],VERT_CS[\"NAVD88 height - Geoid18 (m)\",VERT_DATUM[\"North American Vertical Datum 1988\",2005,AUTHORITY[\"EPSG\",\"5103\"]],UNIT[\"meter\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Up\",UP],AUTHORITY[\"EPSG\",\"5703\"]]]"
+    }
+  ],
+  "sourceFrame": {
+    "status": "PROVISIONAL_DIAGNOSTIC_ONLY",
+    "approved_for_model": false,
+    "horizontal_crs": "EPSG:6340 NAD83(2011) / UTM zone 11N",
+    "vertical_reference": "EPT Z presumed unchanged NAVD88/GEOID18 from original project; native check recorded separately.",
+    "horizontal_method": "Center and major axis of minimum rotated rectangle of county courtyard OBJECTID 1282840. 2008 stereo-derived boundary; correspondence to current chosen model origin is unverified.",
+    "vertical_method": "Median usable first-return Z in west half of local field-interior box (x \u221235 to 0 m; north \u221212 to 12 m). East half withheld. These field returns are class 1, not class 2. No height-based rejection.",
+    "origin_epsg6340_m": [
+      381085.6439885952,
+      3764460.6524837716
+    ],
+    "origin_lon_lat_approx": [
+      -118.2878499592606,
+      34.01404248464797
+    ],
+    "grid_rotation_radians": -0.012437652158637362,
+    "grid_rotation_degrees": -0.7126249757416987,
+    "grid_rotation_is_true_bearing": false,
+    "field_reference_z_m": 42.549999999999955,
+    "horizontal_transform_operation": "Inverse of Popular Visualisation Pseudo-Mercator + Inverse of NAD83(2011) to WGS 84 (1) + UTM zone 11N",
+    "horizontal_transform_nominal_accuracy_m": 2.0,
+    "datum_limit": "PROJ operation reports 2 m nominal accuracy for EPT/WGS84 to NAD83(2011). This is not site-measured uncertainty. No vertical coordinate transformation performed.",
+    "scale": 1,
+    "threejs_to_utm_matrix_row_major": [
+      [
+        0.9999226534014937,
+        0,
+        -0.012437331486954525,
+        381085.6439885952
+      ],
+      [
+        -0.012437331486954525,
+        0,
+        -0.9999226534014937,
+        3764460.6524837716
+      ],
+      [
+        0,
+        1,
+        0,
+        42.549999999999955
+      ],
+      [
+        0,
+        0,
+        0,
+        1
+      ]
+    ],
+    "cad_to_utm": "E=E0+cos(theta)*x-sin(theta)*y; N=N0+sin(theta)*x+cos(theta)*y; H=H0+z",
+    "uncertainty": {
+      "horizontal_m": null,
+      "vertical_registration_m": null,
+      "model_origin_correspondence_m": null
+    },
+    "required_control": "Current surveyed field corners/centerline, perimeter points and a NAVD88 benchmark, with withheld controls. No accepted external site control available.",
+    "usage": "Reversible display transform of native measurements. Correspondence to the schematic reference reconstruction remains provisional."
+  },
+  "sourceInspection": {
+    "sourceHashes": [
+      "04fbf708b94c843b17f962f475617ff7d0535b0bc64a8da768e11d03fde12de9",
+      "1c91034cda5a3cd11213602e504635b86ea296c38af9d5929c6acefba5866c5e"
+    ],
+    "decodedRecords": 29118711,
+    "usableAllReturnRecords": 28793471,
+    "firstReturnsInWindow": 3553448,
+    "interpretation": "All return records inspected; first returns selected for visible-envelope fit. Source flags/classes retained in original LAZ."
+  },
+  "splitAudit": {
+    "trainingReturns": 2605017,
+    "recordHoldoutTrainingOverlap": 0,
+    "spatialHoldoutTrainingOverlap": 0
+  },
+  "coordinateRegistration": {
+    "horizontal": "Existing candidate frame held fixed; no accepted horizontal control or new ICP pose.",
+    "vertical": "Field plane fitted only to non-withheld central-field first returns. Original native NAVD88 datum is unchanged.",
+    "status": "PROVISIONAL",
+    "scale": 1,
+    "independentControls": 0
+  },
+  "referenceParameters": {
+    "bowlLength": 316.3824,
+    "bowlWidth": 224.9424,
+    "innerBowlLength": 184,
+    "innerBowlWidth": 88,
+    "streetHeight": 12.4206,
+    "rimHeight": 35.2552,
+    "towerAboveStreet": 33.3248,
+    "cauldronAboveStreet": 37.6428,
+    "fieldLength": 170.688,
+    "fieldWidth": 76.2,
+    "footballLength": 109.728,
+    "footballWidth": 48.768,
+    "visualRows": 80,
+    "visualSeatSpacing": 0.65,
+    "peristyleOpeningHalfAngle": 0.48,
+    "peristyleSpan": 105,
+    "centralArchBay": 11,
+    "centralArchHeight": 23,
+    "smallArchHeight": 15.3,
+    "archPierWidth": 1.3,
+    "archCrownThickness": 1.2,
+    "peristyleDepth": 5.5,
+    "peristyleX": 134,
+    "towerLength": 126,
+    "towerDepth": 26,
+    "towerZ": 84.5,
+    "westScreenWidth": 45.7962,
+    "westScreenHeight": 12.1666
+  },
+  "fieldPlane": {
+    "coefficientsAX_BZ_C": [
+      0.00016572080035888518,
+      -0.000509455179423076,
+      -0.014536800619386014
+    ],
+    "trainingReturns": 34603,
+    "trainingMedianAbsoluteM": 0.03246889712966151,
+    "definition": "Visible field plane; fixtures are not assumed to be permanent ground."
+  },
+  "profiles": [
+    {
+      "angleDegrees": 150.0,
+      "coefficients": [
+        -0.27850029907286455,
+        15.174284306288687,
+        9.79145361443645,
+        1.0358124685998678
+      ],
+      "supportedBins": 40,
+      "trainingReturns": 10948,
+      "medianBinResidualM": 0.07462940470789725,
+      "tSupport": [
+        0.0125,
+        0.9875
+      ]
+    },
+    {
+      "angleDegrees": 160.0,
+      "coefficients": [
+        0.10416620601656822,
+        14.536937640184728,
+        10.732797302833859,
+        0.4071402945491243
+      ],
+      "supportedBins": 40,
+      "trainingReturns": 15203,
+      "medianBinResidualM": 0.092384162124582,
+      "tSupport": [
+        0.0125,
+        0.9875
+      ]
+    },
+    {
+      "angleDegrees": 170.0,
+      "coefficients": [
+        0.554747287283235,
+        13.702578840465947,
+        12.918550879620897,
+        -1.0370190543537956
+      ],
+      "supportedBins": 40,
+      "trainingReturns": 8995,
+      "medianBinResidualM": 0.14339593965019937,
+      "tSupport": [
+        0.0125,
+        0.9875
+      ]
+    },
+    {
+      "angleDegrees": 180.0,
+      "coefficients": [
+        0.5794989606503254,
+        13.569364387901729,
+        13.455785869354326,
+        -1.3219978452062076
+      ],
+      "supportedBins": 26,
+      "trainingReturns": 5443,
+      "medianBinResidualM": 0.04235261998371764,
+      "tSupport": [
+        0.0125,
+        0.6375
+      ],
+      "independentCoefficientsBeforeFallback": [
+        1.3010359461948033,
+        5.792199966622611,
+        39.239150497646776,
+        -24.051972986990066
+      ],
+      "inferredFromAnglesDegrees": [
+        170.0,
+        190.0
+      ]
+    },
+    {
+      "angleDegrees": 190.0,
+      "coefficients": [
+        0.6042506340174157,
+        13.436149935337511,
+        13.993020859087755,
+        -1.6069766360586195
+      ],
+      "supportedBins": 40,
+      "trainingReturns": 8685,
+      "medianBinResidualM": 0.13271016399539326,
+      "tSupport": [
+        0.0125,
+        0.9875
+      ]
+    },
+    {
+      "angleDegrees": 200.0,
+      "coefficients": [
+        0.4344094177083156,
+        13.059082259863732,
+        14.807606579027013,
+        -2.118205193418024
+      ],
+      "supportedBins": 40,
+      "trainingReturns": 11501,
+      "medianBinResidualM": 0.12439352038363816,
+      "tSupport": [
+        0.0125,
+        0.9875
+      ]
+    },
+    {
+      "angleDegrees": 210.0,
+      "coefficients": [
+        -0.1108176905656192,
+        11.995199127584232,
+        16.72463430085258,
+        -3.290952095287681
+      ],
+      "supportedBins": 40,
+      "trainingReturns": 16567,
+      "medianBinResidualM": 0.11445747755568236,
+      "tSupport": [
+        0.0125,
+        0.9875
+      ]
+    },
+    {
+      "angleDegrees": 220.0,
+      "coefficients": [
+        0.08230103421254881,
+        10.88697007847811,
+        16.81654978891456,
+        -2.9001423052648057
+      ],
+      "supportedBins": 40,
+      "trainingReturns": 22301,
+      "medianBinResidualM": 0.07581380853682163,
+      "tSupport": [
+        0.0125,
+        0.9875
+      ]
+    },
+    {
+      "angleDegrees": 230.0,
+      "coefficients": [
+        0.24393256900529153,
+        10.741508051007328,
+        17.315030043626475,
+        -3.359055625033824
+      ],
+      "supportedBins": 40,
+      "trainingReturns": 24578,
+      "medianBinResidualM": 0.08701231006682342,
+      "tSupport": [
+        0.0125,
+        0.9875
+      ]
+    },
+    {
+      "angleDegrees": 240.0,
+      "coefficients": [
+        0.8744580537508642,
+        13.984209986554529,
+        13.531187198910866,
+        -0.7329173953399126
+      ],
+      "supportedBins": 40,
+      "trainingReturns": 26949,
+      "medianBinResidualM": 0.0824996211718041,
+      "tSupport": [
+        0.0125,
+        0.9875
+      ]
+    },
+    {
+      "angleDegrees": 250.0,
+      "coefficients": [
+        1.115799674804291,
+        15.790761574454176,
+        13.494509662881647,
+        -0.8867143442384663
+      ],
+      "supportedBins": 40,
+      "trainingReturns": 30564,
+      "medianBinResidualM": 0.06461969843576787,
+      "tSupport": [
+        0.0125,
+        0.9875
+      ]
+    },
+    {
+      "angleDegrees": 260.0,
+      "coefficients": [
+        1.211231237956714,
+        16.029100156019123,
+        13.848894942837036,
+        -0.8539428637981699
+      ],
+      "supportedBins": 40,
+      "trainingReturns": 31133,
+      "medianBinResidualM": 0.049948713653556354,
+      "tSupport": [
+        0.0125,
+        0.9875
+      ]
+    },
+    {
+      "angleDegrees": 270.0,
+      "coefficients": [
+        1.2420593118856709,
+        16.62317541441821,
+        13.241294342974756,
+        -0.47735771872566546
+      ],
+      "supportedBins": 40,
+      "trainingReturns": 30049,
+      "medianBinResidualM": 0.049083385231890375,
+      "tSupport": [
+        0.0125,
+        0.9875
+      ]
+    },
+    {
+      "angleDegrees": 280.0,
+      "coefficients": [
+        1.1773318116230864,
+        15.883694183522131,
+        14.071641002950843,
+        -0.9927484495530513
+      ],
+      "supportedBins": 40,
+      "trainingReturns": 31486,
+      "medianBinResidualM": 0.05227593030973843,
+      "tSupport": [
+        0.0125,
+        0.9875
+      ]
+    },
+    {
+      "angleDegrees": 290.0,
+      "coefficients": [
+        1.091821830325011,
+        15.518102675615992,
+        13.883524395681318,
+        -1.1030581970970978
+      ],
+      "supportedBins": 40,
+      "trainingReturns": 31020,
+      "medianBinResidualM": 0.05050997952043712,
+      "tSupport": [
+        0.0125,
+        0.9875
+      ]
+    },
+    {
+      "angleDegrees": 300.0,
+      "coefficients": [
+        1.0300809719984423,
+        13.122396637594758,
+        16.172243935342497,
+        -2.661992099235655
+      ],
+      "supportedBins": 40,
+      "trainingReturns": 24539,
+      "medianBinResidualM": 0.0633780296458486,
+      "tSupport": [
+        0.0125,
+        0.9875
+      ]
+    },
+    {
+      "angleDegrees": 310.0,
+      "coefficients": [
+        1.3030257350354424,
+        6.574674661637653,
+        23.915161883338158,
+        -6.7004463386228945
+      ],
+      "supportedBins": 40,
+      "trainingReturns": 10105,
+      "medianBinResidualM": 0.0642440822976793,
+      "tSupport": [
+        0.0125,
+        0.9875
+      ]
+    }
+  ],
+  "representation": "Cubic vertical envelopes applied to existing parametric bowl. Reference XY and 80 schematic bands retained; no surveyed row inventory.",
+  "validation": {
+    "groups": {
+      "spatialBowl": {
+        "file": "spatialBowl.f32",
+        "availableReturns": 27399,
+        "sampleCount": 5480,
+        "stride": 5,
+        "sha256": "e4a8bb890a0c64b9ec2948654060dc8a178119554cfdcf10000ca9a1b82478ed"
+      },
+      "recordBowl": {
+        "file": "recordBowl.f32",
+        "availableReturns": 34718,
+        "sampleCount": 5787,
+        "stride": 6,
+        "sha256": "2a465a9a05168f0a36069508cb9185a4095ee57ff305bb4a8cdbe66edd372837"
+      },
+      "recordBowlCore": {
+        "file": "recordBowlCore.f32",
+        "availableReturns": 29787,
+        "sampleCount": 5958,
+        "stride": 5,
+        "sha256": "2d95bbd574b07ea16392c946b6afea916a57bc28874b793bfd38b58193db26da"
+      },
+      "recordBowlBlend": {
+        "file": "recordBowlBlend.f32",
+        "availableReturns": 4931,
+        "sampleCount": 4931,
+        "stride": 1,
+        "sha256": "8ec5a2be6c1a62c4c5b3cdeeb8a86b998b45beee2153aa8e3ee7a6c36acbb828"
+      },
+      "spatialField": {
+        "file": "spatialField.f32",
+        "availableReturns": 5412,
+        "sampleCount": 5412,
+        "stride": 1,
+        "sha256": "f6333ab352f3c814c9ecbb43e381715d4f994672796db96e2f3b62b45a142cb1"
+      },
+      "excludedFixtureReturns": {
+        "file": "excludedFixtureReturns.f32",
+        "availableReturns": 4000,
+        "sampleCount": 4000,
+        "stride": 1,
+        "sha256": "e13c82bbc82b55b7f0845fa05844a845d5329577c3e356a719a619ff212d3153"
+      }
+    },
+    "benchmarkGrid": {
+      "minX": -270,
+      "minZ": -230,
+      "stepM": 1,
+      "nx": 541,
+      "nz": 461,
+      "heightScaleM": 0.01,
+      "noData": -32768,
+      "maxTriangleHeightSpreadM": 2
+    },
+    "nativeBaseline": "Regenerated from identical training records, excluding all spatial holdouts and buffers; unsupported areas abstain.",
+    "pointSplit": "Every fifth native record withheld; five complete angular wedges and a field strip additionally withheld. All fit stages exclude spatial holdouts/buffers.",
+    "benchmarkAssets": {
+      "benchmark-heights.i16": "7492197c9e90d184a97ae654dece707adaa8b43c804e706adadb708a04cfe60e",
+      "benchmark-flags.u8": "82baa14d273fde2ce71bb0a3041bd525c6e68ca922dc31018bfc113365d8c80c"
+    }
+  },
+  "evidenceClasses": {
+    "field": "SCAN_FIT_VISIBLE_PLANE",
+    "pilotBowl": "SCAN_FIT_VISIBLE_ENVELOPE",
+    "contextGround": "OBSERVED_NATIVE_SURFACE",
+    "retainedArchitecture": "REFERENCE_ESTIMATE_OR_DOCUMENTARY_CONTROL"
+  },
+  "limitations": [
+    "No accepted absolute physical accuracy; SR-3D-10 remains NOT_VALIDATED.",
+    "Fits describe visible seat/fixture envelopes; they are not verified floor slabs, row positions, stairs or accessible routes.",
+    "Horizontal extent and boundary definitions are unchanged and unresolved.",
+    "Angular boundary blending and retained architectural details are engineering inferences.",
+    "This split measures same-survey generalization, not independent survey accuracy."
+  ],
+  "tools": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "laspy": "2.7.0",
+    "lazrs": "0.8.2"
+  }
+}

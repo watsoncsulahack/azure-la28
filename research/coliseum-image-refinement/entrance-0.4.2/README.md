@@ -1,0 +1,11 @@
+# Coliseum entrance refinement 0.4.2
+
+The peristyle now has six pale terrace banks, a red central stair and four side stair aisles, handrails and landing guards, a connected upper concourse and lower landing, gates, flagpoles, globe pillars, raised entrance lettering and five silver Olympic rings. A higher central pylon separates the arch opening from the exterior inscription. The cauldron still ends at the source-reported height. All 15 arch openings remain.
+
+This applies architectural regularization and manual photo-guided parametric modeling: shared dimensions, repeated arch bays, level concrete treads and constant stair rise. Parameters live separately from the archived scan-fit baseline in `apps/coliseum-mvp/dist/data/venue.json` under `entranceRefinement`. Geometry lives in `dist/entrance.js`, called by `dist/model.js`. `dist/navigation.js` samples the same stair layout. Detail meshes are nested under the existing `peristyle` assembly, and survive GLB export/import.
+
+Original references 005, 006, 009, 011 and 014 support the visible features. `refinement.json` records exact source revisions, hashes, licenses, features used and estimated parameters. No AI-cleaned image pixels were used for measurement. No solved cameras, bundle adjustment, automatic landmark fitting or new measured dimensions are claimed. The footprint, arch/rail/gate dimensions, exact stair inventory and flagpole positions remain provisional. Cardinal/gold flag graphics are schematic.
+
+`validation.json` records 640 rendered-stair/navigation comparisons across reference and hybrid modes, stair rise/orientation, ascent/descent through the open central gate, exterior lettering placement and five rings. The complete app check suite and all three GLB round trips also pass. Browser rendering and physical devices were not tested because the required managed browser tool was unavailable; offline projections of the actual entrance triangles were inspected.
+
+Open the viewer's Entrance or Stairs buttons (also `?view=entrance` and `?view=terraces`). Native LiDAR comparison remains observation-only. Existing CAD packages and 0.4.0 residual studies were not regenerated and do not validate this refinement.

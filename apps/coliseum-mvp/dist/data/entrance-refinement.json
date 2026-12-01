@@ -1,0 +1,106 @@
+{
+  "revision": "0.4.2",
+  "scope": "Photo-guided peristyle entrance, pale terrace banks and red central stair; gates, handrails, flags, facade lettering and Olympic rings.",
+  "sourceImageIds": [
+    "USC-COL-005",
+    "USC-COL-006",
+    "USC-COL-009",
+    "USC-COL-011",
+    "USC-COL-014"
+  ],
+  "method": "Manual architectural interpretation with shared proportions, constant-rise steps and repeated details. No photogrammetric camera solution or measured image fit has been established.",
+  "syntheticDerivativesUsedForMeasurement": false,
+  "physicalAcceptance": "NOT_VALIDATED",
+  "parameters": {
+    "centralBayWidth": 16.5,
+    "centralTowerHeight": 28.5,
+    "centralOpeningWidth": 9.7,
+    "centralOpeningHeight": 17.4,
+    "smallOpeningHeight": 11.6,
+    "terraceRun": 38,
+    "lowerHalfWidth": 20,
+    "terraceRows": 32,
+    "stairSteps": 64,
+    "centralStairWidth": 6,
+    "sideStairWidth": 1.8,
+    "flagPoleHeight": 8.5
+  },
+  "parameterEvidence": "All new dimensions are architectural estimates from uncalibrated original photographs, anchored only to the existing provisional stadium frame. Base scan-fit input parameters and source-reported count/height controls remain separately preserved.",
+  "flags": "Permanent poles with schematic cardinal/gold cloth. Flag graphics and exact pole inventory are not an asserted event or historic configuration.",
+  "limitations": [
+    "Photo perspective and event occlusions limit hidden stair and gate detail.",
+    "Terrace boundaries, arch sizes, pier dimensions and rail spacing require further calibration.",
+    "The entrance is inspection geometry, not a verified circulation or accessible-route design.",
+    "Cleaned AI derivatives are excluded from geometric measurement."
+  ],
+  "provenancePolicy": {
+    "originalPhotographs": "Used to identify permanent features, repetition, colors and relative proportions.",
+    "aiCleanedPhotographs": "Review hypotheses only; excluded from feature fitting, measurement and camera estimation.",
+    "estimation": "Manual parameterization; no solved photo cameras, bundle adjustment or new measured dimensions.",
+    "archCountAndCauldronHeight": "Source-reported controls preserved from the original venue inputs.",
+    "exactScaleAndRegistration": "Provisional; no independent control points."
+  },
+  "sources": [
+    {
+      "id": "USC-COL-005",
+      "source_url": "https://commons.wikimedia.org/wiki/File:LA_Coliseum_America250_July_4_II.jpg",
+      "source_permalink": "https://commons.wikimedia.org/w/index.php?curid=195181716&oldid=1298707594",
+      "creator": "Alexis Doine",
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sha256": "e11b6d720596dcef7c6c17c20e43c07c931b3501b6293e0e54b3639d2f8ec543",
+      "featuresUsed": "Pale terraces, red central stair, relationship to peristyle; stage-obscured regions excluded."
+    },
+    {
+      "id": "USC-COL-006",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Olympic_Gateway_from_interior_of_the_LA_Coliseum.jpg",
+      "source_permalink": "https://commons.wikimedia.org/w/index.php?curid=195183007&oldid=1299546050",
+      "creator": "Alexis Doine",
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sha256": "923e509350f2658bde9ae7bc2d9a606f9b1a630d625998cb74e600d61dc252a3",
+      "featuresUsed": "Central red stair, multiple handrails, central arch and cauldron proportions."
+    },
+    {
+      "id": "USC-COL-009",
+      "source_url": "https://commons.wikimedia.org/wiki/File:2024_Busch_Light_Clash_at_The_Coliseum_-_Sarah_Stierch_05.jpg",
+      "source_permalink": "https://commons.wikimedia.org/w/index.php?curid=145936429&oldid=970878911",
+      "creator": "Sarah Stierch (Missvain)",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "sha256": "b6f6af2ca595159d06714e079abb75c8f2df094537f4a832563f79a9e84f609e",
+      "featuresUsed": "Side stair aisles and rails; sponsor tarps and track excluded."
+    },
+    {
+      "id": "USC-COL-011",
+      "source_url": "https://commons.wikimedia.org/wiki/File:2024_Busch_Light_Clash_at_The_Coliseum_-_Sarah_Stierch_10.jpg",
+      "source_permalink": "https://commons.wikimedia.org/w/index.php?curid=145938067&oldid=970878943",
+      "creator": "Sarah Stierch (Missvain)",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "sha256": "b7388886df587b252db380f9c9788ab2253eeac4861adb8a0c28d5080c09f24c",
+      "featuresUsed": "Arch rhythm, rail patterns and flagpole arrangement; event drapes and stage excluded."
+    },
+    {
+      "id": "USC-COL-014",
+      "source_url": "https://commons.wikimedia.org/wiki/File:2024_Busch_Light_Clash_at_The_Coliseum_-_Sarah_Stierch_15.jpg",
+      "source_permalink": "https://commons.wikimedia.org/w/index.php?curid=145938070&oldid=970878964",
+      "creator": "Sarah Stierch (Missvain)",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "sha256": "dc7fcc3625c488f053fa60e4c9c8073f20b3799e893c591d7aea187a50c50064",
+      "featuresUsed": "Exterior lettering, Olympic rings, globe pillars and flagpoles; tents and fences excluded."
+    }
+  ],
+  "assembly": [
+    "peristyle/arch-01 through arch-15",
+    "peristyle/entrance-terraces/entrance-stair-flights",
+    "peristyle/entrance-terraces/entrance-handrails",
+    "peristyle/entrance-landings",
+    "peristyle/entrance-exterior-details/entrance-inscription-and-rings",
+    "peristyle/entrance-gates",
+    "peristyle/entrance-flags",
+    "peristyle/entrance-globe-pillars",
+    "peristyle/peristyle-end-pavilions"
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "reviewed_date": "2026-11-30",
+  "viewer_version": "0.4.1",
+  "papers": [
+    {
+      "id": "P1",
+      "citation_key": "zeeshan2025incremental",
+      "url": "https://arxiv.org/abs/2508.01019",
+      "role": "project_owner_supplied_research_basis",
+      "implementation_status": "not_implemented_in_current_viewer"
+    },
+    {
+      "id": "P2",
+      "citation_key": "schoenberger2016sfm",
+      "url": "https://openaccess.thecvf.com/content_cvpr_2016/html/Schonberger_Structure-From-Motion_Revisited_CVPR_2016_paper.html",
+      "role": "project_owner_supplied_research_basis",
+      "implementation_status": "not_implemented_in_current_viewer"
+    },
+    {
+      "id": "P3",
+      "citation_key": "song2020curved",
+      "url": "https://arxiv.org/abs/2003.09934",
+      "role": "project_owner_supplied_research_basis",
+      "implementation_status": "bounded_archived_profile_adaptation_not_full_published_algorithm"
+    },
+    {
+      "id": "P4",
+      "citation_key": "algadi2025digital",
+      "url": "https://doi.org/10.1186/s43065-025-00140-4",
+      "role": "project_owner_supplied_research_basis",
+      "implementation_status": "not_implemented_in_current_viewer"
+    },
+    {
+      "id": "P5",
+      "citation_key": "debevec1996architecture",
+      "url": "https://www2.eecs.berkeley.edu/Pubs/TechRpts/1996/5357.html",
+      "role": "additional_discussed_research_reference",
+      "implementation_status": "not_implemented_in_current_viewer"
+    },
+    {
+      "id": "P6",
+      "citation_key": "criminisi2000metrology",
+      "url": "https://www.robots.ox.ac.uk/~vgg/publications/2000/Criminisi00a/",
+      "role": "additional_discussed_research_reference",
+      "implementation_status": "not_implemented_in_current_viewer"
+    },
+    {
+      "id": "P7",
+      "citation_key": "lepetit2009epnp",
+      "url": "https://doi.org/10.1007/s11263-008-0152-6",
+      "role": "additional_discussed_research_reference",
+      "implementation_status": "not_implemented_in_current_viewer"
+    },
+    {
+      "id": "P8",
+      "citation_key": "bosche2015scan",
+      "url": "https://doi.org/10.1016/j.autcon.2014.05.014",
+      "role": "additional_discussed_research_reference",
+      "implementation_status": "methodological_influence_not_full_published_algorithm"
+    },
+    {
+      "id": "P9",
+      "citation_key": "lafarge2012hybrid",
+      "url": "https://doi.org/10.1007/s11263-012-0517-8",
+      "role": "additional_discussed_research_reference",
+      "implementation_status": "methodological_influence_not_full_published_algorithm"
+    },
+    {
+      "id": "P10",
+      "citation_key": "huber1964robust",
+      "url": "https://doi.org/10.1214/aoms/1177703732",
+      "role": "additional_discussed_research_reference",
+      "implementation_status": "huber_style_reweighting_implemented"
+    },
+    {
+      "id": "P11",
+      "citation_key": "golparvar2009d4ar",
+      "url": "https://www.itcon.org/paper/2009/13",
+      "role": "additional_discussed_research_reference",
+      "implementation_status": "not_implemented_in_current_viewer"
+    }
+  ],
+  "image_camera_registration_implemented": false,
+  "photo_geometry_corrections_applied": false,
+  "finite_element_analysis_implemented": false,
+  "physical_accuracy_acceptance": "NOT_VALIDATED"
+}

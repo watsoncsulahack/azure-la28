@@ -1,0 +1,148 @@
+{
+  "retrieved_date": "2026-11-30",
+  "permalink": "https://commons.wikimedia.org/w/index.php?curid=121404932&oldid=1087802018",
+  "commons_api_page": {
+    "pageid": 121404932,
+    "ns": 6,
+    "title": "File:Aerial view of Los Angeles Memorial Coliseum, 1987.jpg",
+    "imagerepository": "local",
+    "imageinfo": [
+      {
+        "timestamp": "2022-08-04T17:17:36Z",
+        "size": 4925499,
+        "width": 3930,
+        "height": 2604,
+        "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Aerial_view_of_Los_Angeles_Memorial_Coliseum%2C_1987.jpg/3840px-Aerial_view_of_Los_Angeles_Memorial_Coliseum%2C_1987.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumbwidth": 3840,
+        "thumbheight": 2544,
+        "thumbattribs": {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Aerial_view_of_Los_Angeles_Memorial_Coliseum%2C_1987.jpg/3840px-Aerial_view_of_Los_Angeles_Memorial_Coliseum%2C_1987.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "decoding": "async",
+          "loading": "lazy",
+          "width": 3840,
+          "height": 2544
+        },
+        "url": "https://upload.wikimedia.org/wikipedia/commons/0/07/Aerial_view_of_Los_Angeles_Memorial_Coliseum%2C_1987.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "descriptionurl": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Los_Angeles_Memorial_Coliseum,_1987.jpg",
+        "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/121404932",
+        "sha1": "c51c55db1a33faab4e323cb1689485fc4c305d0b",
+        "extmetadata": {
+          "DateTime": {
+            "value": "2022-08-04 17:17:36",
+            "source": "mediawiki-metadata",
+            "hidden": ""
+          },
+          "ObjectName": {
+            "value": "Aerial view of Los Angeles Memorial Coliseum, 1987",
+            "source": "mediawiki-metadata"
+          },
+          "CommonsMetadataExtension": {
+            "value": 1.2,
+            "source": "extension",
+            "hidden": ""
+          },
+          "Categories": {
+            "value": "Los Angeles Memorial Coliseum|Aerial photographs of Los Angeles|Aerial photographs of athletics venues|Files with coordinates missing SDC location of creation|1987 aerial photographs|Los Angeles Times, 1987|Los Angeles Times Photographic Collection at UCLA|Aerial photographs of American football venues in the United States",
+            "source": "commons-categories",
+            "hidden": ""
+          },
+          "Assessments": {
+            "value": "",
+            "source": "commons-categories",
+            "hidden": ""
+          },
+          "GPSLatitude": {
+            "value": "34.014067",
+            "source": "commons-desc-page"
+          },
+          "GPSLongitude": {
+            "value": "-118.287930",
+            "source": "commons-desc-page"
+          },
+          "GPSMapDatum": {
+            "value": "WGS-84",
+            "source": "commons-desc-page",
+            "hidden": ""
+          },
+          "ImageDescription": {
+            "value": "Photographer's note: \"Aerial view of Los Angeles Memorial Coliseum, talk of reconfiguration of seating to accommodate Los Angeles Raiders, luxury boxes, portable seating along stadium's east end, installation of retractable seating for 4,000 along track.\"",
+            "source": "commons-desc-page"
+          },
+          "DateTimeOriginal": {
+            "value": "1987-03-22",
+            "source": "commons-desc-page"
+          },
+          "Credit": {
+            "value": "<a rel=\"nofollow\" class=\"external free\" href=\"https://digital.library.ucla.edu/catalog/ark:/21198/zz0002q783\">https://digital.library.ucla.edu/catalog/ark:/21198/zz0002q783</a>",
+            "source": "commons-desc-page"
+          },
+          "Artist": {
+            "value": "Thomas Kelsey, Los Angeles Times",
+            "source": "commons-desc-page"
+          },
+          "LicenseShortName": {
+            "value": "CC BY 4.0",
+            "source": "commons-desc-page",
+            "hidden": ""
+          },
+          "UsageTerms": {
+            "value": "Creative Commons Attribution 4.0",
+            "source": "commons-desc-page"
+          },
+          "AttributionRequired": {
+            "value": "true",
+            "source": "commons-desc-page",
+            "hidden": ""
+          },
+          "LicenseUrl": {
+            "value": "https://creativecommons.org/licenses/by/4.0",
+            "source": "commons-desc-page"
+          },
+          "Copyrighted": {
+            "value": "True",
+            "source": "commons-desc-page",
+            "hidden": ""
+          },
+          "Restrictions": {
+            "value": "",
+            "source": "commons-desc-page",
+            "hidden": ""
+          },
+          "License": {
+            "value": "cc-by-4.0",
+            "source": "commons-templates",
+            "hidden": ""
+          }
+        }
+      }
+    ],
+    "revisions": [
+      {
+        "revid": 1087802018,
+        "parentid": 1024396369,
+        "timestamp": "2025-09-19T15:02:29Z",
+        "slots": {
+          "main": {
+            "contentmodel": "wikitext",
+            "contentformat": "text/x-wiki",
+            "*": "=={{int:filedesc}}==\n{{Information\n|description={{en|1=Photographer's note: \"Aerial view of Los Angeles Memorial Coliseum, talk of reconfiguration of seating to accommodate Los Angeles Raiders, luxury boxes, portable seating along stadium's east end, installation of retractable seating for 4,000 along track.\"}}\n|date=1987-03-22\n|source=https://digital.library.ucla.edu/catalog/ark:/21198/zz0002q783\n|author=Thomas Kelsey, Los Angeles Times\n|permission=\n|other versions=\n}}\n{{Location|34.014067|-118.28793}}\n\n=={{int:license-header}}==\n{{LATimes UCLA}}\n\n[[Category:Los Angeles Memorial Coliseum]]\n[[Category:1987 aerial photographs]]\n[[Category:Aerial photographs of Los Angeles]]\n[[Category:Los Angeles Times, 1987]]\n[[Category:Aerial photographs of American football venues in the United States]]\n[[Category:Aerial photographs of athletics venues]]"
+          }
+        }
+      }
+    ]
+  },
+  "curation": {
+    "label": "Historical aerial before modern tower",
+    "components": [
+      "bowl",
+      "field",
+      "peristyle",
+      "context"
+    ],
+    "priority": "historical_only",
+    "capture_date": "1987-03-22",
+    "configuration": "historic_1987",
+    "model_use": "Historical bowl outline, track-era floor arrangement and peristyle placement.",
+    "limitations": "Historical comparison only. Does not describe modern tower, present seats or current field position. UCLA item page access blocked during source cross-check; Commons institutional license template and metadata preserved."
+  }
+}

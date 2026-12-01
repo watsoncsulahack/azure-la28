@@ -1,0 +1,6 @@
+SOURCE PAGE TEXT AND EVIDENCE
+
+Photographs retain the individual licenses in catalog.json and ATTRIBUTIONS.txt.
+Copied Wikimedia Commons file-page text and templates retain their source terms, generally CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/ . Credit: Wikimedia Commons contributors to the exact pages and revisions linked in each JSON record. Each record's commons_api_page.title and revisions[0].revid identify the source; use the linked page's history for contributor attribution. License-template evidence identifies its own template revisions.
+
+JSON packaging and new curator annotations do not replace these rights. Technical identifiers and bibliographic facts are preserved as provenance. No blanket relicensing is asserted.

@@ -1,3 +1,4 @@
 __pycache__/
 .venv/
 work/
+node_modules/

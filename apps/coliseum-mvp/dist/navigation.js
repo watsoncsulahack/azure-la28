@@ -1,4 +1,7 @@
 import * as THREE from './vendor/three.module.js';
+import {sampleNative} from './native-surface.js?v=0.4.2';
+import {sampleSurfaceIndex} from './surface-index.js?v=0.4.2';
+import {entranceHeightAt,terraceX} from './entrance.js?v=0.4.2';
 
 export const EXPLORE_SPEED=8;
 export const FAST_SPEED=16;
@@ -6,6 +9,8 @@ export const FAST_SPEED=16;
 // Surface descriptions share their dimensions with the rendered geometry.
 function heightOn(surface,x,z){
   if(!surface.mesh.visible||!surface.mesh.parent.visible)return null;
+  if(surface.type==='entrance')return entranceHeightAt(surface.layout,x,z);
+  if(surface.type==='entrance-landing')return Math.abs(z)<=surface.layout.halfSpan&&x>=terraceX(surface.layout,1,z)&&x<=surface.maxX?surface.layout.streetHeight:null;
   if(surface.type==='rectangle')return x>=surface.minX&&x<=surface.maxX&&z>=surface.minZ&&z<=surface.maxZ?surface.height:null;
   if(surface.type==='ring'){
     const [ox,oz]=surface.outer,[ix,iz]=surface.inner;
@@ -26,6 +31,12 @@ function heightOn(surface,x,z){
 }
 
 export function findSurface(model,x,z,preferredY=null,{up=.62,down=.72,reachable=false}={}){
+  if(model.surfaceIndex&&model.walkables===model.navigationWalkables)return sampleSurfaceIndex(model.surfaceIndex,x,z,preferredY,{up,down,reachable});
+  if(model.nativeSurface&&model.walkables===model.navigationWalkables){
+    const y=sampleNative(model.nativeSurface,x,z,{explore:true});
+    if(y===null||reachable&&(y>preferredY+up||y<preferredY-down))return null;
+    return y;
+  }
   if(model.navigationSurfaces?.length&&model.walkables===model.navigationWalkables){
     let best=null,bestScore=Infinity;
     for(const surface of model.navigationSurfaces){

@@ -1,0 +1,9 @@
+{
+  "sourceZIP": "apps/coliseum-mvp/dist/coliseum-mvp-source.zip",
+  "bytes": 12844074,
+  "sha256": "8d39ee9bc45fea77499871aff38bb76d35e0254f6acdc7e654e1c74484eaaeaf",
+  "crcCheck": true,
+  "currentRuntimeAssetsChecked": true,
+  "entries": 53,
+  "rawLAZ": "Not duplicated; original files remain in research/coliseum-geospatial/evidence/raw/native"
+}

@@ -1,0 +1,30 @@
+{
+  "coliseum-0.3.0.glb": {
+    "bytes": 10083528,
+    "sha256": "1ffc65d7c625a7110c62e8052bfe940cfa6c6330ac21a77deda3bfc26d99a9ff"
+  },
+  "coliseum-reference-0.3.0.glb": {
+    "bytes": 16339820,
+    "sha256": "8ab0d4be3486dc164d3780d8fd846eab892ec6c7fe175fcb184f667204789b7b"
+  },
+  "data/native-surface.json": {
+    "bytes": 9900,
+    "sha256": "50db43389d9b8305916e5cc6f8fe0573b9b97891805d4e2a641a5015b825a3ad"
+  },
+  "data/venue.json": {
+    "bytes": 15839,
+    "sha256": "b4d26e0819d8129e366ebfef75a5ee8ea4b7772882bf989826a4c2915df15754"
+  },
+  "data/validation.json": {
+    "bytes": 6323,
+    "sha256": "1be9a47e930faf102b359a5ff8908701586196ed2036ca7e053115614f8bc794"
+  },
+  "data/reference-validation.json": {
+    "bytes": 9282,
+    "sha256": "1805376b608703c816f2c39b6be45eccdf9bb96207dc8eb2c09680126dda2139"
+  },
+  "data/browser-validation.json": {
+    "bytes": 520,
+    "sha256": "f079ca6c57314bdf312dc7e30853a7c5037ac50ca874f8c8fea8c4504ac63925"
+  }
+}

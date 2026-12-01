@@ -70,3 +70,7 @@ The build creates native CAD, reopens it, exports IFC/GLB, builds and renders th
 The package checks all eleven native DXF dimensions against the measurement catalog, valid/reopened native CAD shapes, seven selected native geometric dimensions, IFC4 schema/EXPRESS rules, all 111 IFC world-coordinate bounds, all GLB component coordinates/identities/axis mappings, and four A2 PDF pages. Rendered drawing previews were visually inspected.
 
 These checks establish internal/source consistency. There are **zero independent site measurements** in this package. Screen dimensions and room areas not represented here remain in the broader research catalog. No fabrication, construction, code-compliance or real-world access certification is implied.
+
+## Native observed surface supplement — MVP 0.3.0
+
+The [observed 0.3 surface package](observed-0.3.0/README.md) adds open LiDAR-derived IFC/FCStd/CAD-derived GLB and a labelled 4 m DXF LOD. It preserves the R001 architectural files and their assumptions. The new surfaces do not establish walking floors, solid building volumes or physical tolerance compliance.
