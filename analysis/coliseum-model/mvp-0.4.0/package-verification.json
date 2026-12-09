@@ -1,0 +1,11 @@
+{
+  "revision": "0.4.0",
+  "archiveBytes": 15967729,
+  "archiveSHA256": "561348667cd0781e43b5b166b5b0961d6cf455d18b14f9c6b17343f4e2b4a167",
+  "archiveEntries": 70,
+  "zipCRC": "PASS",
+  "archiveFilesMatchSource": true,
+  "artifactHashesChecked": 13,
+  "allStaticAssetsUnder25MiB": true,
+  "browserQA": "NOT_RUN_IN_THIS_ENVIRONMENT"
+}

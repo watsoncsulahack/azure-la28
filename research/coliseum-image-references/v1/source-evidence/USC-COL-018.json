@@ -1,0 +1,146 @@
+{
+  "retrieved_date": "2026-11-30",
+  "permalink": "https://commons.wikimedia.org/w/index.php?curid=123649715&oldid=1013367597",
+  "commons_api_page": {
+    "pageid": 123649715,
+    "ns": 6,
+    "title": "File:Rammstein in LA Memorial Coliseum Flame (52386676438).jpg",
+    "imagerepository": "local",
+    "imageinfo": [
+      {
+        "timestamp": "2022-10-02T12:28:48Z",
+        "size": 3744041,
+        "width": 4896,
+        "height": 3264,
+        "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Rammstein_in_LA_Memorial_Coliseum_Flame_%2852386676438%29.jpg/3840px-Rammstein_in_LA_Memorial_Coliseum_Flame_%2852386676438%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumbwidth": 3840,
+        "thumbheight": 2560,
+        "thumbattribs": {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Rammstein_in_LA_Memorial_Coliseum_Flame_%2852386676438%29.jpg/3840px-Rammstein_in_LA_Memorial_Coliseum_Flame_%2852386676438%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "decoding": "async",
+          "loading": "lazy",
+          "width": 3840,
+          "height": 2560
+        },
+        "url": "https://upload.wikimedia.org/wikipedia/commons/0/07/Rammstein_in_LA_Memorial_Coliseum_Flame_%2852386676438%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "descriptionurl": "https://commons.wikimedia.org/wiki/File:Rammstein_in_LA_Memorial_Coliseum_Flame_(52386676438).jpg",
+        "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/123649715",
+        "sha1": "6bfae4dc2498e08209eba50a1722a8ba97787e63",
+        "extmetadata": {
+          "DateTime": {
+            "value": "2022-10-02 12:28:48",
+            "source": "mediawiki-metadata",
+            "hidden": ""
+          },
+          "ObjectName": {
+            "value": "Rammstein in LA Memorial Coliseum Flame (52386676438)",
+            "source": "mediawiki-metadata"
+          },
+          "CommonsMetadataExtension": {
+            "value": 1.2,
+            "source": "extension",
+            "hidden": ""
+          },
+          "Categories": {
+            "value": "Interior of the Los Angeles Memorial Coliseum|Rammstein|Files with coordinates missing SDC location of creation|Flickr images reviewed by FlickreviewR 2|Los Angeles Memorial Coliseum peristyle gate|Events at the Los Angeles Memorial Coliseum",
+            "source": "commons-categories",
+            "hidden": ""
+          },
+          "Assessments": {
+            "value": "",
+            "source": "commons-categories",
+            "hidden": ""
+          },
+          "GPSLatitude": {
+            "value": "34.014553",
+            "source": "commons-desc-page"
+          },
+          "GPSLongitude": {
+            "value": "-118.288176",
+            "source": "commons-desc-page"
+          },
+          "GPSMapDatum": {
+            "value": "WGS-84",
+            "source": "commons-desc-page",
+            "hidden": ""
+          },
+          "ImageDescription": {
+            "value": "Rammstein in LA: Memorial Coliseum Flame",
+            "source": "commons-desc-page"
+          },
+          "DateTimeOriginal": {
+            "value": "2022-09-24 19:14",
+            "source": "commons-desc-page"
+          },
+          "Credit": {
+            "value": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.flickr.com/photos/mutovkin/52386676438/\">Rammstein in LA: Memorial Coliseum Flame</a>",
+            "source": "commons-desc-page"
+          },
+          "Artist": {
+            "value": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.flickr.com/people/20675126@N00\">Sergei Mutovkin</a> from Irvine, California, United States",
+            "source": "commons-desc-page"
+          },
+          "LicenseShortName": {
+            "value": "CC BY 2.0",
+            "source": "commons-desc-page",
+            "hidden": ""
+          },
+          "UsageTerms": {
+            "value": "Creative Commons Attribution 2.0",
+            "source": "commons-desc-page"
+          },
+          "AttributionRequired": {
+            "value": "true",
+            "source": "commons-desc-page",
+            "hidden": ""
+          },
+          "LicenseUrl": {
+            "value": "https://creativecommons.org/licenses/by/2.0",
+            "source": "commons-desc-page"
+          },
+          "Copyrighted": {
+            "value": "True",
+            "source": "commons-desc-page",
+            "hidden": ""
+          },
+          "Restrictions": {
+            "value": "",
+            "source": "commons-desc-page",
+            "hidden": ""
+          },
+          "License": {
+            "value": "cc-by-2.0",
+            "source": "commons-templates",
+            "hidden": ""
+          }
+        }
+      }
+    ],
+    "revisions": [
+      {
+        "revid": 1013367597,
+        "parentid": 952971962,
+        "timestamp": "2025-03-24T22:52:15Z",
+        "slots": {
+          "main": {
+            "contentmodel": "wikitext",
+            "contentformat": "text/x-wiki",
+            "*": "== {{int:filedesc}} ==\n{{Information\n| Description = Rammstein in LA: Memorial Coliseum Flame\n| Source      = [https://www.flickr.com/photos/mutovkin/52386676438/ Rammstein in LA: Memorial Coliseum Flame]\n| Date        = 2022-09-24 19:14\n| Author      = [https://www.flickr.com/people/20675126@N00 Sergei Mutovkin] from Irvine, California, United States\n| Permission  = \n| other_versions=\n}}\n{{Location dec|34.014553|-118.288176|source:Flickr}}\n\n=={{int:license-header}}==\n{{cc-by-2.0}}\n{{FlickreviewR|status=passed|author=mutovkin|sourceurl=https://flickr.com/photos/20675126@N00/52386676438|archive=|reviewdate=2022-10-02 12:28:57|reviewlicense=cc-by-2.0|reviewer=FlickreviewR 2}}\n\n[[Category:Events at the Los Angeles Memorial Coliseum]]\n[[Category:Interior of the Los Angeles Memorial Coliseum]]\n[[Category:Los Angeles Memorial Coliseum peristyle gate]]\n[[Category:Rammstein]]"
+          }
+        }
+      }
+    ]
+  },
+  "curation": {
+    "label": "Peristyle from inside at dusk",
+    "components": [
+      "peristyle",
+      "circulation"
+    ],
+    "priority": "secondary",
+    "capture_date": "2022-09-24",
+    "configuration": "concert",
+    "model_use": "Continuous arch rhythm, central tower and lit cauldron.",
+    "limitations": "Lighting alters material color; event elements are temporary."
+  }
+}

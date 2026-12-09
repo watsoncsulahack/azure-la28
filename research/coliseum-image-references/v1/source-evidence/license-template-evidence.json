@@ -1,0 +1,45 @@
+{
+  "batchcomplete": "",
+  "query": {
+    "pages": {
+      "122325243": {
+        "pageid": 122325243,
+        "ns": 10,
+        "title": "Template:LATimes UCLA",
+        "revisions": [
+          {
+            "revid": 1203043796,
+            "parentid": 983077589,
+            "timestamp": "2026-04-24T22:58:49Z",
+            "slots": {
+              "main": {
+                "contentmodel": "wikitext",
+                "contentformat": "text/x-wiki",
+                "*": "{{Source-Layout2\n|{{langswitch\n|en=This image comes from the [https://digital.library.ucla.edu/catalog/ark:/21198/zz0002np7z Los Angeles Times Photographic Collection] at the UCLA Library.\n\nCopyright for the photographs in the archive was deeded to UCLA. The bulk of images digitized from the archive have been published by UCLA under a [https://creativecommons.org/licenses/by/4.0 CC BY 4.0] license.\n|it=L'immagine deriva dalla [https://digital.library.ucla.edu/catalog/ark:/21198/zz0002np7z Collezione fotografica del Los Angeles Times] presso la Biblioteca UCLA.\n\nIl copyright per le fotografie nell'archivio \u00e8 stato ceduto alla UCLA. La maggior parte delle immagini digitalizzate nell'archivio sono state pubblicate dalla UCLA con una licenza [https://creativecommons.org/licenses/by/4.0 CC BY 4.0].\n}}\n|[[File:Los Angeles Times.svg|150px|class=skin-invert]]\n\n[[File:University of California, Los Angeles logo.svg|80px]]\n|ExemptFromTag=\n}}\n\n{{cc-by-4.0}}\n<includeonly>[[Category:Los Angeles Times Photographic Collection at UCLA|{{PAGENAME}}]]</includeonly><noinclude>\n---------\n{{In category|Los Angeles Times Photographic Collection at UCLA}}\n\n[[Category:Custom CC license tags]]\n[[Category:License tags of the United States]]\n[[Category:Source templates related to the United States]]\n</noinclude>"
+              }
+            }
+          }
+        ]
+      },
+      "40685379": {
+        "pageid": 40685379,
+        "ns": 10,
+        "title": "Template:Sarah Stierch attribution",
+        "revisions": [
+          {
+            "revid": 191112654,
+            "parentid": 162435219,
+            "timestamp": "2016-03-24T06:00:49Z",
+            "slots": {
+              "main": {
+                "contentmodel": "wikitext",
+                "contentformat": "text/x-wiki",
+                "*": "{{Template:TS/ombox\n|type  = notice\n|image = [[File:Freedomdefined.org official logo.svg|150px]]\n|text  = <div>\n'''''Want to use this image? Please attribute it this way:'''''\n----\n\n'''Sarah Stierch ([http://creativecommons.org/licenses/by/4.0/ CC BY 4.0])'''\n\n----\n\nPlease include the link to the license. If you want to be super awesome, you can link directly back to this image.\n\nAny questions, just ask me at {{NonSpamEmail|sarahstierch|gmail.com}}. \n\nI would also ''love'' it if you told me where you were using my image! Thank you for using my freely licensed image! \n\n</div>}}<noinclude>"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

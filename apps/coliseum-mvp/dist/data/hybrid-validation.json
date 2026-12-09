@@ -1,0 +1,171 @@
+{
+  "revision": "0.4.0",
+  "generatorVersion": "0.4.2",
+  "representation": "experimental-hybrid",
+  "scope": "Uniform reference concrete terraces and estimated seating; scan-fitted field plane and native exterior ground",
+  "physicalAcceptance": {
+    "status": "NOT_VALIDATED",
+    "targetStatus": "provisional engineering target",
+    "requirementId": "SR-3D-10",
+    "featureTolerancesApproved": false
+  },
+  "independentPhysicalChecks": 0,
+  "targetPhysicalToleranceM": 0.3,
+  "changes": {
+    "fittedMeshes": 0,
+    "regularizedMeshes": 81,
+    "movedSeatParts": 0,
+    "observedGroundTriangles": 175460,
+    "omittedReferenceConnectors": [
+      "park-ground",
+      "north-context-drive",
+      "south-context-drive",
+      "east-context-drive",
+      "west-context-drive",
+      "outer-grounds-loop",
+      "east-approach-plaza",
+      "north-approach-path",
+      "south-approach-path",
+      "west-approach-path",
+      "exterior-stairs-2",
+      "exterior-stairs-3"
+    ]
+  },
+  "componentBounds": {
+    "context": {
+      "min": [
+        -270,
+        3.450000047683716,
+        -230
+      ],
+      "max": [
+        270,
+        34.15520095825195,
+        230
+      ]
+    },
+    "field": {
+      "min": [
+        -85.34400177001953,
+        -0.28855249285697937,
+        -38.099998474121094
+      ],
+      "max": [
+        85.34400177001953,
+        8.546128082275391,
+        38.099998474121094
+      ]
+    },
+    "bowl": {
+      "min": [
+        -158.19119262695312,
+        -0.05000000074505806,
+        -112.47119903564453
+      ],
+      "max": [
+        139.51217651367188,
+        35.25519943237305,
+        112.47119903564453
+      ]
+    },
+    "seats": {
+      "min": [
+        -154.14605302389282,
+        0.4431900084018707,
+        -108.42103910938313
+      ],
+      "max": [
+        134.9450246237256,
+        36.187646245743046,
+        91.22039526741541
+      ]
+    },
+    "circulation": {
+      "min": [
+        -171.19119262695312,
+        -0.2585524916648865,
+        -125.47119903564453
+      ],
+      "max": [
+        171.19119262695312,
+        35.270198822021484,
+        149.47120666503906
+      ]
+    },
+    "tower": {
+      "min": [
+        -67,
+        11.970600005960465,
+        65.7
+      ],
+      "max": [
+        67,
+        45.74540000596047,
+        99.7
+      ]
+    },
+    "peristyle": {
+      "min": [
+        83.25,
+        -0.05000000074505806,
+        -56.65000009536743
+      ],
+      "max": [
+        206,
+        50.06340001192093,
+        56.65000009536743
+      ]
+    },
+    "displays": {
+      "min": [
+        -143.75,
+        6,
+        -23.398099899291992
+      ],
+      "max": [
+        -142.00999999642372,
+        35.58330011367798,
+        23.398099899291992
+      ]
+    }
+  },
+  "registration": {
+    "horizontal": "Existing candidate frame held fixed; no accepted horizontal control or new ICP pose.",
+    "vertical": "Field plane fitted only to non-withheld central-field first returns. Original native NAVD88 datum is unchanged.",
+    "status": "PROVISIONAL",
+    "scale": 1,
+    "independentControls": 0
+  },
+  "checks": [
+    {
+      "id": "uniform-concrete-bowl-bands",
+      "actual": 81,
+      "expected": 81,
+      "pass": true
+    }
+  ],
+  "limitations": [
+    "No accepted absolute physical accuracy; SR-3D-10 remains NOT_VALIDATED.",
+    "Fits describe visible seat/fixture envelopes; they are not verified floor slabs, row positions, stairs or accessible routes.",
+    "Horizontal extent and boundary definitions are unchanged and unresolved.",
+    "Angular boundary blending and retained architectural details are engineering inferences.",
+    "This split measures same-survey generalization, not independent survey accuracy.",
+    "Concrete rows regularized in 0.4.1; original scan-fit comparison metrics do not describe these rows."
+  ],
+  "geometryChecks": {
+    "finiteGeometryAndNormals": true,
+    "sourceParametersUnchanged": true,
+    "fittedProfileCount": 17,
+    "movedSeatParts": 0,
+    "groundTriangles": 175460,
+    "totalVisualTriangles": 2046569,
+    "meshSamplerAgreementSamples": 63,
+    "evidenceTogglePreservesGeometry": true,
+    "unsupportedHolesAndVisibility": true
+  },
+  "navigationChecks": {
+    "fieldMovement": true,
+    "actualDeformedTriangles": true,
+    "interpretation": "Exploration only; Inferred uniform terraces and reference floors are not verified walking surfaces."
+  }
+}

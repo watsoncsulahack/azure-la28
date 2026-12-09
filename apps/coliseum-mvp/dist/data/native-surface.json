@@ -1,0 +1,194 @@
+{
+  "schemaVersion": 1,
+  "id": "native-visible-surface",
+  "revision": "0.3.0",
+  "generator": "scripts/build-native-surfaces.py",
+  "sources": [
+    {
+      "file": "research/coliseum-geospatial/evidence/raw/native/USGS_LPC_CA_LosAngeles_B23_11SLT038000376400.laz",
+      "sha256": "04fbf708b94c843b17f962f475617ff7d0535b0bc64a8da768e11d03fde12de9",
+      "bytes": 64160267,
+      "points": 14070854,
+      "receipt": "research/coliseum-geospatial/evidence/raw/native/USGS_LPC_CA_LosAngeles_B23_11SLT038000376400.laz.receipt.json",
+      "crs": "COMPD_CS[\"NAD83(2011) / UTM zone 11N + NAVD88 height - Geoid18 (m)\",PROJCS[\"NAD83(2011) / UTM zone 11N\",GEOGCS[\"NAD83(2011)\",DATUM[\"NAD83 (National Spatial Reference System 2011)\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"1116\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"6318\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-117],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"meter\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"X\",EAST],AXIS[\"Y\",NORTH],AUTHORITY[\"EPSG\",\"6340\"]],VERT_CS[\"NAVD88 height - Geoid18 (m)\",VERT_DATUM[\"North American Vertical Datum 1988\",2005,AUTHORITY[\"EPSG\",\"5103\"]],UNIT[\"meter\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Up\",UP],AUTHORITY[\"EPSG\",\"5703\"]]]"
+    },
+    {
+      "file": "research/coliseum-geospatial/evidence/raw/native/USGS_LPC_CA_LosAngeles_B23_11SLT038100376400.laz",
+      "sha256": "1c91034cda5a3cd11213602e504635b86ea296c38af9d5929c6acefba5866c5e",
+      "bytes": 63589240,
+      "points": 15047857,
+      "receipt": "research/coliseum-geospatial/evidence/raw/native/USGS_LPC_CA_LosAngeles_B23_11SLT038100376400.laz.receipt.json",
+      "crs": "COMPD_CS[\"NAD83(2011) / UTM zone 11N + NAVD88 height - Geoid18 (m)\",PROJCS[\"NAD83(2011) / UTM zone 11N\",GEOGCS[\"NAD83(2011)\",DATUM[\"NAD83 (National Spatial Reference System 2011)\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"1116\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"6318\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-117],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"meter\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"X\",EAST],AXIS[\"Y\",NORTH],AUTHORITY[\"EPSG\",\"6340\"]],VERT_CS[\"NAVD88 height - Geoid18 (m)\",VERT_DATUM[\"North American Vertical Datum 1988\",2005,AUTHORITY[\"EPSG\",\"5103\"]],UNIT[\"meter\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Up\",UP],AUTHORITY[\"EPSG\",\"5703\"]]]"
+    }
+  ],
+  "acquisitionPeriod": "2023-01-08 / 2024-01-07",
+  "license": "USGS public-domain elevation data; preserve source attribution and receipts.",
+  "horizontalCRS": "EPSG:6340 NAD83(2011) / UTM zone 11N",
+  "verticalCRS": "EPSG:5703 NAVD88 height; Geoid18 per project metadata",
+  "frame": {
+    "status": "PROVISIONAL_DIAGNOSTIC_ONLY",
+    "approved_for_model": false,
+    "horizontal_crs": "EPSG:6340 NAD83(2011) / UTM zone 11N",
+    "vertical_reference": "EPT Z presumed unchanged NAVD88/GEOID18 from original project; native check recorded separately.",
+    "horizontal_method": "Center and major axis of minimum rotated rectangle of county courtyard OBJECTID 1282840. 2008 stereo-derived boundary; correspondence to current chosen model origin is unverified.",
+    "vertical_method": "Median usable first-return Z in west half of local field-interior box (x \u221235 to 0 m; north \u221212 to 12 m). East half withheld. These field returns are class 1, not class 2. No height-based rejection.",
+    "origin_epsg6340_m": [
+      381085.6439885952,
+      3764460.6524837716
+    ],
+    "origin_lon_lat_approx": [
+      -118.2878499592606,
+      34.01404248464797
+    ],
+    "grid_rotation_radians": -0.012437652158637362,
+    "grid_rotation_degrees": -0.7126249757416987,
+    "grid_rotation_is_true_bearing": false,
+    "field_reference_z_m": 42.549999999999955,
+    "horizontal_transform_operation": "Inverse of Popular Visualisation Pseudo-Mercator + Inverse of NAD83(2011) to WGS 84 (1) + UTM zone 11N",
+    "horizontal_transform_nominal_accuracy_m": 2.0,
+    "datum_limit": "PROJ operation reports 2 m nominal accuracy for EPT/WGS84 to NAD83(2011). This is not site-measured uncertainty. No vertical coordinate transformation performed.",
+    "scale": 1,
+    "threejs_to_utm_matrix_row_major": [
+      [
+        0.9999226534014937,
+        0,
+        -0.012437331486954525,
+        381085.6439885952
+      ],
+      [
+        -0.012437331486954525,
+        0,
+        -0.9999226534014937,
+        3764460.6524837716
+      ],
+      [
+        0,
+        1,
+        0,
+        42.549999999999955
+      ],
+      [
+        0,
+        0,
+        0,
+        1
+      ]
+    ],
+    "cad_to_utm": "E=E0+cos(theta)*x-sin(theta)*y; N=N0+sin(theta)*x+cos(theta)*y; H=H0+z",
+    "uncertainty": {
+      "horizontal_m": null,
+      "vertical_registration_m": null,
+      "model_origin_correspondence_m": null
+    },
+    "required_control": "Current surveyed field corners/centerline, perimeter points and a NAVD88 benchmark, with withheld controls. No accepted external site control available.",
+    "usage": "Reversible display transform of native measurements. Correspondence to the schematic reference reconstruction remains provisional."
+  },
+  "grid": {
+    "minX": -270,
+    "minZ": -230,
+    "stepM": 1,
+    "nx": 541,
+    "nz": 461,
+    "heightScaleM": 0.01,
+    "noData": -32768,
+    "minTrainingReturns": 3,
+    "maxTriangleHeightSpreadM": 2.0,
+    "endian": "little",
+    "flags": {
+      "1": "observed training median",
+      "2": "exploration preview; not walkability"
+    },
+    "nodeSupport": "First-return count clipped at 255; class 1 or 2, withheld=0.",
+    "resampling": "Median at cell centre; no gap fill. Coordinates rounded to 1m grid; heights encoded at 0.01m, not an accuracy claim."
+  },
+  "comparisonPointCount": 4868,
+  "scanPointCount": 274913,
+  "scanVoxelM": [
+    1.5,
+    0.75,
+    1.5
+  ],
+  "assets": {
+    "heights": {
+      "file": "native-heights.i16",
+      "bytes": 498802,
+      "sha256": "f2bc946ab4fd52a683021aab2b320e0931ec05753ac6c5d142155c89bb0bead3"
+    },
+    "flags": {
+      "file": "native-flags.u8",
+      "bytes": 249401,
+      "sha256": "d6c5f0ceb36ff1e71890afa1be00e7a604825d531343f0f90e2a2fe6c88568ac"
+    },
+    "support": {
+      "file": "native-support.u8",
+      "bytes": 249401,
+      "sha256": "ab2d5f9da1f1aefaff63f80014f97f888fc47e218b61cd025a50036884229a61"
+    },
+    "scan": {
+      "file": "native-scan.f32",
+      "bytes": 3298956,
+      "sha256": "38fce4aa486311d21fedf27e9b696708372003804597377d1e20e75f815f3ba2"
+    },
+    "validationPoints": {
+      "file": "native-withheld.f32",
+      "bytes": 58416,
+      "sha256": "5b29dc7b8930506c7fbbd8f71a7b266363743d8a1504d70264786e3521cb4fc6"
+    }
+  },
+  "analysisZones": "Field, bowl, tower and peristyle groups are schematic display partitions; they do not establish physical feature boundaries.",
+  "limitations": [
+    "2.5D visible surface includes seat/fixture/vegetation tops and roofs; vertical walls and multi-level interiors are incomplete.",
+    "Missing or discontinuous triangles remain holes; exterior ground and interior bowl preview masks do not certify traversability.",
+    "Published field/bowl boundary definitions remain unresolved; original reference dimensions are preserved.",
+    "Source density, 1m resampling and correlated held-out returns do not establish SR-3D-10 compliance.",
+    "County 2008 roof/courtyard and municipal inventory overlays are historical context, not current footprints or accessible routes."
+  ],
+  "validation": {
+    "scope": "Same-survey withheld-return vertical generalization diagnostics, not independent absolute accuracy.",
+    "split": "Every fifth native record withheld before filtering; remaining records train 1m-cell medians.",
+    "decodedNativeRecords": 29118711,
+    "eligibleFirstReturnsInWindow": 3553448,
+    "observedNodes": 244748,
+    "totalNodes": 249401,
+    "renderedTriangles": 422060,
+    "renderedProjectedAreaM2": 211030.0,
+    "windowAreaM2": 248400,
+    "projectedCoverageFraction": 0.8495571658615136,
+    "eligibleWithheldReturns": 708059,
+    "unsupportedWithheldReturns": 103125,
+    "unsupportedPolicy": "Excluded from residual statistics; never counted as passing.",
+    "residualConvention": "Predicted generalized surface height minus native return height, metres.",
+    "zones": {
+      "all": {
+        "count": 604934,
+        "signedMedianM": 0.0008700121141362871,
+        "medianAbsoluteM": 0.013754515388630928,
+        "rmseM": 1.7100797864032657,
+        "p95AbsoluteM": 0.7993505373670546,
+        "maxAbsoluteM": 43.892709573104575,
+        "eligibleReturns": 708059,
+        "coverageFraction": 0.8543553573925337
+      },
+      "fieldInterior": {
+        "count": 19751,
+        "signedMedianM": -4.462229197255141e-14,
+        "medianAbsoluteM": 0.006088734203191851,
+        "rmseM": 0.10521483477020448,
+        "p95AbsoluteM": 0.022381462028711052,
+        "maxAbsoluteM": 4.511883613878296,
+        "eligibleReturns": 20065,
+        "coverageFraction": 0.9843508597059556
+      },
+      "bowlAnalysisZone": {
+        "count": 122427,
+        "signedMedianM": 0.00258967288220191,
+        "medianAbsoluteM": 0.026904823725240945,
+        "rmseM": 1.1742248075669577,
+        "p95AbsoluteM": 0.1836300511283684,
+        "maxAbsoluteM": 24.298946843818783,
+        "eligibleReturns": 127818,
+        "coverageFraction": 0.95782284185326
+      }
+    }
+  }
+}

@@ -1,0 +1,394 @@
+{
+  "coordinateRegistration": {
+    "horizontal": "Existing candidate frame held fixed; no accepted horizontal control or new ICP pose.",
+    "vertical": "Field plane fitted only to non-withheld central-field first returns. Original native NAVD88 datum is unchanged.",
+    "status": "PROVISIONAL",
+    "scale": 1,
+    "independentControls": 0
+  },
+  "sourceInspection": {
+    "sourceHashes": [
+      "04fbf708b94c843b17f962f475617ff7d0535b0bc64a8da768e11d03fde12de9",
+      "1c91034cda5a3cd11213602e504635b86ea296c38af9d5929c6acefba5866c5e"
+    ],
+    "decodedRecords": 29118711,
+    "usableAllReturnRecords": 28793471,
+    "firstReturnsInWindow": 3553448,
+    "interpretation": "All return records inspected; first returns selected for visible-envelope fit. Source flags/classes retained in original LAZ."
+  },
+  "fieldPlane": {
+    "coefficientsAX_BZ_C": [
+      0.00016572080035888518,
+      -0.000509455179423076,
+      -0.014536800619386014
+    ],
+    "trainingReturns": 34603,
+    "trainingMedianAbsoluteM": 0.03246889712966151,
+    "definition": "Visible field plane; fixtures are not assumed to be permanent ground."
+  },
+  "profiles": [
+    {
+      "angleDegrees": 150.0,
+      "coefficients": [
+        -0.27850029907286455,
+        15.174284306288687,
+        9.79145361443645,
+        1.0358124685998678
+      ],
+      "supportedBins": 40,
+      "trainingReturns": 10948,
+      "medianBinResidualM": 0.07462940470789725,
+      "tSupport": [
+        0.0125,
+        0.9875
+      ]
+    },
+    {
+      "angleDegrees": 160.0,
+      "coefficients": [
+        0.10416620601656822,
+        14.536937640184728,
+        10.732797302833859,
+        0.4071402945491243
+      ],
+      "supportedBins": 40,
+      "trainingReturns": 15203,
+      "medianBinResidualM": 0.092384162124582,
+      "tSupport": [
+        0.0125,
+        0.9875
+      ]
+    },
+    {
+      "angleDegrees": 170.0,
+      "coefficients": [
+        0.554747287283235,
+        13.702578840465947,
+        12.918550879620897,
+        -1.0370190543537956
+      ],
+      "supportedBins": 40,
+      "trainingReturns": 8995,
+      "medianBinResidualM": 0.14339593965019937,
+      "tSupport": [
+        0.0125,
+        0.9875
+      ]
+    },
+    {
+      "angleDegrees": 180.0,
+      "coefficients": [
+        0.5794989606503254,
+        13.569364387901729,
+        13.455785869354326,
+        -1.3219978452062076
+      ],
+      "supportedBins": 26,
+      "trainingReturns": 5443,
+      "medianBinResidualM": 0.04235261998371764,
+      "tSupport": [
+        0.0125,
+        0.6375
+      ],
+      "independentCoefficientsBeforeFallback": [
+        1.3010359461948033,
+        5.792199966622611,
+        39.239150497646776,
+        -24.051972986990066
+      ],
+      "inferredFromAnglesDegrees": [
+        170.0,
+        190.0
+      ]
+    },
+    {
+      "angleDegrees": 190.0,
+      "coefficients": [
+        0.6042506340174157,
+        13.436149935337511,
+        13.993020859087755,
+        -1.6069766360586195
+      ],
+      "supportedBins": 40,
+      "trainingReturns": 8685,
+      "medianBinResidualM": 0.13271016399539326,
+      "tSupport": [
+        0.0125,
+        0.9875
+      ]
+    },
+    {
+      "angleDegrees": 200.0,
+      "coefficients": [
+        0.4344094177083156,
+        13.059082259863732,
+        14.807606579027013,
+        -2.118205193418024
+      ],
+      "supportedBins": 40,
+      "trainingReturns": 11501,
+      "medianBinResidualM": 0.12439352038363816,
+      "tSupport": [
+        0.0125,
+        0.9875
+      ]
+    },
+    {
+      "angleDegrees": 210.0,
+      "coefficients": [
+        -0.1108176905656192,
+        11.995199127584232,
+        16.72463430085258,
+        -3.290952095287681
+      ],
+      "supportedBins": 40,
+      "trainingReturns": 16567,
+      "medianBinResidualM": 0.11445747755568236,
+      "tSupport": [
+        0.0125,
+        0.9875
+      ]
+    },
+    {
+      "angleDegrees": 220.0,
+      "coefficients": [
+        0.08230103421254881,
+        10.88697007847811,
+        16.81654978891456,
+        -2.9001423052648057
+      ],
+      "supportedBins": 40,
+      "trainingReturns": 22301,
+      "medianBinResidualM": 0.07581380853682163,
+      "tSupport": [
+        0.0125,
+        0.9875
+      ]
+    },
+    {
+      "angleDegrees": 230.0,
+      "coefficients": [
+        0.24393256900529153,
+        10.741508051007328,
+        17.315030043626475,
+        -3.359055625033824
+      ],
+      "supportedBins": 40,
+      "trainingReturns": 24578,
+      "medianBinResidualM": 0.08701231006682342,
+      "tSupport": [
+        0.0125,
+        0.9875
+      ]
+    },
+    {
+      "angleDegrees": 240.0,
+      "coefficients": [
+        0.8744580537508642,
+        13.984209986554529,
+        13.531187198910866,
+        -0.7329173953399126
+      ],
+      "supportedBins": 40,
+      "trainingReturns": 26949,
+      "medianBinResidualM": 0.0824996211718041,
+      "tSupport": [
+        0.0125,
+        0.9875
+      ]
+    },
+    {
+      "angleDegrees": 250.0,
+      "coefficients": [
+        1.115799674804291,
+        15.790761574454176,
+        13.494509662881647,
+        -0.8867143442384663
+      ],
+      "supportedBins": 40,
+      "trainingReturns": 30564,
+      "medianBinResidualM": 0.06461969843576787,
+      "tSupport": [
+        0.0125,
+        0.9875
+      ]
+    },
+    {
+      "angleDegrees": 260.0,
+      "coefficients": [
+        1.211231237956714,
+        16.029100156019123,
+        13.848894942837036,
+        -0.8539428637981699
+      ],
+      "supportedBins": 40,
+      "trainingReturns": 31133,
+      "medianBinResidualM": 0.049948713653556354,
+      "tSupport": [
+        0.0125,
+        0.9875
+      ]
+    },
+    {
+      "angleDegrees": 270.0,
+      "coefficients": [
+        1.2420593118856709,
+        16.62317541441821,
+        13.241294342974756,
+        -0.47735771872566546
+      ],
+      "supportedBins": 40,
+      "trainingReturns": 30049,
+      "medianBinResidualM": 0.049083385231890375,
+      "tSupport": [
+        0.0125,
+        0.9875
+      ]
+    },
+    {
+      "angleDegrees": 280.0,
+      "coefficients": [
+        1.1773318116230864,
+        15.883694183522131,
+        14.071641002950843,
+        -0.9927484495530513
+      ],
+      "supportedBins": 40,
+      "trainingReturns": 31486,
+      "medianBinResidualM": 0.05227593030973843,
+      "tSupport": [
+        0.0125,
+        0.9875
+      ]
+    },
+    {
+      "angleDegrees": 290.0,
+      "coefficients": [
+        1.091821830325011,
+        15.518102675615992,
+        13.883524395681318,
+        -1.1030581970970978
+      ],
+      "supportedBins": 40,
+      "trainingReturns": 31020,
+      "medianBinResidualM": 0.05050997952043712,
+      "tSupport": [
+        0.0125,
+        0.9875
+      ]
+    },
+    {
+      "angleDegrees": 300.0,
+      "coefficients": [
+        1.0300809719984423,
+        13.122396637594758,
+        16.172243935342497,
+        -2.661992099235655
+      ],
+      "supportedBins": 40,
+      "trainingReturns": 24539,
+      "medianBinResidualM": 0.0633780296458486,
+      "tSupport": [
+        0.0125,
+        0.9875
+      ]
+    },
+    {
+      "angleDegrees": 310.0,
+      "coefficients": [
+        1.3030257350354424,
+        6.574674661637653,
+        23.915161883338158,
+        -6.7004463386228945
+      ],
+      "supportedBins": 40,
+      "trainingReturns": 10105,
+      "medianBinResidualM": 0.0642440822976793,
+      "tSupport": [
+        0.0125,
+        0.9875
+      ]
+    }
+  ],
+  "validation": {
+    "groups": {
+      "spatialBowl": {
+        "file": "spatialBowl.f32",
+        "availableReturns": 27399,
+        "sampleCount": 5480,
+        "stride": 5,
+        "sha256": "e4a8bb890a0c64b9ec2948654060dc8a178119554cfdcf10000ca9a1b82478ed"
+      },
+      "recordBowl": {
+        "file": "recordBowl.f32",
+        "availableReturns": 34718,
+        "sampleCount": 5787,
+        "stride": 6,
+        "sha256": "2a465a9a05168f0a36069508cb9185a4095ee57ff305bb4a8cdbe66edd372837"
+      },
+      "recordBowlCore": {
+        "file": "recordBowlCore.f32",
+        "availableReturns": 29787,
+        "sampleCount": 5958,
+        "stride": 5,
+        "sha256": "2d95bbd574b07ea16392c946b6afea916a57bc28874b793bfd38b58193db26da"
+      },
+      "recordBowlBlend": {
+        "file": "recordBowlBlend.f32",
+        "availableReturns": 4931,
+        "sampleCount": 4931,
+        "stride": 1,
+        "sha256": "8ec5a2be6c1a62c4c5b3cdeeb8a86b998b45beee2153aa8e3ee7a6c36acbb828"
+      },
+      "spatialField": {
+        "file": "spatialField.f32",
+        "availableReturns": 5412,
+        "sampleCount": 5412,
+        "stride": 1,
+        "sha256": "f6333ab352f3c814c9ecbb43e381715d4f994672796db96e2f3b62b45a142cb1"
+      },
+      "excludedFixtureReturns": {
+        "file": "excludedFixtureReturns.f32",
+        "availableReturns": 4000,
+        "sampleCount": 4000,
+        "stride": 1,
+        "sha256": "e13c82bbc82b55b7f0845fa05844a845d5329577c3e356a719a619ff212d3153"
+      }
+    },
+    "benchmarkGrid": {
+      "minX": -270,
+      "minZ": -230,
+      "stepM": 1,
+      "nx": 541,
+      "nz": 461,
+      "heightScaleM": 0.01,
+      "noData": -32768,
+      "maxTriangleHeightSpreadM": 2
+    },
+    "nativeBaseline": "Regenerated from identical training records, excluding all spatial holdouts and buffers; unsupported areas abstain.",
+    "pointSplit": "Every fifth native record withheld; five complete angular wedges and a field strip additionally withheld. All fit stages exclude spatial holdouts/buffers.",
+    "benchmarkAssets": {
+      "benchmark-heights.i16": "7492197c9e90d184a97ae654dece707adaa8b43c804e706adadb708a04cfe60e",
+      "benchmark-flags.u8": "82baa14d273fde2ce71bb0a3041bd525c6e68ca922dc31018bfc113365d8c80c"
+    }
+  },
+  "limitations": [
+    "No accepted absolute physical accuracy; SR-3D-10 remains NOT_VALIDATED.",
+    "Fits describe visible seat/fixture envelopes; they are not verified floor slabs, row positions, stairs or accessible routes.",
+    "Horizontal extent and boundary definitions are unchanged and unresolved.",
+    "Angular boundary blending and retained architectural details are engineering inferences.",
+    "This split measures same-survey generalization, not independent survey accuracy."
+  ],
+  "tools": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "laspy": "2.7.0",
+    "lazrs": "0.8.2"
+  },
+  "splitAudit": {
+    "trainingReturns": 2605017,
+    "recordHoldoutTrainingOverlap": 0,
+    "spatialHoldoutTrainingOverlap": 0
+  }
+}

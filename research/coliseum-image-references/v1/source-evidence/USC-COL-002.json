@@ -1,0 +1,136 @@
+{
+  "retrieved_date": "2026-11-30",
+  "permalink": "https://commons.wikimedia.org/w/index.php?curid=84607844&oldid=1102810990",
+  "commons_api_page": {
+    "pageid": 84607844,
+    "ns": 6,
+    "title": "File:USC vs University of Oregon November 2019.png",
+    "imagerepository": "local",
+    "imageinfo": [
+      {
+        "timestamp": "2019-12-05T00:41:04Z",
+        "size": 1155082,
+        "width": 1019,
+        "height": 496,
+        "thumburl": "https://upload.wikimedia.org/wikipedia/commons/2/25/USC_vs_University_of_Oregon_November_2019.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "thumbwidth": 3840,
+        "thumbheight": 1869,
+        "thumbattribs": {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/2/25/USC_vs_University_of_Oregon_November_2019.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "decoding": "async",
+          "loading": "lazy",
+          "width": 3840,
+          "height": 1869
+        },
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/25/USC_vs_University_of_Oregon_November_2019.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "descriptionurl": "https://commons.wikimedia.org/wiki/File:USC_vs_University_of_Oregon_November_2019.png",
+        "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/84607844",
+        "sha1": "fa9cb637d74288f9c3dd3228edb4756bfd3c01f5",
+        "extmetadata": {
+          "DateTime": {
+            "value": "2019-12-05 00:41:04",
+            "source": "mediawiki-metadata",
+            "hidden": ""
+          },
+          "ObjectName": {
+            "value": "USC vs University of Oregon November 2019",
+            "source": "mediawiki-metadata"
+          },
+          "CommonsMetadataExtension": {
+            "value": 1.2,
+            "source": "extension",
+            "hidden": ""
+          },
+          "Categories": {
+            "value": "Interior of the Los Angeles Memorial Coliseum|Self-published work|Images with extracted images",
+            "source": "commons-categories",
+            "hidden": ""
+          },
+          "Assessments": {
+            "value": "",
+            "source": "commons-categories",
+            "hidden": ""
+          },
+          "ImageDescription": {
+            "value": "Renovated interior view from Section 215 of the LA Memorial Coliseum November 2, 2019 during the USC-Oregon football game.",
+            "source": "commons-desc-page"
+          },
+          "DateTimeOriginal": {
+            "value": "2019-11-02",
+            "source": "commons-desc-page"
+          },
+          "Credit": {
+            "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+            "source": "commons-desc-page"
+          },
+          "Artist": {
+            "value": "<a href=\"//commons.wikimedia.org/w/index.php?title=User:CanonStarGal&amp;action=edit&amp;redlink=1\" class=\"new\" title=\"User:CanonStarGal (page does not exist)\">CanonStarGal</a>",
+            "source": "commons-desc-page"
+          },
+          "LicenseShortName": {
+            "value": "CC BY-SA 4.0",
+            "source": "commons-desc-page",
+            "hidden": ""
+          },
+          "UsageTerms": {
+            "value": "Creative Commons Attribution-Share Alike 4.0",
+            "source": "commons-desc-page"
+          },
+          "AttributionRequired": {
+            "value": "true",
+            "source": "commons-desc-page",
+            "hidden": ""
+          },
+          "LicenseUrl": {
+            "value": "https://creativecommons.org/licenses/by-sa/4.0",
+            "source": "commons-desc-page"
+          },
+          "Copyrighted": {
+            "value": "True",
+            "source": "commons-desc-page",
+            "hidden": ""
+          },
+          "Restrictions": {
+            "value": "",
+            "source": "commons-desc-page",
+            "hidden": ""
+          },
+          "License": {
+            "value": "cc-by-sa-4.0",
+            "source": "commons-templates",
+            "hidden": ""
+          }
+        }
+      }
+    ],
+    "revisions": [
+      {
+        "revid": 1102810990,
+        "parentid": 934368621,
+        "timestamp": "2025-10-21T02:00:37Z",
+        "slots": {
+          "main": {
+            "contentmodel": "wikitext",
+            "contentformat": "text/x-wiki",
+            "*": "=={{int:filedesc}}==\n{{Information\n|description={{en|1=Renovated interior view from Section 215 of the LA Memorial Coliseum November 2, 2019 during the USC-Oregon football game.}}\n|date=2019-11-02\n|source={{own}}\n|author=[[User:CanonStarGal|CanonStarGal]]\n|permission=\n|other versions={{Image extracted|1=USC vs University of Oregon November 2019 (cropped).png}}\n}}\n\n=={{int:license-header}}==\n{{self|cc-by-sa-4.0}}\n\n[[Category:Interior of the Los Angeles Memorial Coliseum]]"
+          }
+        }
+      }
+    ]
+  },
+  "curation": {
+    "label": "Renovated stadium during USC football",
+    "components": [
+      "field",
+      "bowl",
+      "tower",
+      "peristyle",
+      "displays"
+    ],
+    "priority": "primary",
+    "capture_date": "2019-11-02",
+    "configuration": "modern_football",
+    "model_use": "Football configuration, bowl silhouette and modern tower relationship from Section 215.",
+    "limitations": "Only 1019 × 496 pixels; spectators hide individual seats. Do not enlarge into invented detail."
+  }
+}

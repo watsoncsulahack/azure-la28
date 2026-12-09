@@ -1,0 +1,134 @@
+{
+  "revision": "0.4.0",
+  "generator": "scripts/build_hybrid.py + apps/coliseum-mvp/scripts/export-hybrid-cad-input.mjs",
+  "sourceFitSHA256": "b880ac03435f113e9d8706dc1d17e37aea0ba62d623ec7295b983d0f4459573a",
+  "fitConfigSHA256": "ff4d3a573ca779c8ce1b2fb1fa0dffc95b08228138a19fa0b615fe69a29e7085",
+  "nativeSourceHashes": [
+    "04fbf708b94c843b17f962f475617ff7d0535b0bc64a8da768e11d03fde12de9",
+    "1c91034cda5a3cd11213602e504635b86ea296c38af9d5929c6acefba5866c5e"
+  ],
+  "coordinateConvention": "IFC/DXF metres, FCStd internal mm. CAD X=Three X,Y=-Three Z,Z=Three Y.",
+  "frame": {
+    "status": "PROVISIONAL_DIAGNOSTIC_ONLY",
+    "approved_for_model": false,
+    "horizontal_crs": "EPSG:6340 NAD83(2011) / UTM zone 11N",
+    "vertical_reference": "EPT Z presumed unchanged NAVD88/GEOID18 from original project; native check recorded separately.",
+    "horizontal_method": "Center and major axis of minimum rotated rectangle of county courtyard OBJECTID 1282840. 2008 stereo-derived boundary; correspondence to current chosen model origin is unverified.",
+    "vertical_method": "Median usable first-return Z in west half of local field-interior box (x \u221235 to 0 m; north \u221212 to 12 m). East half withheld. These field returns are class 1, not class 2. No height-based rejection.",
+    "origin_epsg6340_m": [
+      381085.6439885952,
+      3764460.6524837716
+    ],
+    "origin_lon_lat_approx": [
+      -118.2878499592606,
+      34.01404248464797
+    ],
+    "grid_rotation_radians": -0.012437652158637362,
+    "grid_rotation_degrees": -0.7126249757416987,
+    "grid_rotation_is_true_bearing": false,
+    "field_reference_z_m": 42.549999999999955,
+    "horizontal_transform_operation": "Inverse of Popular Visualisation Pseudo-Mercator + Inverse of NAD83(2011) to WGS 84 (1) + UTM zone 11N",
+    "horizontal_transform_nominal_accuracy_m": 2,
+    "datum_limit": "PROJ operation reports 2 m nominal accuracy for EPT/WGS84 to NAD83(2011). This is not site-measured uncertainty. No vertical coordinate transformation performed.",
+    "scale": 1,
+    "threejs_to_utm_matrix_row_major": [
+      [
+        0.9999226534014937,
+        0,
+        -0.012437331486954525,
+        381085.6439885952
+      ],
+      [
+        -0.012437331486954525,
+        0,
+        -0.9999226534014937,
+        3764460.6524837716
+      ],
+      [
+        0,
+        1,
+        0,
+        42.549999999999955
+      ],
+      [
+        0,
+        0,
+        0,
+        1
+      ]
+    ],
+    "cad_to_utm": "E=E0+cos(theta)*x-sin(theta)*y; N=N0+sin(theta)*x+cos(theta)*y; H=H0+z",
+    "uncertainty": {
+      "horizontal_m": null,
+      "vertical_registration_m": null,
+      "model_origin_correspondence_m": null
+    },
+    "required_control": "Current surveyed field corners/centerline, perimeter points and a NAVD88 benchmark, with withheld controls. No accepted external site control available.",
+    "usage": "Reversible display transform of native measurements. Correspondence to the schematic reference reconstruction remains provisional."
+  },
+  "componentChecks": [
+    {
+      "component": "context",
+      "triangles": 174237,
+      "vertices": 100297
+    },
+    {
+      "component": "field",
+      "triangles": 3784,
+      "vertices": 2360
+    },
+    {
+      "component": "bowl",
+      "triangles": 136248,
+      "vertices": 45948
+    },
+    {
+      "component": "circulation",
+      "triangles": 9944,
+      "vertices": 11348
+    },
+    {
+      "component": "tower",
+      "triangles": 1476,
+      "vertices": 984
+    },
+    {
+      "component": "peristyle",
+      "triangles": 2380,
+      "vertices": 1254
+    },
+    {
+      "component": "displays",
+      "triangles": 48,
+      "vertices": 32
+    }
+  ],
+  "trianglesWithoutDecorativeSeatInstances": 328117,
+  "ifcReopened": true,
+  "freeCADReopenedAllFacetCoordinatesChecked": true,
+  "dxfReopenedAudited": true,
+  "dxfContent": "Five continuous fitted/reference envelopes and withheld returns, not a dimensioned as-built plan.",
+  "limitations": [
+    "No accepted absolute physical accuracy; SR-3D-10 remains NOT_VALIDATED.",
+    "Fits describe visible seat/fixture envelopes; they are not verified floor slabs, row positions, stairs or accessible routes.",
+    "Horizontal extent and boundary definitions are unchanged and unresolved.",
+    "Angular boundary blending and retained architectural details are engineering inferences.",
+    "This split measures same-survey generalization, not independent survey accuracy.",
+    "Decorative instanced seats omitted; no verified seat inventory."
+  ],
+  "physicalAcceptance": "NOT_VALIDATED",
+  "artifacts": {
+    "coliseum-hybrid-0.4.0.FCStd": {
+      "bytes": 3577106,
+      "sha256": "ce6e280125d1b991b571e1475db082705be9e9d2f951f40fb4399a0c2fff4f6a"
+    },
+    "coliseum-hybrid-0.4.0.ifc": {
+      "bytes": 13109761,
+      "sha256": "936c13c0aae91d41ae5e92fc829f8572d119986d6169ebaf9659ee05e1dc34d1"
+    },
+    "coliseum-hybrid-sections-0.4.0.dxf": {
+      "bytes": 493984,
+      "sha256": "0f64f8a3806a5ab440eec919b2750d5179ea945166b9f40f322b7adef8b179cf"
+    }
+  }
+}

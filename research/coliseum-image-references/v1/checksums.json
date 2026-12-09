@@ -1,0 +1,482 @@
+{
+  "algorithm": "sha256",
+  "created_date": "2026-11-30",
+  "files": {
+    "ATTRIBUTIONS.txt": {
+      "bytes": 13729,
+      "sha256": "bd04972d76a9838f2745d7f08fc9175d6d6ec82d49665643b1d7b95b945fb4aa"
+    },
+    "GUIDE.html": {
+      "bytes": 12652,
+      "sha256": "4797c7add3c593f6986399894e876c0844d2471800455f335b5515247beab225"
+    },
+    "README.txt": {
+      "bytes": 1400,
+      "sha256": "7090789faff2d3eed39b79c5026d701248c02ae7786a83eec253d8d2ca89dc30"
+    },
+    "catalog.csv": {
+      "bytes": 80327,
+      "sha256": "91d1a98ed24e394db0c4e116817f91a0dcaf47fd7ff89982d6ad6827dcabc91d"
+    },
+    "catalog.json": {
+      "bytes": 125093,
+      "sha256": "b2df82805aae389260b38db5cbc62f61f8f1b7b0d9e5712110b5a1e084f44a10"
+    },
+    "contact-sheet-1.jpg": {
+      "bytes": 465919,
+      "sha256": "b7954e4a796e60f2c9a7c9bfce397edeb89d2d800a49c010c232ef88e46ca790"
+    },
+    "contact-sheet-2.jpg": {
+      "bytes": 504444,
+      "sha256": "13f0946ed056717f8670d11a6414e6387be8b1591e8ebbe87e051495f92baf85"
+    },
+    "curation-audit.csv": {
+      "bytes": 17448,
+      "sha256": "c591894390a1cbb806780b03d355e89f6145b2df6290d74bb1bcc299eded917b"
+    },
+    "gallery.html": {
+      "bytes": 10854927,
+      "sha256": "a5f37a6c1ad1c567c45a19a9798827fccbb0d8d6eb6bc7a8a47a2b5a047f2963"
+    },
+    "images/USC-COL-001.png": {
+      "bytes": 19822048,
+      "sha256": "ee10547ed224570e2c3f55037653ec4d2363499886f90674ceab079fb436a2c8"
+    },
+    "images/USC-COL-002.png": {
+      "bytes": 1155082,
+      "sha256": "cd92d83692c588a351d326d5e85552cc4e23a4cd3a3f77af35eb0b6e553e5a50"
+    },
+    "images/USC-COL-003.jpg": {
+      "bytes": 1471622,
+      "sha256": "6e903d1b19df02b6bf7142cde18b04f726a1d2e78700224b2657e4e4afa22bda"
+    },
+    "images/USC-COL-004.jpg": {
+      "bytes": 1682951,
+      "sha256": "01e845283b8ba9f9a4063b42503123d25eb29e85f7767c6192524a6adb7ea694"
+    },
+    "images/USC-COL-005.jpg": {
+      "bytes": 1445702,
+      "sha256": "e11b6d720596dcef7c6c17c20e43c07c931b3501b6293e0e54b3639d2f8ec543"
+    },
+    "images/USC-COL-006.jpg": {
+      "bytes": 1568092,
+      "sha256": "923e509350f2658bde9ae7bc2d9a606f9b1a630d625998cb74e600d61dc252a3"
+    },
+    "images/USC-COL-007.jpg": {
+      "bytes": 2159051,
+      "sha256": "941a9c0965f03b550e98cbd3edbcd22bd535735a95023bb1e5bc730f3a3907ae"
+    },
+    "images/USC-COL-008.jpg": {
+      "bytes": 2074510,
+      "sha256": "8b2f1c429c82b1f7b2412b2d47a93ac06cd34f94f8422e0ff2f94bd704a837cf"
+    },
+    "images/USC-COL-009.jpg": {
+      "bytes": 2051277,
+      "sha256": "b6f6af2ca595159d06714e079abb75c8f2df094537f4a832563f79a9e84f609e"
+    },
+    "images/USC-COL-010.jpg": {
+      "bytes": 1092397,
+      "sha256": "2ea46fcacaf2d07cc864a6a2ef32ad7ed7ecac5d032658d1a0f68ba14a24a117"
+    },
+    "images/USC-COL-011.jpg": {
+      "bytes": 1331922,
+      "sha256": "b7388886df587b252db380f9c9788ab2253eeac4861adb8a0c28d5080c09f24c"
+    },
+    "images/USC-COL-012.jpg": {
+      "bytes": 1949977,
+      "sha256": "1ecb52354845174d9766fcec45c46d7cb9e057984af83a94f310b474a493c300"
+    },
+    "images/USC-COL-013.jpg": {
+      "bytes": 2839759,
+      "sha256": "548ef5ee09b2424756f6904204138254585eb2c2b7a31cfc4ef17b3cf27445cc"
+    },
+    "images/USC-COL-014.jpg": {
+      "bytes": 1456699,
+      "sha256": "dc7fcc3625c488f053fa60e4c9c8073f20b3799e893c591d7aea187a50c50064"
+    },
+    "images/USC-COL-015.jpg": {
+      "bytes": 2655463,
+      "sha256": "32fcececd381573e465637a46a3e9abafcccbcbe23da02c3a1f7114d11d06b99"
+    },
+    "images/USC-COL-016.jpg": {
+      "bytes": 2464385,
+      "sha256": "eb68af60040ccf3d5582a8e9c48daddf6219ef3665d3c703eb53e0ffa1c86b7c"
+    },
+    "images/USC-COL-017.jpg": {
+      "bytes": 848303,
+      "sha256": "c795b46a2bfef2a702431628a0468bc594bfdc1b61b36078ecb94bc6b844b91a"
+    },
+    "images/USC-COL-018.jpg": {
+      "bytes": 1201044,
+      "sha256": "4ea92d91d4397b34983cd5ee675bb744c7e228a215e719589b3faac3c8502190"
+    },
+    "images/USC-COL-019.jpg": {
+      "bytes": 2063579,
+      "sha256": "f2631f0f4eb73fb508c7bde2db43dab1ac12c541a6f600f1a23edb608b52adfa"
+    },
+    "images/USC-COL-020.jpg": {
+      "bytes": 1695968,
+      "sha256": "c5ef47d3f8b2de87b4f9d3eb140f909cc068278aa47941a851f98fab0bccf8db"
+    },
+    "images/USC-COL-021.jpg": {
+      "bytes": 2865988,
+      "sha256": "a7057e18f411150911ba72da02c2f9b3188c58227ec6698cc5ec1e475fdcc5c2"
+    },
+    "images/USC-COL-022.jpg": {
+      "bytes": 1618191,
+      "sha256": "8bf8ed75a117a54c600b788787d9f25d5a718362fd56a2bf9ff1cd330894e53a"
+    },
+    "images/USC-COL-023.jpg": {
+      "bytes": 1260429,
+      "sha256": "c654b018197bffad3ae09874843de6ee28b2c422cc2ecc8c7f1783960805771e"
+    },
+    "images/USC-COL-024.jpg": {
+      "bytes": 1594852,
+      "sha256": "c00cc0c25d14136bd3762930eda6208dd438b108bb25ec1600cff0f9f54d154a"
+    },
+    "images/USC-COL-025.jpg": {
+      "bytes": 1391816,
+      "sha256": "8a414917583e8ef70b3bedab3aabd39dd1060ae91510bb626ffe481560f69a5e"
+    },
+    "images/USC-COL-026.jpg": {
+      "bytes": 1403674,
+      "sha256": "f6ca6421075cea83c33ae6594ca11c0f7a7c5e50a94941eae3abdd2ef8930bbc"
+    },
+    "images/USC-COL-027.jpg": {
+      "bytes": 1564399,
+      "sha256": "6125fb699a29189e1d69f3cd6300ea9d247d16308d33ec840c017df97ab2f708"
+    },
+    "images/USC-COL-028.jpg": {
+      "bytes": 1907212,
+      "sha256": "3a6d0672ad7de1e8cc9187c934f4b4f521ffa506b57232d577d478e5978c63d4"
+    },
+    "images/USC-COL-029.jpg": {
+      "bytes": 3183401,
+      "sha256": "b62c9edaaa95ac4bca59ce718559416f68bb17f66b790e49f98bf74486e48180"
+    },
+    "images/USC-COL-030.jpg": {
+      "bytes": 2882912,
+      "sha256": "6f4537d6eb3e4a813bb1099eddc1d083b15f2f2d23860ea70ed138f5477233bb"
+    },
+    "images/USC-COL-031.jpg": {
+      "bytes": 3384610,
+      "sha256": "098284de458ed585a03d46d940c2ae21534967ca4d60766df4684d97f4513ffa"
+    },
+    "images/USC-COL-032.jpg": {
+      "bytes": 2855752,
+      "sha256": "64b462ae4133c3bb0eeb9b733332807a5dc3cf61f7e9a44dc1a86514cdc85506"
+    },
+    "licenses/cc-by-2.0-legalcode.html": {
+      "bytes": 35541,
+      "sha256": "fe2234b7b7865da582a562d8b41e117c2c8e10abf31560ff38c62dcb7ed02810"
+    },
+    "licenses/cc-by-4.0-legalcode.html": {
+      "bytes": 49559,
+      "sha256": "5edfcb0fd293bc651d2600940a296721a0a92a4e1adba9228e54e69a25e28848"
+    },
+    "licenses/cc-by-sa-3.0-legalcode.html": {
+      "bytes": 54910,
+      "sha256": "bf1b928e033ecefe51b1d3727afd97e952147bcccd0432395a440339da490906"
+    },
+    "licenses/cc-by-sa-4.0-legalcode.html": {
+      "bytes": 52462,
+      "sha256": "d1cd63655436c42fe085a144e682e3f5431e006fb46125a5c2163ce02eba8a97"
+    },
+    "licenses/cc0-legalcode.html": {
+      "bytes": 33040,
+      "sha256": "d3a095c40a799720d96c085e4b3db0d73df6c557db89c4368da6207c2c4bcb51"
+    },
+    "licenses/license-index.json": {
+      "bytes": 1286,
+      "sha256": "c73a2d385952b9ae5320295356badadf0dfda3d32068e668fafb144d3371d69a"
+    },
+    "licenses/snapshot-index.json": {
+      "bytes": 870,
+      "sha256": "493a49580baa34675af37f9a3dc3a2c40cca6ca9e64e089c060e2ac82d080048"
+    },
+    "model-integration-map.json": {
+      "bytes": 4416,
+      "sha256": "1e9e04fc97809233ab3cf3bd00f5420df45c0ca1608f2fa9605885012bc352ff"
+    },
+    "model-integration-plan.csv": {
+      "bytes": 2702,
+      "sha256": "3a18ac6692f60bffc62a3abe0d5554cc1d0054c134751f30e248d30c4cae34a3"
+    },
+    "preferred-assets.csv": {
+      "bytes": 13783,
+      "sha256": "3648c11a7e02f61659f103dcfd9e926e0ca54afbc9f9c2002332bd06e6ce8e95"
+    },
+    "previews/USC-COL-001.jpg": {
+      "bytes": 388762,
+      "sha256": "e5e746fc990646c4cd8ec72079efef9c6d06e091912ac499ffb2837ad4366d11"
+    },
+    "previews/USC-COL-002.jpg": {
+      "bytes": 174914,
+      "sha256": "b32b6035f3525b346ccbd13e0a0ab67813eb53ea44e88c02d9a29e41d70145a5"
+    },
+    "previews/USC-COL-003.jpg": {
+      "bytes": 183099,
+      "sha256": "249eed6c709ae5126a53c5594df1fda636912f059fbbef9202a8d569369bc797"
+    },
+    "previews/USC-COL-004.jpg": {
+      "bytes": 248006,
+      "sha256": "1f3984c6da7e348c9e348f9d439c97fd43f24f1b7f4193770b480d986144eb5e"
+    },
+    "previews/USC-COL-005.jpg": {
+      "bytes": 254996,
+      "sha256": "0f07a7f13795e673f2ca6974ecbfb076089858f857cb11f4019a9a3524ef7782"
+    },
+    "previews/USC-COL-006.jpg": {
+      "bytes": 96378,
+      "sha256": "f9c086faa044d9c101669afd0b07d53003fc000e6677f1f6afb730aed3855a9a"
+    },
+    "previews/USC-COL-007.jpg": {
+      "bytes": 284219,
+      "sha256": "832921fede1c43fb4a760a097418ff12145a4cc475913e4c96f39b4826ab5db2"
+    },
+    "previews/USC-COL-008.jpg": {
+      "bytes": 291557,
+      "sha256": "6d9a4614d5667046af20920451e9bd3d0f053740c11b23ef28cdca88f8feb026"
+    },
+    "previews/USC-COL-009.jpg": {
+      "bytes": 325572,
+      "sha256": "f9ec6694142bdd9195aa667e77628857ea8498b35cf7fc3830bde3656ccdb5be"
+    },
+    "previews/USC-COL-010.jpg": {
+      "bytes": 227892,
+      "sha256": "cbe5c8a8a46eed80e5938b35c558e0ebdfd72ac6ffedf47f23d9fe5c9f4b5f20"
+    },
+    "previews/USC-COL-011.jpg": {
+      "bytes": 232123,
+      "sha256": "5f6f09a7e2d8d95404773642c7b861a4ba9a6e1cda03a7197a7dca66016158b1"
+    },
+    "previews/USC-COL-012.jpg": {
+      "bytes": 280681,
+      "sha256": "49546c082afe58d2e9303422632481885f7b8e41ead27412ed53e221d842f7d9"
+    },
+    "previews/USC-COL-013.jpg": {
+      "bytes": 281479,
+      "sha256": "52d4e65d69cede7952192d4befe99eb92da142d8657eb0c74ae4b3a963a6c548"
+    },
+    "previews/USC-COL-014.jpg": {
+      "bytes": 204256,
+      "sha256": "46df23bb0586eb16c9b9d78a275b441cfeae42baf71391165a7e979093845035"
+    },
+    "previews/USC-COL-015.jpg": {
+      "bytes": 124524,
+      "sha256": "a5c1de74a0c82653d09d8cc0afff6cd2dba711d202bd72e263918c65744143d6"
+    },
+    "previews/USC-COL-016.jpg": {
+      "bytes": 270497,
+      "sha256": "6e211c3ddd7468de2d9cdeea87ff320218c648c10d45b932da8326476b08a4e0"
+    },
+    "previews/USC-COL-017.jpg": {
+      "bytes": 220843,
+      "sha256": "a374cf6a3d84624298e0eca3040fb228229b8c3f5361aa3702dac4ee8a8daa14"
+    },
+    "previews/USC-COL-018.jpg": {
+      "bytes": 140934,
+      "sha256": "bf2b6fc836ed13e7b8be3e67fa00fc7db2fad94906870aee829606d5587b70e8"
+    },
+    "previews/USC-COL-019.jpg": {
+      "bytes": 268287,
+      "sha256": "d6310490e6f034c4c04f39246e6dc18c890d7ee327f577359e7a362f3bfb21b1"
+    },
+    "previews/USC-COL-020.jpg": {
+      "bytes": 234186,
+      "sha256": "361db6f436b8f929eea7da31e173f0b9717bfc9eb8c1125ea8ab8272ae30624e"
+    },
+    "previews/USC-COL-021.jpg": {
+      "bytes": 404818,
+      "sha256": "f07f8bc7ccbf194412ab33af7000c5e05c20aeb715faef6b2beaf4fb294b95fe"
+    },
+    "previews/USC-COL-022.jpg": {
+      "bytes": 198878,
+      "sha256": "67c60a4c031892d1dafaa8a1ab31cbe14e5b395353ff540a32a6f39e5f900ab5"
+    },
+    "previews/USC-COL-023.jpg": {
+      "bytes": 173941,
+      "sha256": "1365c680ff9ccef7ce1f3d384301f1c4848f3c4c391b7942db212d031d090492"
+    },
+    "previews/USC-COL-024.jpg": {
+      "bytes": 172748,
+      "sha256": "5c34c40133da682fdf77f36b7185ea87616561bd1646582f340ef2cb975b4279"
+    },
+    "previews/USC-COL-025.jpg": {
+      "bytes": 166416,
+      "sha256": "053167a6779105b43d3520d66096eebc4446669a2fbd65cabe816c4a0821360c"
+    },
+    "previews/USC-COL-026.jpg": {
+      "bytes": 182773,
+      "sha256": "180be984972a2ecb32f89ef22daeb7bb6b25c3b6d7733569d73a14cfd0f978bd"
+    },
+    "previews/USC-COL-027.jpg": {
+      "bytes": 169264,
+      "sha256": "09af0b73c240554bfd3449962def2a241e5d3bc4ab418536275d33ca462127da"
+    },
+    "previews/USC-COL-028.jpg": {
+      "bytes": 307751,
+      "sha256": "da2e91d50b45f519012ce45e630beb03bde4612cc3c144eaf572274a1f72977e"
+    },
+    "previews/USC-COL-029.jpg": {
+      "bytes": 349353,
+      "sha256": "71379c603af4f65a944c9667b93e3539012ac5d8ba7a4e23ad1b279da4e7bbe0"
+    },
+    "previews/USC-COL-030.jpg": {
+      "bytes": 401605,
+      "sha256": "65dcfbbd587563748acd5943383f718f4e2824fc273b7fb98d5d9b2784ede0d9"
+    },
+    "previews/USC-COL-031.jpg": {
+      "bytes": 402451,
+      "sha256": "dc130820afaecaa5c4612ad29013f7282d4a47e78ca47f22659fb5f8bdcfc3ee"
+    },
+    "previews/USC-COL-032.jpg": {
+      "bytes": 380174,
+      "sha256": "d523a53888617cf33b30e172a1ea0dd7d824c70f4118c2166e48eb744975096e"
+    },
+    "scripts/fetch_images.py": {
+      "bytes": 1630,
+      "sha256": "b3ee19f1a8ead8fafc0077dd8ce2392caef337f03b21abaa6b3f0dd9ea923a8b"
+    },
+    "scripts/verify_dataset.py": {
+      "bytes": 1767,
+      "sha256": "c1cb020d4e84c6e002bce44f85fc2b3329dd69f8179ccd7cf5d46da37d1aa9bc"
+    },
+    "source-evidence/NOTICE.txt": {
+      "bytes": 756,
+      "sha256": "ca007f801328c77c8df0e35cf6842be8f09d03b81205e1569dcbe386c64d958c"
+    },
+    "source-evidence/USC-COL-001.json": {
+      "bytes": 5499,
+      "sha256": "7df9a0c6de5c08384939c249a4075da70470ba8acf95846b6ae9a4a6fe0e238a"
+    },
+    "source-evidence/USC-COL-002.json": {
+      "bytes": 5483,
+      "sha256": "9e2c88be8db32c28a70de9bc9239021bf49fdbe7242fdba2f52b6fd1ab645da5"
+    },
+    "source-evidence/USC-COL-003.json": {
+      "bytes": 5776,
+      "sha256": "f018592e9853da2a3b6932cd6b87f4409566db122ead53715b2ea1e45a331c75"
+    },
+    "source-evidence/USC-COL-004.json": {
+      "bytes": 6031,
+      "sha256": "e7435dc76e142ccfe42a9d6c29cdb603adefe663d5848cf0854b9b6e08ba804e"
+    },
+    "source-evidence/USC-COL-005.json": {
+      "bytes": 5827,
+      "sha256": "c2eb5193e130479276a52a67aa46f76b9bc44aa976db2b5950a4caaba4b36ce0"
+    },
+    "source-evidence/USC-COL-006.json": {
+      "bytes": 5955,
+      "sha256": "34734bcde053c64ff71199b675adcf6688e47553db2f98f3dffd0164fa720ce6"
+    },
+    "source-evidence/USC-COL-007.json": {
+      "bytes": 6146,
+      "sha256": "2d2d41a250e8288883312e4d1faaac858c9ff9cc72d72a86b36322e5a1f42c1e"
+    },
+    "source-evidence/USC-COL-008.json": {
+      "bytes": 5994,
+      "sha256": "017810afcf5793926c06fe82ed6c987058a98e792f4e549b84bd704ee5b585b8"
+    },
+    "source-evidence/USC-COL-009.json": {
+      "bytes": 6053,
+      "sha256": "53cd0d9b3fecd46fd38e19a71915e47f2be0343445e4bfb02685bdd28a661957"
+    },
+    "source-evidence/USC-COL-010.json": {
+      "bytes": 6011,
+      "sha256": "80984846c98fe9d0a5e059bf5becdb169892f85c5cb9b605fe80e70f61b91dbb"
+    },
+    "source-evidence/USC-COL-011.json": {
+      "bytes": 6111,
+      "sha256": "15a50608cb01b42c2e7fab419adf141a54a9ecc2e7658869267019834c6ffd17"
+    },
+    "source-evidence/USC-COL-012.json": {
+      "bytes": 6115,
+      "sha256": "bd7a70ac7467c80d20214e464faea7f428f76498185c8269e4ce21cb47cba953"
+    },
+    "source-evidence/USC-COL-013.json": {
+      "bytes": 5980,
+      "sha256": "19b1c01226b7abda75201679e7d5303160f5b8248596a1779cc5d4de3c8a5834"
+    },
+    "source-evidence/USC-COL-014.json": {
+      "bytes": 6116,
+      "sha256": "21466632746fbd498b44562694cbf801c1414420614e8173e0e3ca49515099e1"
+    },
+    "source-evidence/USC-COL-015.json": {
+      "bytes": 6098,
+      "sha256": "bf6e19b70dd55c145fa65a5e9531f9fcf6d0250f692b0d297e852b1db9656ea3"
+    },
+    "source-evidence/USC-COL-016.json": {
+      "bytes": 6183,
+      "sha256": "6e951422ea3983b5a73f63b7c3163e247b40b97a25252d073e70d6f5852d78c4"
+    },
+    "source-evidence/USC-COL-017.json": {
+      "bytes": 5146,
+      "sha256": "a1c883ecf433be95d28e805548bddafd3ce57ae8ff5ed20c3c87188a1b586667"
+    },
+    "source-evidence/USC-COL-018.json": {
+      "bytes": 6479,
+      "sha256": "b03aa56bbd3d4fd334f03844573ada72ddb9592e05b84e315726e743e668ca7a"
+    },
+    "source-evidence/USC-COL-019.json": {
+      "bytes": 6289,
+      "sha256": "f43adabbb52ece1fb723f56766cb5b25b4e2599ff2bc711d41f5759c75c85713"
+    },
+    "source-evidence/USC-COL-020.json": {
+      "bytes": 6269,
+      "sha256": "8e9a4164c050432a86b53b420b05d760a3765fd833ee694b9713ee2e6d2613e4"
+    },
+    "source-evidence/USC-COL-021.json": {
+      "bytes": 6255,
+      "sha256": "301591944b16190b5575c6435cc2860223a30b6902865c3f20b046896c2c75c6"
+    },
+    "source-evidence/USC-COL-022.json": {
+      "bytes": 6239,
+      "sha256": "612f1f26699f9ec97cb9043f8b3410cdc6145a33dc80e8d679e8c2649e29fa64"
+    },
+    "source-evidence/USC-COL-023.json": {
+      "bytes": 6253,
+      "sha256": "c6ae566c40630a877ae0b9d3dada512a009df6891d7241b687656b851b6fdb94"
+    },
+    "source-evidence/USC-COL-024.json": {
+      "bytes": 6277,
+      "sha256": "efb5aac9f0120389d779f88f8df550269cd6ed4b3b72ec8e5a47fa6f409541e2"
+    },
+    "source-evidence/USC-COL-025.json": {
+      "bytes": 6308,
+      "sha256": "7807404ff7a615f1f8d9af1bae0496ea58b6601437902219b8bc1dcb276544d9"
+    },
+    "source-evidence/USC-COL-026.json": {
+      "bytes": 6410,
+      "sha256": "ce0560d2457458eb1bd3e4effb1fdceb7315a840a54c22ab5a8a3ff172ee9810"
+    },
+    "source-evidence/USC-COL-027.json": {
+      "bytes": 6271,
+      "sha256": "f463fae5beba85c69b8c7b2a02d3cdd2346116b805a9e900a1876d08680e5048"
+    },
+    "source-evidence/USC-COL-028.json": {
+      "bytes": 6851,
+      "sha256": "7dd1c34d45726962cb057b8c43e30044d77d5be1e173892097a2f7dd6a5ae7bb"
+    },
+    "source-evidence/USC-COL-029.json": {
+      "bytes": 5247,
+      "sha256": "26e84edc0ef313d1680b631f3c78e98999eb5873f2bcd7ecf0513fa29c4f600c"
+    },
+    "source-evidence/USC-COL-030.json": {
+      "bytes": 6280,
+      "sha256": "b06e30e2e2d8c43687d7f0fda44ef0771be022949cb7ede8ffd8d49cd5c77bc5"
+    },
+    "source-evidence/USC-COL-031.json": {
+      "bytes": 6260,
+      "sha256": "da01d413d530352942cd2a6eaeddddbbe8d3955f5fa1b371b9a9e4ff9592e553"
+    },
+    "source-evidence/USC-COL-032.json": {
+      "bytes": 5327,
+      "sha256": "89b412f1eec1c9602928acc4a40b58bd7e246d95e093f3e1cff8647e92ef5f12"
+    },
+    "source-evidence/license-template-evidence.json": {
+      "bytes": 2989,
+      "sha256": "dbb4b2c6d1af7622c148362a5ac4939d7e29bb321feec970ecdc43669d53dc09"
+    }
+  }
+}

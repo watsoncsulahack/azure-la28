@@ -4,32 +4,39 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#15232c">
-  <title>Coliseum — Explorer 0.2</title>
-  <meta name="description" content="Explore the Coliseum with touch joystick navigation and an overhead map.">
+  <title>Coliseum — Explorer 0.4.2</title>
+  <meta name="description" content="Compare hybrid, LiDAR and reference Coliseum geometry in perspective 3D orbit, first-person and overhead views.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2315232c'/%3E%3Cellipse cx='32' cy='32' rx='23' ry='16' fill='none' stroke='%23e5b763' stroke-width='5'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="./style.css?v=0.2.0">
+  <link rel="stylesheet" href="./style.css?v=0.4.2">
   <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
 </head>
 <body>
-<main id="app" data-mode="first">
-  <div id="viewport" tabindex="0" aria-label="Coliseum explorer. Use the movement joystick and swipe to look. In overhead map, drag to pan and pinch to zoom."></div>
+<main id="app" data-mode="orbit">
+  <div id="viewport" tabindex="0" aria-label="Coliseum explorer. In 3D orbit, drag to rotate and pinch or wheel to zoom. First-person uses the joystick and swipe look. The overhead map supports pan and zoom."></div>
   <header class="topbar">
     <a class="brand" href="./" aria-label="Coliseum home"><span class="brand-mark">C</span><span>COLISEUM<small>LOS ANGELES MEMORIAL</small></span></a>
-    <span class="version">MVP 0.2</span>
+    <span class="version">MVP 0.4.2</span>
     <button id="help-open" class="round-button" aria-label="Help and model information">?</button>
   </header>
   <nav class="mode-tabs" aria-label="View perspective">
-    <button data-mode="first" aria-pressed="true">First-person</button>
-    <button data-mode="map" aria-pressed="false" aria-label="Third-person: overhead orthographic map">Overhead map</button>
+    <button data-mode="orbit" aria-pressed="true" aria-label="Third-person 3D orbit around stadium">3D orbit</button>
+    <button data-mode="first" aria-pressed="false">First-person</button>
+    <button data-mode="map" aria-pressed="false" aria-label="Overhead orthographic map">Overhead map</button>
   </nav>
+  <div class="geometry-control"><label for="geometry-select">Geometry</label><select id="geometry-select"><option value="hybrid">Architectural hybrid</option><option value="native">LiDAR surfaces</option><option value="reference">Reference reconstruction</option></select><label class="evidence-setting"><input type="checkbox" id="evidence-toggle"> Evidence colors</label><span id="geometry-status" role="status">Loading source surfaces…</span></div>
+  <div id="evidence-legend" hidden><span class="legend-fit">Scan-fitted surface</span><span class="legend-observed">Observed ground</span><span class="legend-inferred">Reference / inferred detail</span></div>
   <div class="location-caption"><span id="location-name">On the field</span><span id="location-detail">Explore the Coliseum</span></div>
-  <div class="compass" aria-label="North"><span>N</span><div id="compass-needle"></div></div>
+  <div class="compass" aria-label="Provisional local north"><span>N*</span><div id="compass-needle"></div></div>
   <div id="map-hotspots" aria-label="Jump to a place"></div>
   <div id="position-pin" hidden aria-label="Your exploration position"><span></span></div>
   <div id="selected-pin" hidden aria-hidden="true"></div>
   <div id="map-entry" hidden><button id="explore-point">Explore here</button><button id="cancel-point" aria-label="Cancel selected point">×</button></div>
   <div class="quick-actions" aria-label="Exploration controls">
     <button id="places-open">Places</button>
+    <button id="entrance-view">Entrance</button>
+    <button id="terrace-view">Stairs</button>
+    <button id="compare-open">Compare</button>
+    <button id="gis-button" aria-pressed="true" title="Toggle provisional GIS evidence">GIS ON</button>
     <button id="speed-button" aria-label="Movement speed. Switch to fast." aria-pressed="false"><span id="speed-label">Explore</span><small>Speed</small></button>
     <div id="map-zoom" hidden><button id="zoom-in" aria-label="Zoom in">+</button><button id="zoom-out" aria-label="Zoom out">−</button></div>
     <button id="grounds-view" hidden>Grounds</button>
@@ -41,6 +48,7 @@
       <div class="joystick-ring"></div><div id="joystick-thumb"></div>
     </div>
   </div>
+  <div id="orbit-hint" hidden>Drag to rotate · Pinch or wheel to zoom · Two fingers to pan</div>
   <div id="look-hint"><span class="swipe-mark" aria-hidden="true"></span>Swipe to look</div>
   <div id="map-hint" hidden>Drag to pan · Pinch to zoom · Tap a place</div>
   <div id="desktop-hint">WASD to move · Drag to look · Shift for fast</div>
@@ -61,15 +69,48 @@
     <details class="tower-places"><summary>South tower terraces</summary><div id="tower-destinations" class="destinations"></div></details>
   </dialog>
   <dialog id="help-dialog" class="sheet">
-    <div class="dialog-heading"><div><span class="eyebrow">COLISEUM · MVP 0.2</span><h2>Find your way around.</h2></div><button data-close="help-dialog" class="round-button" aria-label="Close information">×</button></div>
+    <div class="dialog-heading"><div><span class="eyebrow">COLISEUM · MVP 0.4.2</span><h2>Find your way around.</h2></div><button data-close="help-dialog" class="round-button" aria-label="Close information">×</button></div>
+    <p><strong>Entrance and Stairs:</strong> use these buttons to inspect the exterior lettering and Olympic rings, gates and flags, or the pale terraces and red central stair. Dimensions are photo-guided estimates; flag graphics are schematic.</p>
+    <p><strong>3D orbit:</strong> rotate around the stadium by dragging with one finger or the left mouse button. Pinch or use the mouse wheel to zoom; use two fingers or the right mouse button to pan. Reset restores the stadium view.</p>
+    <p><strong>Architectural hybrid:</strong> uniform concrete terraces support upright, field-facing seats. The field follows a fitted plane, and the surroundings use observed LiDAR ground. The original scan envelope remains available through LiDAR surfaces and the archived fit study. Evidence colors distinguish fitted surfaces from inferred architecture.</p>
     <p><strong>First-person:</strong> move with your left thumb on the joystick. Swipe anywhere on the scene with your right thumb to look around. Choose Fast to cover more ground. Desktop also supports WASD and Shift.</p>
-    <p><strong>Overhead map:</strong> drag to pan and pinch to zoom. Tap a named place to jump there, or tap a walking surface and choose Explore here. The map is orthographic and north-up.</p>
-    <p>Use Places to jump between the field, stands, peristyle, grounds and tower terraces. Modeled stair connections link the east field and plaza, and exterior grounds with the upper rim.</p>
-    <details class="model-notes"><summary>About this model</summary><p>The model uses published dimensions and estimated details. New exterior paths, aisle steps and stair locations are schematic. Tower floor heights are estimates. These are exploration previews; physical routes and 0.30 m accuracy remain unverified. Temporary LA28 installations and detailed interiors are outside this version.</p></details>
-    <div class="dialog-links"><button id="export-model">Download GLB</button><a href="./coliseum-mvp-source.zip?v=0.2.0" download>Source package</a><a href="./data/venue.json?v=0.2.0" download>Model inputs</a><a href="./data/manifest.json?v=0.2.0" download>Evidence manifest</a><a href="./data/validation.json?v=0.2.0" download>Validation report</a></div>
-    <div class="settings"><label><input type="checkbox" id="seats-toggle" checked> Show seating</label><label><input type="checkbox" id="labels-toggle" checked> Show map places</label></div>
+    <p><strong>Overhead map:</strong> drag to pan and pinch to zoom. Tap a named place to jump there, or tap a walking surface and choose Explore here. The map is orthographic, oriented to the provisional local frame.</p>
+    <p><strong>LiDAR surfaces:</strong> this comparison view uses the USGS 2023–2024 survey. The 1 m surface shows visible field, bowl, roof and terrain observations. Holes mark missing or discontinuous support. Colors identify approximate analysis zones.</p>
+    <p>First-person follows supported surfaces for inspection. Seats, fixtures and vegetation may affect the scan. It does not establish walking surfaces or accessible routes. Tower interiors are unavailable in this view.</p>
+    <p><strong>Reference reconstruction:</strong> switch Geometry to inspect the earlier architectural model, estimated seats, stairs and tower levels. Its published dimension controls remain unchanged.</p>
+    <details class="model-notes" open><summary>How the 3D stadium is assembled</summary>
+      <p>The scene contains eight component groups, all positioned in metres. Shared parameters set the overall size; each group contains smaller reusable shapes.</p>
+      <ol class="architecture-list">
+        <li><strong>Ground and exterior:</strong> observed terrain triangles, an elliptical exterior shell, perimeter piers and simplified trees.</li>
+        <li><strong>Field:</strong> a rectangular 120 × 53⅓ yard football surface over the wider field envelope, with two 10-yard end zones, five-yard lines, one-yard ticks, college hashes, yard numbers and goalposts.</li>
+        <li><strong>Concrete bowl:</strong> 80 nested elliptical terrace bands. Each has a level tread and vertical riser; the next row rises by about 0.44 m. Rows stop at the east opening and the south tower.</li>
+        <li><strong>Seats:</strong> repeated upright backrests and horizontal pans, placed on the terraces with their fronts pointing inward. Instancing reuses one shape for every back and one for every pan.</li>
+        <li><strong>Circulation:</strong> aisles, stairs, an apron, promenade and peristyle terrace are separate surfaces.</li>
+        <li><strong>South tower:</strong> seven floor slabs, side cores, rear wall, glazing, balconies, mullions and a roof.</li>
+        <li><strong>Historic entrance:</strong> 15 open arches, a central pylon and cauldron; nested assemblies contain terrace banks, stair flights and handrails, landings, gates, flagpoles, raised entrance lettering and five Olympic rings.</li>
+        <li><strong>Displays:</strong> a screen face, frame and support posts.</li>
+      </ol>
+      <p>The ground supports the scene; the stepped bowl supports the seats; circulation connects the levels. The tower and peristyle are independent assemblies alongside the bowl. This is a visual reconstruction: foundations, reinforcement, beams and structural connections are not modeled. Row count and seat locations remain estimates.</p>
+    </details>
+    <details class="model-notes"><summary>Evidence and limitations</summary><p>Alignment to the reference model remains provisional. The map uses the candidate frame, not a surveyed true-north alignment. Hidden floors, vertical walls and underpasses are incomplete. The historical GIS overlay contains 10 road centerlines, 20 ramp records and a 2008 bounds rectangle; it does not describe current pedestrian routes. The 0.30 m physical target remains unvalidated.</p></details>
+    <div class="dialog-links"><button id="export-model">Download hybrid GLB (0.4.2)</button><a href="./data/geospatial-evidence.json?v=0.4.2" download>GIS evidence JSON</a><a href="./coliseum-mvp-source.zip?v=0.4.2" download>Download source (0.4.2)</a><a href="./data/venue.json?v=0.4.2" download>Model inputs</a><a href="./data/manifest.json?v=0.4.2" download>Evidence manifest</a><a href="./data/native-surface.json" download>LiDAR source and coverage</a><a href="./data/validation.json?v=0.4.2" download>Validation report</a></div>
+    <div class="settings"><label><input type="checkbox" id="scan-toggle"> Show sampled scan points</label><label><input type="checkbox" id="seats-toggle" checked> Show estimated seating</label><label><input type="checkbox" id="labels-toggle" checked> Show map places</label><label><input type="checkbox" id="gis-toggle" checked> GIS observations (provisional)</label></div>
+  </dialog>
+  <dialog id="compare-dialog" class="sheet">
+    <div class="dialog-heading"><div><span class="eyebrow">ORIGINAL SCAN FIT STUDY</span><h2>Compare the geometry</h2></div><button data-close="compare-dialog" class="round-button" aria-label="Close comparison">×</button></div>
+    <p>Switch Geometry to compare current representations from the same camera position. The measurements and plots below are archived results for the original 0.4.0 scan-deformed bowl. They do not measure the uniform architectural rows introduced in viewer 0.4.1.</p>
+    <p id="comparison-samples"></p>
+    <h3>Bowl: withheld angular sections</h3>
+    <table class="comparison-table"><thead><tr><th>Model</th><th>Bowl RMSE</th><th>Support</th></tr></thead><tbody id="comparison-rows"></tbody></table>
+    <h3>Bowl: withheld individual returns</h3>
+    <p>Individual-return tests outside the spatial buffers show how closely each model follows observations where training data remain nearby. Errors use supported returns; coverage is shown separately. The hybrid’s inferred boundary transitions retain reference geometry and increase residuals in this test.</p>
+    <table class="comparison-table"><thead><tr><th>Model</th><th>Bowl RMSE</th><th>Support</th></tr></thead><tbody id="comparison-record-rows"></tbody></table>
+    <a href="./data/hybrid-profiles.png" target="_blank" rel="noopener"><img class="profile-comparison" src="./data/hybrid-profiles.png" alt="Three withheld bowl sections: fitted curves follow LiDAR returns more closely than the uniform reference profile."></a>
+    <p>These are vertical differences against withheld returns from the same survey. Missing LiDAR support is reported separately. This is not an independent physical-accuracy or accessible-route test.</p>
+    <p>The archived hybrid fit uses vertical profiles in the north/west bowl. The current viewer uses level concrete rows instead of those deformed bands. Alignment, individual rows, hidden floors and circulation remain provisional or estimated.</p>
+    <div class="dialog-links"><a href="./data/hybrid-comparison.json" download>Full comparison report</a><a href="./data/hybrid-fit.json" download>Fit and provenance</a></div>
   </dialog>
 </main>
-<script type="module" src="./app.js?v=0.2.0"></script>
+<script type="module" src="./app.js?v=0.4.2"></script>
 </body>
 </html>

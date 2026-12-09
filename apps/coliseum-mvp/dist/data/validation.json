@@ -1,165 +1,58 @@
 {
-  "revision": "0.2.0",
-  "generatorVersion": "0.2.0",
-  "units": "meters",
-  "targetPhysicalToleranceM": 0.3,
-  "scope": "Generated geometry checked against chosen published controls. These are source-consistency checks, not independent measurements of the venue.",
-  "physicalAccuracy": "UNVERIFIED: the full model is not certified within 0.30 m of the physical venue.",
+  "revision": "0.4.0",
+  "generatorVersion": "0.4.2",
+  "representation": "experimental-hybrid",
+  "scope": "Uniform reference concrete terraces and estimated seating; scan-fitted field plane and native exterior ground",
   "physicalAcceptance": {
     "status": "NOT_VALIDATED",
     "targetStatus": "provisional engineering target",
     "requirementId": "SR-3D-10",
-    "featureTolerancesApproved": false,
-    "note": "Implementation tolerances below test generator arithmetic, not physical positional accuracy."
+    "featureTolerancesApproved": false
   },
-  "notValidatedChecks": [
-    {
-      "id": "historic-provisional-envelope-length",
-      "measurementId": "M158",
-      "actual": 297.703369140625,
-      "expected": 316.3824,
-      "status": "BOUNDARY_UNRESOLVED",
-      "reason": "Partial bowl group excludes the east opening; historic approximate overall ellipse endpoints are not equivalent. No pass/fail tolerance assigned."
-    },
-    {
-      "id": "field-varying-width",
-      "measurementId": "M019",
-      "status": "BOUNDARY_UNRESOLVED",
-      "reason": "Guide minimum 222 ft has no established station or corresponding modeled boundary."
-    }
-  ],
-  "checks": [
-    {
-      "id": "field-envelope-length",
-      "measurementId": "M017",
-      "actual": 170.68800354003906,
-      "expected": 170.688,
-      "error": 0.000003540039074323431,
-      "implementationTolerance": 0.005,
-      "pass": true
-    },
-    {
-      "id": "field-envelope-max-width",
-      "measurementId": "M018",
-      "actual": 76.19999694824219,
-      "expected": 76.2,
-      "error": 0.000003051757815342171,
-      "implementationTolerance": 0.005,
-      "pass": true
-    },
-    {
-      "id": "football-length",
-      "measurementId": "M020",
-      "actual": 109.72799682617188,
-      "expected": 109.728,
-      "error": 0.000003173828119429345,
-      "implementationTolerance": 0.005,
-      "pass": true
-    },
-    {
-      "id": "football-width",
-      "measurementId": "M021",
-      "actual": 48.768001556396484,
-      "expected": 48.768,
-      "error": 0.000001556396483692879,
-      "implementationTolerance": 0.005,
-      "pass": true
-    },
-    {
-      "id": "field-to-street",
-      "measurementId": "M011",
-      "actual": 12.4206,
-      "expected": 12.4206,
-      "error": 0,
-      "implementationTolerance": 0.005,
-      "pass": true
-    },
-    {
-      "id": "field-to-last-row",
-      "measurementId": "M012",
-      "actual": 35.25519943237305,
-      "expected": 35.2552,
-      "error": 5.676269552168378e-7,
-      "implementationTolerance": 0.005,
-      "pass": true
-    },
-    {
-      "id": "street-to-last-row",
-      "measurementId": "M013",
-      "actual": 22.834599432373047,
-      "expected": 22.8346,
-      "error": 5.676269516641241e-7,
-      "implementationTolerance": 0.005,
-      "pass": true
-    },
-    {
-      "id": "tower-above-street",
-      "measurementId": "M014",
-      "actual": 33.32480000596047,
-      "expected": 33.3248,
-      "error": 5.960465898624534e-9,
-      "implementationTolerance": 0.005,
-      "pass": true
-    },
-    {
-      "id": "cauldron-above-street",
-      "measurementId": "M015",
-      "actual": 37.6428,
-      "expected": 37.6428,
-      "error": 0,
-      "implementationTolerance": 0.005,
-      "pass": true
-    },
-    {
-      "id": "peristyle-arch-count",
-      "measurementId": "M016",
-      "actual": 15,
-      "expected": 15,
-      "error": 0,
-      "implementationTolerance": 0,
-      "pass": true
-    },
-    {
-      "id": "west-screen-width",
-      "measurementId": "M072",
-      "actual": 45.796199798583984,
-      "expected": 45.7962,
-      "error": 2.0141601453360636e-7,
-      "implementationTolerance": 0.005,
-      "pass": true
-    },
-    {
-      "id": "west-screen-height",
-      "measurementId": "M073",
-      "actual": 12.166600227355957,
-      "expected": 12.1666,
-      "error": 2.2735595628375904e-7,
-      "implementationTolerance": 0.005,
-      "pass": true
-    }
-  ],
+  "independentPhysicalChecks": 0,
+  "targetPhysicalToleranceM": 0.3,
+  "changes": {
+    "fittedMeshes": 0,
+    "regularizedMeshes": 81,
+    "movedSeatParts": 0,
+    "observedGroundTriangles": 175460,
+    "omittedReferenceConnectors": [
+      "park-ground",
+      "north-context-drive",
+      "south-context-drive",
+      "east-context-drive",
+      "west-context-drive",
+      "outer-grounds-loop",
+      "east-approach-plaza",
+      "north-approach-path",
+      "south-approach-path",
+      "west-approach-path",
+      "exterior-stairs-2",
+      "exterior-stairs-3"
+    ]
+  },
   "componentBounds": {
     "context": {
       "min": [
-        -420,
-        11.620599746704102,
-        -335
+        -270,
+        3.450000047683716,
+        -230
       ],
       "max": [
-        420,
+        270,
         34.15520095825195,
-        335
+        230
       ]
     },
     "field": {
       "min": [
         -85.34400177001953,
-        -0.25,
+        -0.28855249285697937,
         -38.099998474121094
       ],
       "max": [
         85.34400177001953,
-        8.55,
+        8.546128082275391,
         38.099998474121094
       ]
     },
@@ -177,26 +70,26 @@
     },
     "seats": {
       "min": [
-        -154.42271919029426,
-        0.510689988732338,
-        -108.69775892130544
+        -154.14605302389282,
+        0.4431900084018707,
+        -108.42103910938313
       ],
       "max": [
-        136.9594706134934,
-        35.805200800299644,
-        91.4724242105943
+        134.9450246237256,
+        36.187646245743046,
+        91.22039526741541
       ]
     },
     "circulation": {
       "min": [
-        -245,
-        -0.2199999988079071,
-        -200.5
+        -171.19119262695312,
+        -0.2585524916648865,
+        -125.47119903564453
       ],
       "max": [
-        226.5,
+        171.19119262695312,
         35.270198822021484,
-        200.5
+        149.47120666503906
       ]
     },
     "tower": {
@@ -213,14 +106,14 @@
     },
     "peristyle": {
       "min": [
-        123.98794285714285,
-        12.4206,
-        -52.540000029972624
+        83.25,
+        -0.05000000074505806,
+        -56.65000009536743
       ],
       "max": [
-        137.40000009536743,
-        50.0634,
-        52.540000029972624
+        206,
+        50.06340001192093,
+        56.65000009536743
       ]
     },
     "displays": {
@@ -236,110 +129,710 @@
       ]
     }
   },
-  "estimatedGeometry": [
+  "registration": {
+    "horizontal": "Existing candidate frame held fixed; no accepted horizontal control or new ICP pose.",
+    "vertical": "Field plane fitted only to non-withheld central-field first returns. Original native NAVD88 datum is unchanged.",
+    "status": "PROVISIONAL",
+    "scale": 1,
+    "independentControls": 0
+  },
+  "checks": [
     {
-      "id": "A001",
-      "components": [
-        "bowl",
-        "seats"
-      ],
-      "description": "Historic approximate bowl envelope is used provisionally for the post-renovation bowl; not a current survey."
-    },
-    {
-      "id": "A002",
-      "components": [
-        "bowl",
-        "seats",
-        "circulation"
-      ],
-      "description": "Eighty visual row bands, uniform interpolated bowl profiles, aisle gaps, seat spacing and the inner seating boundary are estimates. Instance count is not stadium capacity."
-    },
-    {
-      "id": "A003",
-      "components": [
-        "field"
-      ],
-      "description": "An ellipse interpolates the stated maximum field extents. The smaller reported width has no known station and is retained as context, not forced into an invented plan."
-    },
-    {
-      "id": "A004",
-      "components": [
-        "tower"
-      ],
-      "description": "Tower footprint, façade, balcony depths and individual floor heights are estimates. Seven level identities come from the official layouts. Overall top uses the guide height with an ambiguous top endpoint."
-    },
-    {
-      "id": "A005",
-      "components": [
-        "peristyle"
-      ],
-      "description": "Arch count and cauldron reference height are source-reported; arch sizes, wall curvature, terrace, pedestal and cauldron form are estimates."
-    },
-    {
-      "id": "A006",
-      "components": [
-        "context",
-        "circulation"
-      ],
-      "description": "Surrounding street reference is modeled level. Landscape, circulation connections and structural shell are schematic; full under-stand interiors and surveyed walkways are absent."
-    },
-    {
-      "id": "A007",
-      "components": [
-        "displays"
-      ],
-      "description": "West display face dimensions are source-reported; screen position, frame and supports are estimates."
-    },
-    {
-      "id": "A008",
-      "components": [
-        "field"
-      ],
-      "description": "Football layout and decorative markings are simplified. No LA28 temporary athletics overlay is inferred."
-    },
-    {
-      "id": "A009",
-      "components": [
-        "circulation",
-        "context"
-      ],
-      "description": "MVP 0.2 adds schematic exterior approach paths, plazas, drives, bowl aisle treads and stair connections to improve exploration. Locations and stair details are unverified; these are not a real-world route inventory."
+      "id": "uniform-concrete-bowl-bands",
+      "actual": 81,
+      "expected": 81,
+      "pass": true
     }
   ],
-  "independentPhysicalChecks": 0,
+  "limitations": [
+    "No accepted absolute physical accuracy; SR-3D-10 remains NOT_VALIDATED.",
+    "Fits describe visible seat/fixture envelopes; they are not verified floor slabs, row positions, stairs or accessible routes.",
+    "Horizontal extent and boundary definitions are unchanged and unresolved.",
+    "Angular boundary blending and retained architectural details are engineering inferences.",
+    "This split measures same-survey generalization, not independent survey accuracy.",
+    "Concrete rows regularized in 0.4.1; original scan-fit comparison metrics do not describe these rows."
+  ],
   "geometryChecks": {
-    "finiteMeshes": true,
-    "uniqueComponentIds": true,
-    "sevenTowerLevels": true,
-    "openCentralArch": true,
-    "solidArchPier": true,
-    "fieldAndBowlSurfaces": true,
-    "triangles": 1277672,
-    "visualSeatInstances": 46338
+    "finiteGeometryAndNormals": true,
+    "sourceParametersUnchanged": true,
+    "fittedProfileCount": 17,
+    "movedSeatParts": 0,
+    "groundTriangles": 175460,
+    "totalVisualTriangles": 2046569,
+    "meshSamplerAgreementSamples": 63,
+    "evidenceTogglePreservesGeometry": true,
+    "unsupportedHolesAndVisibility": true
   },
   "navigationChecks": {
-    "axisMovement": true,
-    "diagonalMovement": true,
-    "solidObstacle": true,
-    "unsupportedEdge": true
+    "fieldMovement": true,
+    "actualDeformedTriangles": true,
+    "interpretation": "Exploration only; Inferred uniform terraces and reference floors are not verified walking surfaces."
   },
-  "browserVerification": "Touch input event handlers, navigation geometry and camera math tested in Node. Browser rendering and real phone gestures unverified: the managed browser tool is unavailable.",
-  "mobileNavigationChecks": {
-    "analogDeadZoneClampAndDiagonal": true,
-    "twoFingerMoveAndLook": true,
-    "releaseCancelAndReset": true,
-    "modeInputIsolation": true,
-    "fasterMovementAndNormalizedDiagonals": true,
-    "fieldPlazaGroundsRoundTrip": true,
-    "bowlRimExteriorStairsRoundTrip": true,
-    "fastCollisionSweeps": true,
-    "navigationMatchesRenderedSurfaces": true,
-    "orthographicNorthUpPortraitAndLandscape": true
+  "viewerVersion": "0.4.2",
+  "defaultRepresentation": "hybrid",
+  "referenceValidation": {
+    "revision": "0.4.0",
+    "generatorVersion": "0.4.2",
+    "units": "meters",
+    "targetPhysicalToleranceM": 0.3,
+    "scope": "Generated geometry checked against chosen published controls. These are source-consistency checks, not independent measurements of the venue.",
+    "physicalAccuracy": "UNVERIFIED: the full model is not certified within 0.30 m of the physical venue.",
+    "physicalAcceptance": {
+      "status": "NOT_VALIDATED",
+      "targetStatus": "provisional engineering target",
+      "requirementId": "SR-3D-10",
+      "featureTolerancesApproved": false,
+      "note": "Implementation tolerances below test generator arithmetic, not physical positional accuracy."
+    },
+    "notValidatedChecks": [
+      {
+        "id": "historic-provisional-envelope-length",
+        "measurementId": "M158",
+        "actual": 297.703369140625,
+        "expected": 316.3824,
+        "status": "BOUNDARY_UNRESOLVED",
+        "reason": "Partial bowl group excludes the east opening; historic approximate overall ellipse endpoints are not equivalent. No pass/fail tolerance assigned."
+      },
+      {
+        "id": "field-varying-width",
+        "measurementId": "M019",
+        "status": "BOUNDARY_UNRESOLVED",
+        "reason": "Guide minimum 222 ft has no established station or corresponding modeled boundary."
+      }
+    ],
+    "checks": [
+      {
+        "id": "field-envelope-length",
+        "measurementId": "M017",
+        "actual": 170.68800354003906,
+        "expected": 170.688,
+        "error": 0.000003540039074323431,
+        "implementationTolerance": 0.005,
+        "pass": true
+      },
+      {
+        "id": "field-envelope-max-width",
+        "measurementId": "M018",
+        "actual": 76.19999694824219,
+        "expected": 76.2,
+        "error": 0.000003051757815342171,
+        "implementationTolerance": 0.005,
+        "pass": true
+      },
+      {
+        "id": "football-length",
+        "measurementId": "M020",
+        "actual": 109.72799682617188,
+        "expected": 109.728,
+        "error": 0.000003173828119429345,
+        "implementationTolerance": 0.005,
+        "pass": true
+      },
+      {
+        "id": "football-width",
+        "measurementId": "M021",
+        "actual": 48.768001556396484,
+        "expected": 48.768,
+        "error": 0.000001556396483692879,
+        "implementationTolerance": 0.005,
+        "pass": true
+      },
+      {
+        "id": "field-to-street",
+        "measurementId": "M011",
+        "actual": 12.4206,
+        "expected": 12.4206,
+        "error": 0,
+        "implementationTolerance": 0.005,
+        "pass": true
+      },
+      {
+        "id": "field-to-last-row",
+        "measurementId": "M012",
+        "actual": 35.25519943237305,
+        "expected": 35.2552,
+        "error": 5.676269552168378e-7,
+        "implementationTolerance": 0.005,
+        "pass": true
+      },
+      {
+        "id": "street-to-last-row",
+        "measurementId": "M013",
+        "actual": 22.834599432373047,
+        "expected": 22.8346,
+        "error": 5.676269516641241e-7,
+        "implementationTolerance": 0.005,
+        "pass": true
+      },
+      {
+        "id": "tower-above-street",
+        "measurementId": "M014",
+        "actual": 33.32480000596047,
+        "expected": 33.3248,
+        "error": 5.960465898624534e-9,
+        "implementationTolerance": 0.005,
+        "pass": true
+      },
+      {
+        "id": "cauldron-above-street",
+        "measurementId": "M015",
+        "actual": 37.64280001192093,
+        "expected": 37.6428,
+        "error": 1.1920931797249068e-8,
+        "implementationTolerance": 0.005,
+        "pass": true
+      },
+      {
+        "id": "peristyle-arch-count",
+        "measurementId": "M016",
+        "actual": 15,
+        "expected": 15,
+        "error": 0,
+        "implementationTolerance": 0,
+        "pass": true
+      },
+      {
+        "id": "west-screen-width",
+        "measurementId": "M072",
+        "actual": 45.796199798583984,
+        "expected": 45.7962,
+        "error": 2.0141601453360636e-7,
+        "implementationTolerance": 0.005,
+        "pass": true
+      },
+      {
+        "id": "west-screen-height",
+        "measurementId": "M073",
+        "actual": 12.166600227355957,
+        "expected": 12.1666,
+        "error": 2.2735595628375904e-7,
+        "implementationTolerance": 0.005,
+        "pass": true
+      }
+    ],
+    "componentBounds": {
+      "context": {
+        "min": [
+          -420,
+          11.620599746704102,
+          -335
+        ],
+        "max": [
+          420,
+          34.15520095825195,
+          335
+        ]
+      },
+      "field": {
+        "min": [
+          -85.34400177001953,
+          -0.25,
+          -38.099998474121094
+        ],
+        "max": [
+          85.34400177001953,
+          8.55,
+          38.099998474121094
+        ]
+      },
+      "bowl": {
+        "min": [
+          -158.19119262695312,
+          -0.05000000074505806,
+          -112.47119903564453
+        ],
+        "max": [
+          139.51217651367188,
+          35.25519943237305,
+          112.47119903564453
+        ]
+      },
+      "seats": {
+        "min": [
+          -154.14605302389282,
+          0.4431900084018707,
+          -108.42103910938313
+        ],
+        "max": [
+          134.9450246237256,
+          36.187646245743046,
+          91.22039526741541
+        ]
+      },
+      "circulation": {
+        "min": [
+          -245,
+          -0.2199999988079071,
+          -200.5
+        ],
+        "max": [
+          226.5,
+          35.270198822021484,
+          200.5
+        ]
+      },
+      "tower": {
+        "min": [
+          -67,
+          11.970600005960465,
+          65.7
+        ],
+        "max": [
+          67,
+          45.74540000596047,
+          99.7
+        ]
+      },
+      "peristyle": {
+        "min": [
+          83.25,
+          -0.05000000074505806,
+          -56.65000009536743
+        ],
+        "max": [
+          206,
+          50.06340001192093,
+          56.65000009536743
+        ]
+      },
+      "displays": {
+        "min": [
+          -143.75,
+          6,
+          -23.398099899291992
+        ],
+        "max": [
+          -142.00999999642372,
+          35.58330011367798,
+          23.398099899291992
+        ]
+      }
+    },
+    "estimatedGeometry": [
+      {
+        "id": "A001",
+        "components": [
+          "bowl",
+          "seats"
+        ],
+        "description": "Historic approximate bowl envelope is used provisionally for the post-renovation bowl; not a current survey."
+      },
+      {
+        "id": "A002",
+        "components": [
+          "bowl",
+          "seats",
+          "circulation"
+        ],
+        "description": "Eighty visual row bands, uniform interpolated bowl profiles, aisle gaps, seat spacing and the inner seating boundary are estimates. Instance count is not stadium capacity."
+      },
+      {
+        "id": "A003",
+        "components": [
+          "field"
+        ],
+        "description": "An ellipse interpolates the stated maximum field extents. The smaller reported width has no known station and is retained as context, not forced into an invented plan."
+      },
+      {
+        "id": "A004",
+        "components": [
+          "tower"
+        ],
+        "description": "Tower footprint, façade, balcony depths and individual floor heights are estimates. Seven level identities come from the official layouts. Overall top uses the guide height with an ambiguous top endpoint."
+      },
+      {
+        "id": "A005",
+        "components": [
+          "peristyle"
+        ],
+        "description": "Arch count and cauldron reference height are source-reported; arch sizes, wall curvature, terrace, pedestal and cauldron form are estimates."
+      },
+      {
+        "id": "A006",
+        "components": [
+          "context",
+          "circulation"
+        ],
+        "description": "Surrounding street reference is modeled level. Landscape, circulation connections and structural shell are schematic; full under-stand interiors and surveyed walkways are absent."
+      },
+      {
+        "id": "A007",
+        "components": [
+          "displays"
+        ],
+        "description": "West display face dimensions are source-reported; screen position, frame and supports are estimates."
+      },
+      {
+        "id": "A008",
+        "components": [
+          "field"
+        ],
+        "description": "Football layout and decorative markings are simplified. No LA28 temporary athletics overlay is inferred."
+      },
+      {
+        "id": "A009",
+        "components": [
+          "circulation",
+          "context"
+        ],
+        "description": "MVP 0.2 adds schematic exterior approach paths, plazas, drives, bowl aisle treads and stair connections to improve exploration. Locations and stair details are unverified; these are not a real-world route inventory."
+      },
+      {
+        "id": "A010",
+        "components": [
+          "peristyle",
+          "circulation"
+        ],
+        "description": "Entrance 0.4.2 is manually proportioned from original photo references. Terraces, stair count, rails, gates, lettering, rings and flagpoles are estimated; no synthetic inpainting pixels are treated as evidence."
+      }
+    ],
+    "independentPhysicalChecks": 0,
+    "geometryChecks": {
+      "finiteMeshes": true,
+      "uniqueComponentIds": true,
+      "sevenTowerLevels": true,
+      "openCentralArch": true,
+      "solidArchPier": true,
+      "fieldAndBowlSurfaces": true,
+      "triangles": 1884012,
+      "visualSeatInstances": 45684
+    },
+    "navigationChecks": {
+      "axisMovement": true,
+      "diagonalMovement": true,
+      "solidObstacle": true,
+      "unsupportedEdge": true
+    },
+    "browserVerification": "Touch input controllers, navigation geometry and camera math tested in Node. See browser-validation.json for headless Chromium/CDP touch checks. Physical phones remain unverified.",
+    "mobileNavigationChecks": {
+      "analogDeadZoneClampAndDiagonal": true,
+      "twoFingerMoveAndLook": true,
+      "releaseCancelAndReset": true,
+      "modeInputIsolation": true,
+      "fasterMovementAndNormalizedDiagonals": true,
+      "fieldPlazaGroundsRoundTrip": true,
+      "bowlRimExteriorStairsRoundTrip": true,
+      "fastCollisionSweeps": true,
+      "navigationMatchesRenderedSurfaces": true,
+      "orthographicNorthUpPortraitAndLandscape": true
+    }
+  },
+  "nativeValidation": {
+    "revision": "0.4.0",
+    "generatorVersion": "0.3.0",
+    "representation": "native-visible-surface",
+    "units": "meters",
+    "scope": "Source-backed generalized visible surfaces. Native source coordinates preserved by a reversible display frame.",
+    "checks": [
+      {
+        "id": "rendered-observed-triangles",
+        "actual": 422060,
+        "expected": 422060,
+        "pass": true
+      }
+    ],
+    "componentBounds": {
+      "field": {
+        "min": [
+          -86,
+          -0.3799999952316284,
+          -41
+        ],
+        "max": [
+          90,
+          6.710000038146973,
+          41
+        ]
+      },
+      "bowl": {
+        "min": [
+          -164,
+          -0.3799999952316284,
+          -119
+        ],
+        "max": [
+          143,
+          41.68000030517578,
+          96
+        ]
+      },
+      "seats": null,
+      "circulation": null,
+      "tower": {
+        "min": [
+          -100,
+          8.079999923706055,
+          66
+        ],
+        "max": [
+          100,
+          48.36000061035156,
+          124
+        ]
+      },
+      "peristyle": {
+        "min": [
+          119,
+          8.699999809265137,
+          -63
+        ],
+        "max": [
+          177,
+          38.220001220703125,
+          63
+        ]
+      },
+      "context": {
+        "min": [
+          -270,
+          2.809999942779541,
+          -230
+        ],
+        "max": [
+          270,
+          49.72999954223633,
+          230
+        ]
+      },
+      "displays": {
+        "min": [
+          -169,
+          15.199999809265137,
+          -25
+        ],
+        "max": [
+          -143,
+          49.880001068115234,
+          25
+        ]
+      }
+    },
+    "sameSurveyDiagnostics": {
+      "scope": "Same-survey withheld-return vertical generalization diagnostics, not independent absolute accuracy.",
+      "split": "Every fifth native record withheld before filtering; remaining records train 1m-cell medians.",
+      "decodedNativeRecords": 29118711,
+      "eligibleFirstReturnsInWindow": 3553448,
+      "observedNodes": 244748,
+      "totalNodes": 249401,
+      "renderedTriangles": 422060,
+      "renderedProjectedAreaM2": 211030,
+      "windowAreaM2": 248400,
+      "projectedCoverageFraction": 0.8495571658615136,
+      "eligibleWithheldReturns": 708059,
+      "unsupportedWithheldReturns": 103125,
+      "unsupportedPolicy": "Excluded from residual statistics; never counted as passing.",
+      "residualConvention": "Predicted generalized surface height minus native return height, metres.",
+      "zones": {
+        "all": {
+          "count": 604934,
+          "signedMedianM": 0.0008700121141362871,
+          "medianAbsoluteM": 0.013754515388630928,
+          "rmseM": 1.7100797864032657,
+          "p95AbsoluteM": 0.7993505373670546,
+          "maxAbsoluteM": 43.892709573104575,
+          "eligibleReturns": 708059,
+          "coverageFraction": 0.8543553573925337
+        },
+        "fieldInterior": {
+          "count": 19751,
+          "signedMedianM": -4.462229197255141e-14,
+          "medianAbsoluteM": 0.006088734203191851,
+          "rmseM": 0.10521483477020448,
+          "p95AbsoluteM": 0.022381462028711052,
+          "maxAbsoluteM": 4.511883613878296,
+          "eligibleReturns": 20065,
+          "coverageFraction": 0.9843508597059556
+        },
+        "bowlAnalysisZone": {
+          "count": 122427,
+          "signedMedianM": 0.00258967288220191,
+          "medianAbsoluteM": 0.026904823725240945,
+          "rmseM": 1.1742248075669577,
+          "p95AbsoluteM": 0.1836300511283684,
+          "maxAbsoluteM": 24.298946843818783,
+          "eligibleReturns": 127818,
+          "coverageFraction": 0.95782284185326
+        }
+      }
+    },
+    "independentPhysicalChecks": 0,
+    "physicalAccuracy": "UNVERIFIED",
+    "physicalAcceptance": {
+      "status": "NOT_VALIDATED",
+      "targetStatus": "provisional engineering target",
+      "requirementId": "SR-3D-10",
+      "featureTolerancesApproved": false
+    },
+    "targetPhysicalToleranceM": 0.3,
+    "limitations": [
+      "2.5D visible surface includes seat/fixture/vegetation tops and roofs; vertical walls and multi-level interiors are incomplete.",
+      "Missing or discontinuous triangles remain holes; exterior ground and interior bowl preview masks do not certify traversability.",
+      "Published field/bowl boundary definitions remain unresolved; original reference dimensions are preserved.",
+      "Source density, 1m resampling and correlated held-out returns do not establish SR-3D-10 compliance.",
+      "County 2008 roof/courtyard and municipal inventory overlays are historical context, not current footprints or accessible routes."
+    ],
+    "referenceComparison": {
+      "scope": "Conditional provisional-frame shape diagnostic against actual reference navigation surfaces, on identical supported same-survey withheld records. No physical acceptance test.",
+      "eligibleReferenceReturns": 4842,
+      "comparedReturns": 4728,
+      "observedCoverageFraction": 0.976456009913259,
+      "referenceResidual": {
+        "count": 4728,
+        "signedMedianM": 5.707259847412111,
+        "medianAbsoluteM": 6.327260686645509,
+        "rmseM": 7.94448051531191,
+        "p95AbsoluteM": 16.984400305175782,
+        "maxAbsoluteM": 22.364401373291017
+      },
+      "observedResidual": {
+        "count": 4728,
+        "signedMedianM": 0.0038363075256344636,
+        "medianAbsoluteM": 0.034635801315307635,
+        "rmseM": 1.4545784759983595,
+        "p95AbsoluteM": 0.18410246372222971,
+        "maxAbsoluteM": 17.305992736816407
+      }
+    },
+    "geometryChecks": {
+      "finiteMeshes": true,
+      "meshes": 6,
+      "triangleCount": 422060,
+      "preservedSourceTranscriptions": 13,
+      "rawSourceChecksums": true,
+      "meshSamplerAgreementSamples": 182,
+      "previewSamplerAgreementSamples": 119,
+      "unsupportedGapsPreserved": true,
+      "heightCliffsOmitted": true,
+      "noSyntheticSeatsOrFloors": true,
+      "assetChecksums": true
+    },
+    "navigationChecks": {
+      "observedFieldMovement": true,
+      "maskRejectsUnsupportedSurfaces": true,
+      "sameRenderedTriangles": true,
+      "classification": "exploration preview only; no pedestrian or accessibility acceptance"
+    },
+    "referenceReport": "reference-validation.json",
+    "browserVerification": "Run scripts/check-browser.mjs against a local HTTP server; see browser-validation.json.",
+    "exportImportChecks": {
+      "native": {
+        "componentIdentity": true,
+        "meterScale": true,
+        "coordinateMetadata": true,
+        "triangles": 422060
+      },
+      "reference": {
+        "componentIdentity": true,
+        "meterScale": true,
+        "coordinateMetadata": false
+      },
+      "hybrid": {
+        "componentIdentity": true,
+        "meterScale": true,
+        "coordinateMetadata": true
+      }
+    }
+  },
+  "detailValidation": {
+    "viewerVersion": "0.4.2",
+    "rowsChecked": 160,
+    "seatsChecked": 91368,
+    "checks": {
+      "levelConcreteRows": true,
+      "constantRowRise": true,
+      "fieldFacingUprightSeats": true,
+      "horizontalSeatPans": true,
+      "consistentSeatMountHeight": true,
+      "fiveYardLines": true,
+      "oneYardSidelineTicks": true,
+      "collegeHashSpacing": true,
+      "yardNumerals": true
+    },
+    "browserRendering": "Unverified: required cua_repl browser tool unavailable in this session."
+  },
+  "entranceValidation": {
+    "viewerVersion": "0.4.2",
+    "sourceImageIds": [
+      "USC-COL-005",
+      "USC-COL-006",
+      "USC-COL-009",
+      "USC-COL-011",
+      "USC-COL-014"
+    ],
+    "geometrySamples": 640,
+    "results": {
+      "reference": {
+        "meshNavigationAgreement": true,
+        "constantRisers": true,
+        "connectedOpenCentralPassage": true,
+        "exteriorLettering": true,
+        "letteringClearsArch": true,
+        "fiveOlympicRings": true,
+        "noSeatsInStairs": true,
+        "syntheticPixelsExcluded": true
+      },
+      "hybrid": {
+        "meshNavigationAgreement": true,
+        "constantRisers": true,
+        "connectedOpenCentralPassage": true,
+        "exteriorLettering": true,
+        "letteringClearsArch": true,
+        "fiveOlympicRings": true,
+        "noSeatsInStairs": true,
+        "syntheticPixelsExcluded": true
+      }
+    },
+    "physicalAccuracy": "NOT_VALIDATED",
+    "browserRendering": "Not verified: required managed browser tool unavailable."
+  },
+  "orbitValidation": {
+    "revision": "0.4.0",
+    "scope": "Node tests of actual Three.js cameras and OrbitControls using synthetic DOM pointer/wheel events. Browser rendering/layout and physical devices not verified.",
+    "checks": {
+      "perspectiveFramingPortraitLandscapeAndDesktop": true,
+      "overheadMapRemainsOrthographic": true,
+      "mouseRotateWheelZoomAndPan": true,
+      "oneFingerRotateTwoFingerPinchPanAndRelease": true,
+      "disabledControlsDoNotMoveCamera": true,
+      "threeViewButtonsAndHybridChoicePresent": true
+    },
+    "passed": true
+  },
+  "browserVerification": {
+    "revision": "0.4.0",
+    "status": "NOT_RUN_IN_THIS_ENVIRONMENT",
+    "passed": null,
+    "reason": "Required managed cua_repl browser tool unavailable; browser rendering and layout not verified for 0.4.2.",
+    "verifiedInstead": [
+      "Actual Three.js camera projection and OrbitControls mouse/touch events tested in Node; see orbit-validation.json.",
+      "Hybrid mesh, navigation, source integrity, comparisons and export/import checked in Node/Python."
+    ],
+    "previousBrowserReport": "browser-validation-0.3.0.json",
+    "physicalPhoneTesting": "NOT_RUN",
+    "viewerVersion": "0.4.2"
   },
   "exportImportChecks": {
-    "componentIdentity": true,
-    "meterScale": true,
-    "seatingInstances": true,
-    "importedSeatParts": 92676
-  }
+    "native": {
+      "componentIdentity": true,
+      "meterScale": true,
+      "coordinateMetadata": true,
+      "triangles": 422060
+    },
+    "reference": {
+      "componentIdentity": true,
+      "meterScale": true,
+      "coordinateMetadata": false
+    },
+    "hybrid": {
+      "componentIdentity": true,
+      "meterScale": true,
+      "coordinateMetadata": true
+    }
+  },
+  "archivedFitStudy": {
+    "revision": "0.4.0",
+    "file": "hybrid-comparison.json",
+    "appliesToCurrentConcreteRows": false
+  },
+  "cadNotice": "Existing CAD artifacts describe original 0.4.0 scan-fit research and were not regenerated for viewer 0.4.2."
 }

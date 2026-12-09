@@ -1,73 +1,92 @@
-# Coliseum 3D MVP 0.2
+# Coliseum viewer 0.4.2
+The entrance refinement adds six pale concrete terrace banks, a finer red central stair and four side stair aisles, continuous handrails and landing guards, open central gate leaves and barred side gates. The exterior face carries raised “LOS ANGELES / MEMORIAL / COLISEUM” lettering and five silver Olympic rings. A stepped cauldron base, slender cauldron, flagpoles with schematic cardinal/gold flags, pier plaques and globe-topped forecourt pillars complete this first pass.
 
-A dimension-anchored Three.js model of the Los Angeles Memorial Coliseum with touch-first exploration. Three.js 0.170.0 is vendored locally. No installation or bundling is required.
+Use **Entrance** and **Stairs** in the viewer, or open `?view=entrance` / `?view=terraces`. These details are reusable geometry nested beneath `peristyle`; the other seven top-level component groups remain available. Both architectural modes include the refinement; the native LiDAR comparison remains observation-only.
 
-## Explore
+New dimensions are manually interpreted from original, uncalibrated photographs, with repeated-feature and constant-rise architectural constraints. AI-cleaned derivatives are excluded from measurements. No camera calibration, photogrammetric reconstruction or independent physical validation is claimed. Exact rail/gate design, pole inventory and flag graphics remain estimates. `dist/data/entrance-refinement.json` records sources and the assembly; `entrance-validation.json` checks 640 stair mesh/navigation samples, ascent/descent, the open central passage and exterior lettering placement. The DejaVu Sans outline subset retains its license in `dist/vendor/DEJAVU-LICENSE.txt`.
 
-- **First-person:** use the analog joystick to move and independently swipe the scene to look. Movement is 8 m/s in Explore and 16 m/s in Fast. Desktop supports WASD, drag-to-look, arrow keys and Shift.
-- **Overhead map:** north-up orthographic camera. One-finger pan, two-finger pinch/pan, zoom buttons, venue/grounds fit. Tap a named place to jump directly, or tap a walking surface and choose Explore here.
-- **Places:** field, lower/upper north bowl, west bowl, peristyle, exterior grounds and seven tower terrace previews. There is no visitor avatar.
-- **Connections:** modeled bowl aisle steps; schematic east field-to-plaza stairs; three schematic exterior-to-rim stairs. These support continuous exploration between the field, stands and surrounding grounds. Tower floors use direct location jumps; detailed interior circulation is not modeled.
+The default architectural hybrid has 80 level concrete terrace rows, upright inward-facing seats with horizontal pans and pedestal supports, and college football markings. It retains the source dimensions and the 0.4.0 evidence dataset. The estimated seat inventory is 45,684; this is not a capacity claim.
 
-## Run and reproduce
+The original 0.4.0 scan envelope was applied directly to terraces, producing dips and humps. The viewer now retains constant row rise instead of treating visible seat/fixture elevations as concrete slab elevations. Native LiDAR surfaces, the original profile coefficients and the archived 0.4.0 comparison remain available. Those original residual metrics do not validate the current regularized rows. Field plane and exterior observed ground remain scan-derived.
 
-Serve `dist/` over HTTP. On your own computer:
+## Component construction
+
+The root contains eight groups: `context`, `field`, `bowl`, `seats`, `circulation`, `tower`, `peristyle` and `displays`. `model.js` constructs the reference using boxes, extruded arch profiles, cylinders and annular terrace meshes. Two instanced meshes reuse the seat back and seat pan/support geometry. `hybrid-model.js` keeps structural rows uniform, fits the field to the measured plane and substitutes native exterior ground. `surface-index.js` indexes actual upward triangles for navigation. `app.js` manages representation selection, cameras, controls and dialogs. The help panel explains all eight groups.
+
+The football rectangle is 120 × 53⅓ yards, including two 10-yard end zones. Five-yard lines, one-yard sideline ticks, NCAA hashes 40 feet from each sideline, yard numerals and directional indicators are separate exportable geometry. Seat assemblies use local -Z as their front and rotate toward the inward ellipse normal.
+
+This is a visual reconstruction. Foundations, reinforcement, hidden beams, structural connections and accessible routes are not established. All original physical-accuracy limitations remain.
+
+## Checks and downloads
+
+Run `npm run check` from this directory. Evidence checks require the full upstream research tree at its original relative location. `npm run export` regenerates and reimports all three 0.4.2 GLBs. `stadium-details-validation.json` checks every seat assembly and terrace in both architectural modes, plus football dimensions and marking spacing. Browser rendering is unverified because the required managed browser tool is unavailable.
+
+The viewer download button serves the current 0.4.2 GLB for the selected representation. The source ZIP contains the matching runtime and scripts. The `Compare` panel explicitly labels the original scan-fit study as archived 0.4.0 results.
+
+## Original 0.4.0 research notes
+
+# Coliseum MVP 0.4.0 — experimental hybrid and 3D orbit
+
+The viewer now opens in a **perspective 3D orbit** around the **Experimental hybrid** model. Drag to rotate, wheel/pinch to zoom, and right-drag/two-finger pan to move the target. First-person exploration and the overhead orthographic map remain separate view choices.
+
+**Geometry** switches between the hybrid, native LiDAR surfaces, and the preserved reference reconstruction **without resetting the orbit camera**. **Evidence colors** distinguishes scan-fitted surfaces, observed exterior ground, and retained/inferred architecture. **Compare** shows spatial and individual-return holdouts, coverage and measured cross-section plots.
+
+## What the hybrid actually combines
+
+- Seventeen cubic vertical profiles fitted to native USGS first-return medians across a north/west pilot, 150–310° in the reference ellipse convention. A robust field plane is fitted separately.
+- Existing reference component identities, plan coordinates, 80 schematic bands, estimated seats, arches, tower and documentary controls. Seats follow the fitted envelope; they are not a surveyed inventory.
+- Supported native exterior ground replaces the flat park/drive/path hypotheses. Affected north/west reference exterior stair links are omitted. Other circulation and the field-to-bowl transition remain explicit engineering inferences.
+- Horizontal pose and boundary definitions remain provisional. No accepted surveyed control or new ICP pose was fabricated. The native EPSG:6340/NAVD88 frame is preserved.
+
+This is a fit to a **visible seating envelope**, not a verified floor slab, individual row geometry or accessible route network. SR-3D-10 remains NOT_VALIDATED. The source-reported dimensions in `venue.json` and the original CAD R001 are preserved.
+
+## Run
+
+From the complete repository root:
 
 ```sh
-python -m http.server 3000 --directory dist
+python -m http.server 8080 --directory apps/coliseum-mvp/dist
 ```
 
-Open `http://localhost:3000`. Direct file opening does not support the module/data loading used here.
+Open http://localhost:8080. Select **3D orbit**, **First-person**, or **Overhead map**. The map and compass use the provisional local orientation. Inspect the hybrid in normal and evidence colors, then change Geometry from the same camera position. Movement speeds are exploration controls, not pedestrian simulation assumptions.
 
-With Node 20+:
+## Rebuild and compare
+
+Use Python with the [geospatial dependencies](../../research/coliseum-geospatial/evidence/requirements.txt), and Node 20+. The original two LAZ files are committed under [native sources](../../research/coliseum-geospatial/evidence/raw/native/README.md).
 
 ```sh
-node scripts/check-model.mjs
-node scripts/check-navigation.mjs
-node scripts/export-model.mjs
-node scripts/check-export.mjs
-node scripts/package.mjs
+python apps/coliseum-mvp/scripts/build-hybrid.py
+node apps/coliseum-mvp/scripts/compare-hybrid.mjs
+python apps/coliseum-mvp/scripts/plot-hybrid.py
+npm --prefix apps/coliseum-mvp ci
+npm --prefix apps/coliseum-mvp run check
+npm --prefix apps/coliseum-mvp run export
+node apps/coliseum-mvp/scripts/export-hybrid-cad-input.mjs
+python research/coliseum-cad/scripts/build_hybrid.py
+npm --prefix apps/coliseum-mvp run report
+npm --prefix apps/coliseum-mvp run package
 ```
 
-Edit `dist/data/venue.json`, increment its revision and update generation code as necessary. The viewer and export use the same inputs and generator. The checks write `dist/data/validation.json`; packaging synchronizes the evidence manifest and source ZIP. `dist/coliseum-0.2.0.glb` is the current binary asset. Seating uses `EXT_mesh_gpu_instancing`; consuming applications must support this standard extension.
+`build-hybrid.py` verifies the original LAZ hashes. It fully decodes the files when its scratch cache is missing or invalid; reuse requires both source/frame signatures and the cache's own SHA-256. Remove `work/hybrid/raw-first-returns.npz` to force fresh decoding. Geometry inputs, fitting configuration, source hashes, tool versions, masks, coefficients and training support are recorded separately.
 
-## Architecture
+Every fifth native record is withheld. Five complete angular wedges, their training buffers, and a field strip are additionally withheld from **every fitting stage and the training-only native benchmark**. A profile with inadequate radial support borrows supported neighbours and records that inference. The west display analysis box is excluded from fitting; its returns remain an explicit exception group.
 
-- `dist/data/venue.json`: meter-based dimensions, coordinate frame, stable component/level IDs, references, estimates and navigation configuration.
-- `dist/model.js`: procedural geometry, walking surfaces, simplified architectural collision boxes and dimension checks. Navigation surface descriptions are created alongside the same mesh dimensions.
-- `dist/navigation.js`: lightweight surface sampling, swept collision steps and normalized movement. It avoids repeatedly raycasting the detailed stadium while walking. Raycasting remains available for arbitrary map point selection and fallback models.
-- `dist/joystick.js`, `dist/touch-look.js`: independent pointer controllers, release/cancel/reset behavior and analog joystick math.
-- `dist/cameras.js`: orthographic north-up map camera and portrait/landscape framing.
-- `dist/app.js`: view modes, touch gestures, location jumps, controls and scene rendering. Static shadows are computed on demand instead of redrawing the shadow scene every frame.
-- `dist/data/manifest.json`: evidence, assumptions, configuration and omissions for engineering use.
-- `dist/data/validation.json`: geometry, touch-controller, traversal, camera and export/import results with verification limits.
-- `dist/data/*.csv`: source research catalog snapshots.
+The full native preview is preserved unchanged. The comparison's training-only native surface is a different diagnostic baseline: it legitimately leaves holes in withheld wedges. Coverage and residuals are reported together. Neither same-survey test establishes independent absolute accuracy.
 
-Stable top-level component IDs: `field`, `bowl`, `seats`, `circulation`, `tower`, `peristyle`, `context`, `displays`. Seven tower levels have their own IDs. Seat instance count is a rendering choice, not capacity.
+## Executed checks and limits
 
-## Sources and accuracy
+- Original 13 audited source conversions and 12 reference-generator checks; existing first-person, controller and orthographic-map checks.
+- Hybrid finite geometry/normals, 63 real ray/mesh versus navigation-sampler checks, source/config integrity, no filled index holes, and evidence colors preserving geometry.
+- Actual Three.js perspective framing and OrbitControls mouse drag, wheel zoom, right-drag pan, one-finger rotation, two-finger pinch/pan, release and disabled-control isolation tested in Node at desktop/portrait/landscape sizes.
+- All three current GLBs exported/reimported with stable component IDs, metre scale and frame metadata. IFC/FreeCAD reopened and facet coordinates checked; sectional DXF reopened/audited.
+- **New browser rendering/layout and physical-device checks were not run in this managed session:** its required browser-control tool is unavailable. `browser-validation.json` records this limit; `browser-validation-0.3.0.json` preserves earlier results for that version only. The current browser regression script is provided for a suitable QA environment.
 
-Research: https://github.com/watsoncsulahack/azure-la28/tree/main/research/coliseum-dimensions
+The [0.4 assessment](../../analysis/coliseum-model/mvp-0.4.0/README.md), [comparison](dist/data/hybrid-comparison.json), [traceability](../../analysis/coliseum-model/mvp-0.4.0/component-traceability.csv), and [CAD supplement](../../research/coliseum-cad/hybrid-0.4.0/README.md) document scope, residuals, omissions and next evidence needs.
 
-The Draft Technical Guide 2024 (S01) supplies field/street/last-row height relationships, tower and cauldron height references, field/football dimensions, arch count and display sizes. The National Park Service historic record (S04) supplies a provisional approximate outer ellipse. S01 PDF p.5 was visually inspected for context; it has not been registered or traced as a survey.
+## Architecture and artifacts
 
-Local coordinates use meters: X schematically east, Y up, Z schematically south, field reference Y=0. This is right-handed and not georeferenced. The 0.30 m physical accuracy target remains unverified. Numeric checks establish source consistency for selected generated dimensions; no independent physical venue checks have been performed.
+`venue.json` preserves documentary parameters and selects the default representation. `hybrid-config.json` contains engineering choices; `hybrid-fit.json` contains derived coefficients and provenance. The reference generator in `model.js` remains; `hybrid-model.js` adapts it and adds observed ground. `surface-index.js` indexes actual upward triangles for consistent deformed-mesh navigation. `cameras.js` supplies perspective orbit and orthographic map cameras.
 
-Bowl profiles, inner outline, rows and seat spacing, tower footprint and floor heights, peristyle details and landscape remain estimates. MVP 0.2 adds explicitly schematic approach paths, drives, plazas and stair locations (A009). These give exterior navigation context without claiming an as-built representation of neighboring streets/buildings or real pedestrian routes. The permanent football configuration is used; temporary LA28 installations are not modeled.
+Current GLBs: `coliseum-hybrid-0.4.0.glb`, `coliseum-0.4.0.glb` (native), and `coliseum-reference-0.4.0.glb`. Older GLBs remain in repository history/current checkout; the portable source ZIP packages current exports. Raw LAZ and CAD files are not duplicated inside the runtime ZIP. A full source rebuild requires the complete repository.
 
-## Validation limits
-
-The [executed evidence audit](../../analysis/coliseum-model/evidence-iteration/README.md) adds acquired LiDAR/county/DEM diagnostics and per-mesh traceability. `npm run check:evidence` rebuilds the mesh/literal inventory. Validation now explicitly lists the unresolved historic bowl span (M158) and variable field-width control (M019); neither is passed or silently omitted. The candidate geographic transform remains outside the app. Source geometry and original requirements are preserved.
-
-Node checks exercise actual pointer event controllers with simultaneous independent touches, joystick release/cancel, speed/diagonal normalization, fast collision sweeps, navigation surface agreement with meshes, continuous stair/bowl traversal at both speeds and orthographic camera math at portrait/landscape viewport sizes. GLB is reimported to check component identities, seating instances and meter scale.
-
-Browser rendering and physical phone gestures have not been directly tested in this chat: its managed browser-control tool is unavailable. No mobile frame-rate claim is made. Collision volumes are simplified, seats and trees are decorative, under-stand interiors are incomplete, and this model does not establish a real-world accessible route.
-
-## Revisions
-
-- **0.2.0:** analog joystick and independent swipe look; faster movement; avatar removed; orthographic map with pan/pinch/zoom and tap-to-explore; compact touch controls; expanded place jumps; surrounding path/plaza context and stair connections; lightweight walking surface sampling, swept collision and static-shadow optimization.
-- **0.1.0:** initial reference-based model, viewer, evidence manifest, numeric checks and reusable GLB.
-
-The generator is currently Coliseum-specific. The separate inputs and stable identities support future reuse; general multi-venue generation and photo-driven updates are not implemented.
-
-Three.js and its examples are MIT licensed; see `dist/vendor/LICENSE`. Research documents retain their publishers' rights. This is an independent prototype, not an official LA28 or Coliseum publication.
+Research basis: this is a bounded adaptation of [combined Scan-to-BIM/Scan-vs-BIM](https://doi.org/10.1016/j.autcon.2014.05.014), [hybrid primitives and meshes](https://doi.org/10.1007/s11263-012-0517-8), and [curved-building fitting](https://arxiv.org/abs/2003.09934). It does not reproduce those algorithms or import their reported accuracy. Three.js is MIT licensed; USGS elevation data are public domain with attribution. Research documents retain their publishers' rights.
