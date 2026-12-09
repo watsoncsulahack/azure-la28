@@ -402,7 +402,7 @@
         "seats",
         "circulation"
       ],
-      "description": "Eighty visual row bands, uniform interpolated bowl profiles, aisle gaps, seat spacing and the inner seating boundary are estimates. Instance count is not stadium capacity."
+      "description": "The 80 model rows and their division among the three seating levels are estimates. Section boundaries come from the 2024 USC football map, interpreted in the modeled bowl frame. Seat positions use row arc lengths and nominal widths with an estimated mounting allowance."
     },
     {
       "id": "A003",
@@ -461,7 +461,7 @@
         "peristyle",
         "circulation"
       ],
-      "description": "Entrance 0.4.2 is manually proportioned from original photo references. Terraces, stair count, rails, gates, lettering, rings and flagpoles are estimated; no synthetic inpainting pixels are treated as evidence."
+      "description": "The architecture was manually proportioned from original photographs and the supplied annotated aerial. Arcade curvature, stepped returns, flanking pylons, office masses, terraces and details remain estimates."
     }
   ],
   "omissions": [
@@ -490,7 +490,7 @@
   "surfaceModel": {
     "defaultMode": "hybrid",
     "metadataFile": "native-surface.json",
-    "referenceMode": "Architectural reconstruction with photo-guided entrance refinement; documentary controls preserved.",
+    "referenceMode": "Architectural reconstruction with a continuous curved arcade and stepped end walls linked to the rim.",
     "representation": "1m native LiDAR visible-surface medians; unsupported triangles omitted; no inferred walking floors",
     "architecturalRegistration": "PROVISIONAL; reversible source-coordinate frame does not establish correspondence to reference origins or feature boundaries",
     "hybridFitFile": "hybrid-fit.json",
@@ -1290,9 +1290,9 @@
     "entrance-validation.json"
   ],
   "artifacts": {
-    "hybridGLB": "coliseum-hybrid-0.4.2.glb",
-    "nativeGLB": "coliseum-0.4.2.glb",
-    "referenceGLB": "coliseum-reference-0.4.2.glb"
+    "hybridGLB": "coliseum-hybrid-0.4.5.glb",
+    "nativeGLB": "coliseum-0.4.5.glb",
+    "referenceGLB": "coliseum-reference-0.4.5.glb"
   },
   "cadPackage": "research/coliseum-cad/hybrid-0.4.0",
   "cadChecks": {
@@ -1305,40 +1305,41 @@
   "traceability": "analysis/coliseum-model/mvp-0.4.0/component-traceability.csv",
   "browserVerification": {
     "revision": "0.4.0",
-    "status": "NOT_RUN_IN_THIS_ENVIRONMENT",
-    "passed": null,
-    "reason": "Required managed cua_repl browser tool unavailable; browser rendering and layout not verified for 0.4.2.",
-    "verifiedInstead": [
-      "Actual Three.js camera projection and OrbitControls mouse/touch events tested in Node; see orbit-validation.json.",
-      "Hybrid mesh, navigation, source integrity, comparisons and export/import checked in Node/Python."
-    ],
-    "previousBrowserReport": "browser-validation-0.3.0.json",
-    "physicalPhoneTesting": "NOT_RUN",
-    "viewerVersion": "0.4.2"
+    "viewerVersion": "0.4.5",
+    "browser": "Chromium via Playwright",
+    "passed": true,
+    "checks": {
+      "indexedSections": 117,
+      "section121BShowsRows1Through39": true,
+      "mapUsesOrthographicCamera": true,
+      "firstPersonUsesPerspectiveCamera": true
+    },
+    "scope": "Targeted browser checks of the section picker and view controls using local assets."
   },
-  "viewerVersion": "0.4.2",
+  "viewerVersion": "0.4.5",
   "rowConstruction": {
     "policy": "uniform level elliptical terraces",
-    "rows": 80,
-    "evidence": "Inferred architectural regularization; visible LiDAR envelope is not a concrete slab survey"
+    "rows": 95,
+    "evidence": "Level elliptical treads support football-map section boundaries. Two modeled cross aisles separate the three bowl levels. Each section uses its published row range where available. Tread elevations and the placement of numbered rows within each band are estimated."
   },
   "archivedFitStudy": {
     "revision": "0.4.0",
     "file": "hybrid-comparison.json",
     "appliesToCurrentConcreteRows": false
   },
-  "cadNotice": "Existing CAD artifacts describe original 0.4.0 scan-fit research and were not regenerated for viewer 0.4.2.",
+  "cadNotice": "Existing CAD artifacts describe original 0.4.0 scan-fit research and were not regenerated for viewer 0.4.5.",
   "entranceRefinement": {
-    "revision": "0.4.2",
-    "scope": "Photo-guided peristyle entrance, pale terrace banks and red central stair; gates, handrails, flags, facade lettering and Olympic rings.",
+    "revision": "0.4.3",
+    "scope": "East peristyle with a continuous curved arcade, stepped north and south retaining walls, outer pylons and office wings.",
     "sourceImageIds": [
+      "USC-COL-001",
       "USC-COL-005",
       "USC-COL-006",
       "USC-COL-009",
       "USC-COL-011",
       "USC-COL-014"
     ],
-    "method": "Manual architectural interpretation with shared proportions, constant-rise steps and repeated details. No photogrammetric camera solution or measured image fit has been established.",
+    "method": "The annotated aerial identifies the central arcade and the alternating front and return wall faces. The outline is photo-guided in the existing model frame. The join angle and wall heights, thicknesses and depths are estimated.",
     "syntheticDerivativesUsedForMeasurement": false,
     "physicalAcceptance": "NOT_VALIDATED",
     "parameters": {
@@ -1353,7 +1354,8 @@
       "stairSteps": 64,
       "centralStairWidth": 6,
       "sideStairWidth": 1.8,
-      "flagPoleHeight": 8.5
+      "flagPoleHeight": 8.5,
+      "rimJoinAngleDegrees": 41.25
     },
     "parameterEvidence": "All new dimensions are architectural estimates from uncalibrated original photographs, anchored only to the existing provisional stadium frame. Base scan-fit input parameters and source-reported count/height controls remain separately preserved.",
     "flags": "Permanent poles with schematic cardinal/gold cloth. Flag graphics and exact pole inventory are not an asserted event or historic configuration.",
@@ -1364,5 +1366,1241 @@
       "Cleaned AI derivatives are excluded from geometric measurement."
     ]
   },
-  "entranceRefinementFile": "entrance-refinement.json"
+  "entranceRefinementFile": "entrance-refinement.json",
+  "seatingReferenceFile": "seating-reference.json",
+  "seatingPlan": {
+    "evidence": "Schematic angles transcribed from the vector section boundaries of the 2024 USC football map after normalizing the plan axes. Section row ranges follow public football listings. Tread elevations, seat pitch allowance, aisle widths and wall clearances are model estimates. The model does not provide a surveyed seating manifest.",
+    "mapUrl": "https://www.lacoliseum.com/wp-content/uploads/2024/09/2024-Coliseum-Venue-Map-USC-Football-1.pdf",
+    "permanentSeatCount": 76119,
+    "seatWidthInches": {
+      "20": [
+        [
+          103,
+          122
+        ],
+        [
+          203,
+          204
+        ],
+        [
+          209,
+          210
+        ],
+        [
+          218,
+          224
+        ],
+        [
+          303,
+          303
+        ],
+        [
+          310,
+          310
+        ]
+      ]
+    },
+    "rowSourceUrl": "https://stadiumseatingcharts.com/la-memorial-coliseum/sections/",
+    "sectionRows": {
+      "101": [
+        15,
+        43
+      ],
+      "102": [
+        15,
+        43
+      ],
+      "111": [
+        24,
+        43
+      ],
+      "112": [
+        1,
+        43
+      ],
+      "113": [
+        1,
+        43
+      ],
+      "114": [
+        10,
+        43
+      ],
+      "115": [
+        1,
+        43
+      ],
+      "116": [
+        1,
+        43
+      ],
+      "117": [
+        1,
+        43
+      ],
+      "126": [
+        15,
+        43
+      ],
+      "127": [
+        15,
+        43
+      ],
+      "200": [
+        1,
+        25
+      ],
+      "201": [
+        1,
+        25
+      ],
+      "202": [
+        3,
+        25
+      ],
+      "211": [
+        1,
+        25
+      ],
+      "212": [
+        1,
+        25
+      ],
+      "213": [
+        1,
+        25
+      ],
+      "214": [
+        1,
+        25
+      ],
+      "215": [
+        1,
+        25
+      ],
+      "216": [
+        1,
+        25
+      ],
+      "217": [
+        1,
+        25
+      ],
+      "226": [
+        3,
+        25
+      ],
+      "227": [
+        1,
+        25
+      ],
+      "228": [
+        1,
+        25
+      ],
+      "301": [
+        1,
+        25
+      ],
+      "302": [
+        1,
+        25
+      ],
+      "311": [
+        1,
+        25
+      ],
+      "312": [
+        1,
+        25
+      ],
+      "313": [
+        1,
+        25
+      ],
+      "314": [
+        1,
+        25
+      ],
+      "315": [
+        1,
+        25
+      ],
+      "316": [
+        1,
+        25
+      ],
+      "317": [
+        1,
+        25
+      ],
+      "318": [
+        1,
+        25
+      ],
+      "319": [
+        1,
+        25
+      ],
+      "320": [
+        1,
+        25
+      ],
+      "321": [
+        1,
+        25
+      ],
+      "322": [
+        1,
+        25
+      ],
+      "323": [
+        1,
+        25
+      ],
+      "324": [
+        1,
+        25
+      ],
+      "325": [
+        1,
+        25
+      ],
+      "326": [
+        1,
+        25
+      ],
+      "327": [
+        1,
+        25
+      ],
+      "103A": [
+        1,
+        40
+      ],
+      "103B": [
+        1,
+        40
+      ],
+      "104A": [
+        1,
+        40
+      ],
+      "104B": [
+        1,
+        39
+      ],
+      "105A": [
+        1,
+        39
+      ],
+      "105B": [
+        1,
+        39
+      ],
+      "106A": [
+        1,
+        39
+      ],
+      "106B": [
+        1,
+        39
+      ],
+      "107A": [
+        1,
+        39
+      ],
+      "107B": [
+        1,
+        39
+      ],
+      "108A": [
+        1,
+        39
+      ],
+      "108B": [
+        1,
+        39
+      ],
+      "109A": [
+        1,
+        39
+      ],
+      "109B": [
+        1,
+        40
+      ],
+      "110A": [
+        1,
+        40
+      ],
+      "110B": [
+        1,
+        40
+      ],
+      "118A": [
+        1,
+        39
+      ],
+      "118B": [
+        1,
+        39
+      ],
+      "119A": [
+        1,
+        39
+      ],
+      "119B": [
+        1,
+        39
+      ],
+      "120A": [
+        1,
+        39
+      ],
+      "120B": [
+        1,
+        39
+      ],
+      "121A": [
+        1,
+        39
+      ],
+      "121B": [
+        1,
+        39
+      ],
+      "122A": [
+        1,
+        39
+      ],
+      "122B": [
+        1,
+        39
+      ],
+      "123A": [
+        1,
+        39
+      ],
+      "123B": [
+        1,
+        39
+      ],
+      "124A": [
+        1,
+        39
+      ],
+      "124B": [
+        1,
+        39
+      ],
+      "125A": [
+        1,
+        43
+      ],
+      "125B": [
+        1,
+        43
+      ],
+      "203A": [
+        1,
+        21
+      ],
+      "203B": [
+        1,
+        21
+      ],
+      "204A": [
+        1,
+        18
+      ],
+      "209B": [
+        1,
+        18
+      ],
+      "210A": [
+        1,
+        21
+      ],
+      "210B": [
+        1,
+        21
+      ],
+      "218A": [
+        1,
+        21
+      ],
+      "218B": [
+        1,
+        21
+      ],
+      "219A": [
+        1,
+        21
+      ],
+      "219B": [
+        1,
+        21
+      ],
+      "220A": [
+        1,
+        21
+      ],
+      "220B": [
+        1,
+        21
+      ],
+      "221A": [
+        1,
+        21
+      ],
+      "221B": [
+        1,
+        21
+      ],
+      "222A": [
+        1,
+        21
+      ],
+      "222B": [
+        1,
+        21
+      ],
+      "223A": [
+        1,
+        21
+      ],
+      "223B": [
+        1,
+        21
+      ],
+      "224A": [
+        1,
+        21
+      ],
+      "224B": [
+        1,
+        21
+      ],
+      "225A": [
+        1,
+        25
+      ],
+      "225B": [
+        1,
+        25
+      ],
+      "300A": [
+        1,
+        14
+      ],
+      "300B": [
+        1,
+        25
+      ],
+      "303A": [
+        1,
+        25
+      ],
+      "303B": [
+        1,
+        14
+      ],
+      "310A": [
+        1,
+        25
+      ],
+      "310B": [
+        1,
+        25
+      ],
+      "328A": [
+        1,
+        25
+      ],
+      "328B": [
+        1,
+        14
+      ]
+    },
+    "bowlBands": [
+      {
+        "level": 100,
+        "rows": [
+          0,
+          43
+        ],
+        "publishedSeats": 28460,
+        "blocks": [
+          [
+            "101",
+            33.2,
+            41.4,
+            40.4,
+            50.3
+          ],
+          [
+            "102",
+            41.4,
+            45.1,
+            50.3,
+            59.7
+          ],
+          [
+            "103A",
+            45.1,
+            51.4,
+            59.7,
+            64.6
+          ],
+          [
+            "103B",
+            51.4,
+            58.2,
+            64.6,
+            69.6
+          ],
+          [
+            "104A",
+            58.2,
+            65.5,
+            69.6,
+            74.6
+          ],
+          [
+            "104B",
+            65.5,
+            73.2,
+            74.6,
+            79.6
+          ],
+          [
+            "105A",
+            73.2,
+            81.5,
+            79.6,
+            84.8
+          ],
+          [
+            "105B",
+            81.5,
+            89.9,
+            84.8,
+            89.9
+          ],
+          [
+            "106A",
+            89.9,
+            98.4,
+            89.9,
+            95.1
+          ],
+          [
+            "106B",
+            98.4,
+            106.5,
+            95.1,
+            100.2
+          ],
+          [
+            "107A",
+            106.5,
+            114.4,
+            100.2,
+            105.3
+          ],
+          [
+            "107B",
+            114.4,
+            121.5,
+            105.3,
+            110.3
+          ],
+          [
+            "108A",
+            121.5,
+            128.5,
+            110.3,
+            115.3
+          ],
+          [
+            "108B",
+            128.5,
+            134.7,
+            115.3,
+            120.2
+          ],
+          [
+            "109A",
+            134.7,
+            139.8,
+            120.2,
+            124.9
+          ],
+          [
+            "109B",
+            139.8,
+            144.6,
+            124.9,
+            129.6
+          ],
+          [
+            "110A",
+            144.6,
+            148.1,
+            129.6,
+            134.5
+          ],
+          [
+            "110B",
+            148.1,
+            151.5,
+            134.5,
+            139.5
+          ],
+          [
+            "111",
+            151.5,
+            161.4,
+            139.5,
+            150.4
+          ],
+          [
+            "112",
+            161.4,
+            167.5,
+            150.4,
+            161.9
+          ],
+          [
+            "113",
+            167.5,
+            176.2,
+            161.9,
+            174.2
+          ],
+          [
+            "114",
+            176.2,
+            184.9,
+            174.2,
+            186.6
+          ],
+          [
+            "115",
+            184.9,
+            193.6,
+            186.6,
+            198.8
+          ],
+          [
+            "116",
+            193.6,
+            201.6,
+            198.8,
+            210.1
+          ],
+          [
+            "117",
+            201.6,
+            209.2,
+            210.1,
+            220.8
+          ],
+          [
+            "118A",
+            209.2,
+            212.5,
+            220.8,
+            225.8
+          ],
+          [
+            "118B",
+            212.5,
+            215.8,
+            225.8,
+            230.5
+          ],
+          [
+            "119A",
+            215.8,
+            220.6,
+            230.5,
+            235.1
+          ],
+          [
+            "119B",
+            220.6,
+            225.6,
+            235.1,
+            239.8
+          ],
+          [
+            "120A",
+            225.6,
+            231.9,
+            239.8,
+            244.7
+          ],
+          [
+            "120B",
+            231.9,
+            238.8,
+            244.7,
+            249.7
+          ],
+          [
+            "121A",
+            238.8,
+            245.9,
+            249.7,
+            254.7
+          ],
+          [
+            "121B",
+            245.9,
+            253.7,
+            254.7,
+            259.8
+          ],
+          [
+            "122A",
+            253.7,
+            261.8,
+            259.8,
+            264.9
+          ],
+          [
+            "122B",
+            261.8,
+            270.2,
+            264.9,
+            270.2
+          ],
+          [
+            "123A",
+            270.2,
+            278.5,
+            270.2,
+            275.2
+          ],
+          [
+            "123B",
+            278.5,
+            286.6,
+            275.2,
+            280.4
+          ],
+          [
+            "124A",
+            286.6,
+            294.3,
+            280.4,
+            285.4
+          ],
+          [
+            "124B",
+            294.3,
+            301.5,
+            285.4,
+            290.4
+          ],
+          [
+            "125A",
+            301.5,
+            308.2,
+            290.4,
+            295.4
+          ],
+          [
+            "125B",
+            308.2,
+            313.2,
+            295.4,
+            300.3
+          ],
+          [
+            "126",
+            313.2,
+            318.3,
+            300.3,
+            309.7
+          ],
+          [
+            "127",
+            318.3,
+            326.2,
+            309.7,
+            319.3
+          ]
+        ]
+      },
+      {
+        "level": 200,
+        "rows": [
+          44,
+          69
+        ],
+        "publishedSeats": 20325,
+        "blocks": [
+          [
+            "200",
+            29.8,
+            40.4,
+            32.8,
+            44.6
+          ],
+          [
+            "201",
+            40.4,
+            50.3,
+            44.6,
+            55.3
+          ],
+          [
+            "202",
+            50.3,
+            59.7,
+            55.3,
+            64.2
+          ],
+          [
+            "203A",
+            59.7,
+            64.6,
+            64.2,
+            68.5
+          ],
+          [
+            "203B",
+            64.6,
+            69.6,
+            68.5,
+            72.8
+          ],
+          [
+            "204A",
+            69.6,
+            74.6,
+            72.8,
+            77.1
+          ],
+          [
+            "209B",
+            124.9,
+            129.6,
+            120.2,
+            124.6
+          ],
+          [
+            "210A",
+            129.6,
+            134.5,
+            124.6,
+            129.9
+          ],
+          [
+            "210B",
+            134.5,
+            139.5,
+            129.9,
+            135.4
+          ],
+          [
+            "211",
+            139.5,
+            150.4,
+            135.4,
+            147.3
+          ],
+          [
+            "212",
+            150.4,
+            161.9,
+            147.3,
+            159.8
+          ],
+          [
+            "213",
+            161.9,
+            174.2,
+            159.8,
+            173.5
+          ],
+          [
+            "214",
+            174.2,
+            186.6,
+            173.5,
+            187.3
+          ],
+          [
+            "215",
+            186.6,
+            198.8,
+            187.3,
+            200.8
+          ],
+          [
+            "216",
+            198.8,
+            210.1,
+            200.8,
+            213.2
+          ],
+          [
+            "217",
+            210.1,
+            220.8,
+            213.2,
+            224.9
+          ],
+          [
+            "218A",
+            220.8,
+            225.8,
+            224.9,
+            230.4
+          ],
+          [
+            "218B",
+            225.8,
+            230.5,
+            230.4,
+            235.4
+          ],
+          [
+            "219A",
+            230.5,
+            235.1,
+            235.4,
+            239.8
+          ],
+          [
+            "219B",
+            235.1,
+            239.8,
+            239.8,
+            244.3
+          ],
+          [
+            "220A",
+            239.8,
+            244.7,
+            244.3,
+            248.5
+          ],
+          [
+            "220B",
+            244.7,
+            249.7,
+            248.5,
+            252.9
+          ],
+          [
+            "221A",
+            249.7,
+            254.7,
+            252.9,
+            257.1
+          ],
+          [
+            "221B",
+            254.7,
+            259.8,
+            257.1,
+            261.5
+          ],
+          [
+            "222A",
+            259.8,
+            264.9,
+            261.5,
+            265.7
+          ],
+          [
+            "222B",
+            264.9,
+            270.2,
+            265.7,
+            270.1
+          ],
+          [
+            "223A",
+            270.2,
+            275.2,
+            270.1,
+            274.4
+          ],
+          [
+            "223B",
+            275.2,
+            280.4,
+            274.4,
+            278.7
+          ],
+          [
+            "224A",
+            280.4,
+            285.4,
+            278.7,
+            282.9
+          ],
+          [
+            "224B",
+            285.4,
+            290.4,
+            282.9,
+            287.2
+          ],
+          [
+            "225A",
+            290.4,
+            295.4,
+            287.2,
+            291.5
+          ],
+          [
+            "225B",
+            295.4,
+            300.3,
+            291.5,
+            295.8
+          ],
+          [
+            "226",
+            300.3,
+            309.7,
+            295.8,
+            304.7
+          ],
+          [
+            "227",
+            309.7,
+            319.3,
+            304.7,
+            315.2
+          ],
+          [
+            "228",
+            319.3,
+            330,
+            315.2,
+            327
+          ]
+        ]
+      },
+      {
+        "level": 300,
+        "rows": [
+          70,
+          95
+        ],
+        "publishedSeats": 25065,
+        "blocks": [
+          [
+            "300A",
+            32.8,
+            36.9,
+            34,
+            38.4
+          ],
+          [
+            "300B",
+            36.9,
+            44.6,
+            38.4,
+            47.3
+          ],
+          [
+            "301",
+            44.6,
+            55.3,
+            47.3,
+            58.5
+          ],
+          [
+            "302",
+            55.3,
+            64.2,
+            58.5,
+            67
+          ],
+          [
+            "303A",
+            64.2,
+            68.5,
+            67,
+            70.9
+          ],
+          [
+            "303B",
+            68.5,
+            72.8,
+            70.9,
+            74.7
+          ],
+          [
+            "310A",
+            120.2,
+            124.6,
+            121.4,
+            129.8
+          ],
+          [
+            "310B",
+            124.6,
+            135.4,
+            129.8,
+            132.6
+          ],
+          [
+            "311",
+            135.4,
+            147.3,
+            132.6,
+            145.1
+          ],
+          [
+            "312",
+            147.3,
+            159.8,
+            145.1,
+            158.4
+          ],
+          [
+            "313",
+            159.8,
+            173.5,
+            158.4,
+            172.9
+          ],
+          [
+            "314",
+            173.5,
+            187.3,
+            172.9,
+            187.7
+          ],
+          [
+            "315",
+            187.3,
+            200.8,
+            187.7,
+            202.2
+          ],
+          [
+            "316",
+            200.8,
+            213.2,
+            202.2,
+            215.3
+          ],
+          [
+            "317",
+            213.2,
+            224.9,
+            215.3,
+            227.7
+          ],
+          [
+            "318",
+            224.9,
+            235.4,
+            227.7,
+            238.7
+          ],
+          [
+            "319",
+            235.4,
+            244.3,
+            238.7,
+            247.2
+          ],
+          [
+            "320",
+            244.3,
+            252.9,
+            247.2,
+            254.9
+          ],
+          [
+            "321",
+            252.9,
+            261.5,
+            254.9,
+            262.5
+          ],
+          [
+            "322",
+            261.5,
+            270.1,
+            262.5,
+            270.1
+          ],
+          [
+            "323",
+            270.1,
+            278.7,
+            270.1,
+            277.6
+          ],
+          [
+            "324",
+            278.7,
+            287.2,
+            277.6,
+            285.2
+          ],
+          [
+            "325",
+            287.2,
+            295.8,
+            285.2,
+            292.9
+          ],
+          [
+            "326",
+            295.8,
+            304.7,
+            292.9,
+            301.4
+          ],
+          [
+            "327",
+            304.7,
+            315.2,
+            301.4,
+            312.4
+          ],
+          [
+            "328A",
+            315.2,
+            322.8,
+            312.4,
+            321.2
+          ],
+          [
+            "328B",
+            322.8,
+            327,
+            321.2,
+            326
+          ]
+        ]
+      }
+    ],
+    "clubLevel": {
+      "level": 400,
+      "publishedClubSeats": 1116,
+      "widthInches": 21,
+      "sectionRange": [
+        401,
+        412
+      ],
+      "estimatedRows": 7
+    },
+    "rowRanges": "Zero-based start inclusive, end exclusive. Rows 35 and 57 in one-based viewer numbering are the two cross aisles.",
+    "blockCoordinates": "Section ID followed by start and end angles at the inner edge, then start and end angles at the outer edge. Degrees clockwise from schematic east in the ellipse frame."
+  }
 }

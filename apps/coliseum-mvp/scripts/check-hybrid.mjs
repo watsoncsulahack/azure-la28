@@ -17,7 +17,7 @@ const nativeData=await readNativeData(),model=buildVenue(spec,{nativeData,hybrid
 assert.equal(model.representation,'hybrid');assert.throws(()=>buildVenue(spec),/Hybrid fit/);
 assert.equal(checkModel(model).physicalAcceptance.status,'NOT_VALIDATED');assert(checkModel(model).checks.every(c=>c.pass));
 assert.equal(model.seatCount,reference.seatCount,'Visual instance count preserved, not validated capacity');
-assert.equal(model.hybridChanges.movedSeatParts,0);assert.equal(model.hybridChanges.regularizedMeshes,81);assert(model.hybridChanges.observedGroundTriangles>10000);
+assert.equal(model.hybridChanges.movedSeatParts,0);assert.equal(model.hybridChanges.regularizedMeshes,spec.rowConstruction.rows+1);assert(model.hybridChanges.observedGroundTriangles>10000);
 assert(!model.root.getObjectByName('park-ground'),'Old flat park hypothesis replaced by supported native ground');
 assert(model.root.getObjectByName('arch-08'));assert(model.root.getObjectByName('tower-L7'));
 let triangleCount=0;

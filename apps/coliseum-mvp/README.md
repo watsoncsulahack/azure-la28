@@ -1,11 +1,13 @@
-# Coliseum viewer 0.4.2
-The entrance refinement adds six pale concrete terrace banks, a finer red central stair and four side stair aisles, continuous handrails and landing guards, open central gate leaves and barred side gates. The exterior face carries raised “LOS ANGELES / MEMORIAL / COLISEUM” lettering and five silver Olympic rings. A stepped cauldron base, slender cauldron, flagpoles with schematic cardinal/gold flags, pier plaques and globe-topped forecourt pillars complete this first pass.
+# Coliseum viewer 0.4.5
+The east façade follows the annotated aerial with a continuous curved 15-arch arcade, stepped wall returns tying into the bowl rim, outer pylons and two lower office wings. The central passage retains its open gate and steeper red stair. The architectural reference and hybrid representations both include the updated geometry.
 
 Use **Entrance** and **Stairs** in the viewer, or open `?view=entrance` / `?view=terraces`. These details are reusable geometry nested beneath `peristyle`; the other seven top-level component groups remain available. Both architectural modes include the refinement; the native LiDAR comparison remains observation-only.
 
 New dimensions are manually interpreted from original, uncalibrated photographs, with repeated-feature and constant-rise architectural constraints. AI-cleaned derivatives are excluded from measurements. No camera calibration, photogrammetric reconstruction or independent physical validation is claimed. Exact rail/gate design, pole inventory and flag graphics remain estimates. `dist/data/entrance-refinement.json` records sources and the assembly; `entrance-validation.json` checks 640 stair mesh/navigation samples, ascent/descent, the open central passage and exterior lettering placement. The DejaVu Sans outline subset retains its license in `dist/vendor/DEJAVU-LICENSE.txt`.
 
-The default architectural hybrid has 80 level concrete terrace rows, upright inward-facing seats with horizontal pans and pedestal supports, and college football markings. It retains the source dimensions and the 0.4.0 evidence dataset. The estimated seat inventory is 45,684; this is not a capacity claim.
+The architectural models render 69,062 estimated seats, including 1,116 club seats in C401–C412. The 100, 200 and 300 levels follow 105 seating blocks traced from the football map. Two cross aisles separate the levels. Open **Help → Seating layout**, select a section and choose **View section** to inspect it.
+
+The [seating reference](dist/data/seating-reference.json) records **76,119 permanent seats** from the technical guide, promoter guide totals by level, and the public map index. The 100, 200 and 300 levels provide up to 43, 25 and 25 seating rows respectively, with two additional treads for cross aisles. Section-specific row ranges follow the [public football section listings](https://stadiumseatingcharts.com/la-memorial-coliseum/sections/). Row elevations and positions, aisle widths, and seat spacing are model estimates. The modeled Peristyle wing clips row 14 of section 300A. Club seats are distributed across estimated treads. A verified inventory of individual positions, suites, loge seats and accessible places requires the venue's seating manifest or CAD seat schedule.
 
 The original 0.4.0 scan envelope was applied directly to terraces, producing dips and humps. The viewer now retains constant row rise instead of treating visible seat/fixture elevations as concrete slab elevations. Native LiDAR surfaces, the original profile coefficients and the archived 0.4.0 comparison remain available. Those original residual metrics do not validate the current regularized rows. Field plane and exterior observed ground remain scan-derived.
 
@@ -19,9 +21,9 @@ This is a visual reconstruction. Foundations, reinforcement, hidden beams, struc
 
 ## Checks and downloads
 
-Run `npm run check` from this directory. Evidence checks require the full upstream research tree at its original relative location. `npm run export` regenerates and reimports all three 0.4.2 GLBs. `stadium-details-validation.json` checks every seat assembly and terrace in both architectural modes, plus football dimensions and marking spacing. Browser rendering is unverified because the required managed browser tool is unavailable.
+Run `npm run check` from this directory. Evidence checks require the full upstream research tree at its original relative location. `npm run export` regenerates and reimports all three 0.4.5 GLBs. `stadium-details-validation.json` records the modeled seating totals and checks both architectural modes.
 
-The viewer download button serves the current 0.4.2 GLB for the selected representation. The source ZIP contains the matching runtime and scripts. The `Compare` panel explicitly labels the original scan-fit study as archived 0.4.0 results.
+The viewer download button serves the current 0.4.5 GLB for the selected representation. The source ZIP contains the matching runtime and scripts. The `Compare` panel explicitly labels the original scan-fit study as archived 0.4.0 results.
 
 ## Original 0.4.0 research notes
 

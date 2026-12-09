@@ -1,6 +1,7 @@
 {
-  "viewerVersion": "0.4.2",
+  "viewerVersion": "0.4.5",
   "sourceImageIds": [
+    "USC-COL-001",
     "USC-COL-005",
     "USC-COL-006",
     "USC-COL-009",
@@ -13,6 +14,8 @@
       "meshNavigationAgreement": true,
       "constantRisers": true,
       "connectedOpenCentralPassage": true,
+      "openArchMasonry": true,
+      "wingsConnectArcadeAndRim": true,
       "exteriorLettering": true,
       "letteringClearsArch": true,
       "fiveOlympicRings": true,
@@ -23,6 +26,8 @@
       "meshNavigationAgreement": true,
       "constantRisers": true,
       "connectedOpenCentralPassage": true,
+      "openArchMasonry": true,
+      "wingsConnectArcadeAndRim": true,
       "exteriorLettering": true,
       "letteringClearsArch": true,
       "fiveOlympicRings": true,
@@ -31,5 +36,5 @@
     }
   },
   "physicalAccuracy": "NOT_VALIDATED",
-  "browserRendering": "Not verified: required managed browser tool unavailable."
+  "scope": "Node geometry and navigation checks"
 }

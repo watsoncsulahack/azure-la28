@@ -1,9 +1,9 @@
-// Run only where browser QA is available/authorized. Current managed Sites
-// session lacks its browser-control tool; orbit-validation.json records Node QA.
+// Browser integration checks for a running local viewer.
 import assert from 'node:assert/strict';
-import {mkdir,writeFile} from 'node:fs/promises';
+import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import {chromium} from 'playwright';
 const base=process.env.VIEWER_URL??'http://127.0.0.1:8080';
+const spec=JSON.parse(await readFile(new URL('../dist/data/venue.json',import.meta.url)));
 const out=new URL('../../../work/hybrid/browser-results/',import.meta.url);await mkdir(out,{recursive:true});
 const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}),args:['--enable-unsafe-swiftshader','--disable-dev-shm-usage']});
 const errors=[],checks={};
@@ -28,7 +28,7 @@ try{
  try{await page.waitForFunction(([x,z])=>Math.hypot(coliseumModel.position[0]-x,coliseumModel.position[2]-z)>.5,[first[0],first[2]],{timeout:30000});}finally{await page.keyboard.up('KeyW');}
  await page.locator('button[data-mode=map]').click();assert.equal(await page.evaluate(()=>coliseumModel.cameraType),'OrthographicCamera');
  const zoom=await page.evaluate(()=>coliseumModel.mapZoom);await page.locator('#zoom-in').click();assert((await page.evaluate(()=>coliseumModel.mapZoom))>zoom);
- await page.locator('#help-open').click();const download=page.waitForEvent('download');await page.locator('#export-model').click();assert.equal((await download).suggestedFilename(),'coliseum-hybrid-0.4.2.glb');await page.locator('[data-close=help-dialog]').click();
+ await page.locator('#help-open').click();const download=page.waitForEvent('download');await page.locator('#export-model').click();assert.equal((await download).suggestedFilename(),`coliseum-hybrid-${spec.viewerVersion}.glb`);await page.locator('[data-close=help-dialog]').click();
  checks.evidenceComparisonFirstPersonMapAndHybridDownload=true;await page.close();
  const mobile=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true,deviceScaleFactor:1}),phone=await mobile.newPage();phone.on('pageerror',e=>errors.push(e.message));
  await phone.goto(base);await phone.waitForFunction(()=>!!window.coliseumModel,{timeout:90000});const cdp=await mobile.newCDPSession(phone),start=await phone.evaluate(()=>coliseumModel.orbitPosition);
@@ -37,6 +37,6 @@ try{
  assert(await phone.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await phone.screenshot({path:new URL('mobile-hybrid-orbit.png',out).pathname});
  await phone.setViewportSize({width:844,height:390});await phone.screenshot({path:new URL('mobile-hybrid-landscape.png',out).pathname});
  checks.mobileOrbitTouchPortraitLandscape=true;await mobile.close();assert.deepEqual(errors,[]);
- await writeFile(new URL('../dist/data/browser-validation.json',import.meta.url),JSON.stringify({revision:'0.4.0',browser:browser.version(),checks,passed:true,scope:'Headless browser only; physical devices and absolute physical accuracy unverified.'},null,2)+'\n');
+ await writeFile(new URL('../dist/data/browser-validation.json',import.meta.url),JSON.stringify({revision:spec.revision,viewerVersion:spec.viewerVersion,browser:browser.version(),checks,passed:true,scope:'Headless browser only; physical devices and absolute physical accuracy unverified.'},null,2)+'\n');
  console.log(JSON.stringify(checks));
 }finally{await browser.close();}

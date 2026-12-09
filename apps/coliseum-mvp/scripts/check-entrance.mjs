@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {readFile,writeFile} from 'node:fs/promises';
 import * as THREE from '../dist/vendor/three.module.js';
 import {buildVenue} from '../dist/model.js';
-import {entranceLayout,terraceX,aisleZ} from '../dist/entrance.js';
+import {arcadeX,entranceLayout,terraceX,aisleZ,wingSeatLimit} from '../dist/entrance.js';
 import {findSurface,moveAgent} from '../dist/navigation.js';
 import {readNativeData} from './native-data.mjs';
 
@@ -63,16 +63,34 @@ for(const mode of ['reference','hybrid']){
   gate.updateWorldMatrix(true,true);
   const ray=new THREE.Raycaster(new THREE.Vector3(l.wallX+12,l.streetHeight+1,0),new THREE.Vector3(-1,0,0),0,24);
   assert.equal(ray.intersectObject(gate,true).length,0,'Open gate leaves must leave an actual visible passage');
+  const arches=entrance.children.filter(o=>/^arch-\d+$/.test(o.name));
+  assert.equal(arches.length,15);
+  for(const arch of arches){
+    const openingRay=new THREE.Raycaster(new THREE.Vector3(arch.position.x+9,l.streetHeight+1,arch.position.z),new THREE.Vector3(-1,0,0),0,18);
+    assert.equal(openingRay.intersectObject(arch).length,0,'The arch masonry leaves a true opening through the wall');
+  }
+  for(const [side,sign] of [['north',-1],['south',1]]){
+    const wing=entrance.getObjectByName(`peristyle-${side}-wing`);
+    const rimPoint=l.wingStations.at(-1);
+    const wall=wing.getObjectByName(`peristyle-${side}-wall-6`);
+    const bounds=new THREE.Box3().setFromObject(wall);
+    assert(bounds.containsPoint(new THREE.Vector3(rimPoint.x,spec.parameters.rimHeight-.01,sign*rimPoint.z)),'End wall reaches the rim at last-row height');
+    const firstWall=new THREE.Box3().setFromObject(wing.getObjectByName(`peristyle-${side}-wall-1`));
+    assert(firstWall.containsPoint(new THREE.Vector3(arcadeX(l,l.halfSpan),l.streetHeight+5,sign*l.halfSpan)),'End wall joins the outermost arch');
+    assert(wing.getObjectByName(`peristyle-${side}-office`));
+  }
   const backs=model.components.seats.getObjectByName('instanced-seat-backs'),matrix=new THREE.Matrix4(),v=new THREE.Vector3();
   for(let i=0;i<backs.count;i++){
     backs.getMatrixAt(i,matrix);v.setFromMatrixPosition(matrix);
     const t=(v.x-l.topX+l.curve*v.z*v.z+l.terraceRun)/l.terraceRun;
     if(t>=0&&t<=1)assert(Math.abs(v.z)>THREE.MathUtils.lerp(l.lowerHalfWidth,l.halfSpan,t),'Seats cannot occupy the new stair assembly');
+    const limit=wingSeatLimit(l,v.z);
+    if(limit!==null)assert(v.x<=limit+.00002,'Seat centers must clear the new wall returns');
   }
   for(const n of ['entrance-handrails','entrance-gates','entrance-flags','entrance-landings'])assert(entrance.getObjectByName(n));
   entrance.traverse(o=>{if(o.isMesh){assert.notEqual(o.userData.syntheticImagePixelsUsed,true);assert.equal(o.userData.physicalAcceptance,'NOT_VALIDATED');}});
-  results[mode]={meshNavigationAgreement:true,constantRisers:true,connectedOpenCentralPassage:true,exteriorLettering:true,letteringClearsArch:true,fiveOlympicRings:true,noSeatsInStairs:true,syntheticPixelsExcluded:true};
+  results[mode]={meshNavigationAgreement:true,constantRisers:true,connectedOpenCentralPassage:true,openArchMasonry:true,wingsConnectArcadeAndRim:true,exteriorLettering:true,letteringClearsArch:true,fiveOlympicRings:true,noSeatsInStairs:true,syntheticPixelsExcluded:true};
 }
-const report={viewerVersion:spec.viewerVersion,sourceImageIds:spec.entranceRefinement.sourceImageIds,geometrySamples:samples,results,physicalAccuracy:'NOT_VALIDATED',browserRendering:'Not verified: required managed browser tool unavailable.'};
+const report={viewerVersion:spec.viewerVersion,sourceImageIds:spec.entranceRefinement.sourceImageIds,geometrySamples:samples,results,physicalAccuracy:'NOT_VALIDATED',scope:'Node geometry and navigation checks'};
 await writeFile(new URL('../dist/data/entrance-validation.json',import.meta.url),JSON.stringify(report,null,2)+'\n');
 console.log(JSON.stringify(report,null,2));

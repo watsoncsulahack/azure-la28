@@ -1,6 +1,6 @@
 {
   "revision": "0.4.0",
-  "generatorVersion": "0.4.2",
+  "generatorVersion": "0.4.5",
   "representation": "experimental-hybrid",
   "scope": "Uniform reference concrete terraces and estimated seating; scan-fitted field plane and native exterior ground",
   "physicalAcceptance": {
@@ -13,7 +13,7 @@
   "targetPhysicalToleranceM": 0.3,
   "changes": {
     "fittedMeshes": 0,
-    "regularizedMeshes": 81,
+    "regularizedMeshes": 96,
     "movedSeatParts": 0,
     "observedGroundTriangles": 175460,
     "omittedReferenceConnectors": [
@@ -59,25 +59,25 @@
     "bowl": {
       "min": [
         -158.19119262695312,
-        -0.05000000074505806,
-        -112.47119903564453
+        0,
+        -112.46858978271484
       ],
       "max": [
-        139.51217651367188,
+        121.07051086425781,
         35.25519943237305,
-        112.47119903564453
+        112.46858978271484
       ]
     },
     "seats": {
       "min": [
-        -154.14605302389282,
-        0.4431900084018707,
-        -108.42103910938313
+        -154.27084186041472,
+        0.3736073672771454,
+        -108.5421831915055
       ],
       "max": [
-        134.9450246237256,
+        118.807846350143,
         36.187646245743046,
-        91.22039526741541
+        102.3603704663397
       ]
     },
     "circulation": {
@@ -88,7 +88,7 @@
       ],
       "max": [
         171.19119262695312,
-        35.270198822021484,
+        35.27119827270508,
         149.47120666503906
       ]
     },
@@ -96,7 +96,7 @@
       "min": [
         -67,
         11.970600005960465,
-        65.7
+        64.69999997615814
       ],
       "max": [
         67,
@@ -108,12 +108,12 @@
       "min": [
         83.25,
         -0.05000000074505806,
-        -56.65000009536743
+        -76.76619987042791
       ],
       "max": [
         206,
         50.06340001192093,
-        56.65000009536743
+        76.76619987042791
       ]
     },
     "displays": {
@@ -139,8 +139,8 @@
   "checks": [
     {
       "id": "uniform-concrete-bowl-bands",
-      "actual": 81,
-      "expected": 81,
+      "actual": 96,
+      "expected": 96,
       "pass": true
     }
   ],
@@ -158,7 +158,7 @@
     "fittedProfileCount": 17,
     "movedSeatParts": 0,
     "groundTriangles": 175460,
-    "totalVisualTriangles": 2046569,
+    "totalVisualTriangles": 2980733,
     "meshSamplerAgreementSamples": 63,
     "evidenceTogglePreservesGeometry": true,
     "unsupportedHolesAndVisibility": true

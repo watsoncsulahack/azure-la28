@@ -5,8 +5,42 @@ import {ENTRANCE_GLYPHS} from './entrance-glyphs.js?v=0.4.2';
 // Photo-guided parameters are kept separate from the archived scan-fit inputs.
 export function entranceLayout(spec) {
   const p=spec.parameters,d=spec.entranceRefinement.parameters;
+  const halfSpan=p.peristyleSpan/2;
+  const curve=.0028;
+  const joinAngle=THREE.MathUtils.degToRad(d.rimJoinAngleDegrees??41.25);
+  const joinX=(p.bowlLength/2-1.2)*Math.cos(joinAngle);
+  const joinZ=(p.bowlWidth/2-1.2)*Math.sin(joinAngle);
+  const wingSpan=joinZ-halfSpan;
   return {...d,streetHeight:p.streetHeight,wallX:p.peristyleX,depth:p.peristyleDepth,
-    halfSpan:p.peristyleSpan/2,curve:.0028,topX:p.peristyleX-p.peristyleDepth/2-2};
+    halfSpan,curve,topX:p.peristyleX-p.peristyleDepth/2-2,joinAngle,
+    wingStations:[
+      {x:p.peristyleX-curve*(halfSpan**2-(d.centralBayWidth/2)**2),z:halfSpan},
+      {x:joinX-3.5,z:halfSpan+wingSpan*.22,height:18.8},
+      {x:joinX+4.8,z:halfSpan+wingSpan*.27,height:18.8},
+      {x:joinX+4.8,z:halfSpan+wingSpan*.55,height:16.1},
+      {x:joinX-1.0,z:halfSpan+wingSpan*.63,height:16.1},
+      {x:joinX-1.0,z:halfSpan+wingSpan*.84,height:22.1},
+      {x:joinX,z:joinZ,height:p.rimHeight-p.streetHeight}
+    ]};
+}
+export function arcadeX(layout,z) {
+  return layout.wallX-layout.curve*Math.max(0,z*z-(layout.centralBayWidth/2)**2);
+}
+function wingX(layout,z) {
+  const offset=Math.abs(z);
+  const i=layout.wingStations.findIndex((station,index)=>index>0&&offset<=station.z);
+  if(i<1||offset<layout.halfSpan)return null;
+  const [a,b]=layout.wingStations.slice(i-1,i+1);
+  return THREE.MathUtils.lerp(a.x,b.x,(offset-a.z)/(b.z-a.z));
+}
+export function wingSeatLimit(layout,z) {
+  const offset=Math.abs(z);
+  if(offset<layout.halfSpan)return null;
+  const rim=layout.wingStations.at(-1);
+  if(offset>rim.z+3)return null;
+  // Clear the inner faces, the wider pylon foot and the seat assemblies.
+  const x=wingX(layout,Math.min(offset,rim.z));
+  return x-5.5+Math.max(0,offset-rim.z)*2;
 }
 export const terraceHalfWidth=(l,t)=>THREE.MathUtils.lerp(l.lowerHalfWidth,l.halfSpan,t);
 export const terraceX=(l,t,z)=>l.topX-l.curve*z*z-l.terraceRun*(1-t);
@@ -19,7 +53,7 @@ export function entranceHeightAt(l,x,z) {
   return Math.ceil(Math.max(1e-9,t)*rows)/rows*l.streetHeight;
 }
 
-export function buildEntranceDetails(spec,{peristyle,box,cylinder,walkables,navigationSurfaces,bays,stone,slab,cardinal,dark}) {
+export function buildEntranceDetails(spec,{peristyle,box,cylinder,walkables,navigationSurfaces,colliders,bays,stone,slab,cardinal,dark}) {
   const l=entranceLayout(spec),p=spec.parameters;
   const sourceImageIds=spec.entranceRefinement.sourceImageIds;
   const mark=(o,extra={})=>{o.userData={...o.userData,evidenceClass:'PHOTO_GUIDED_ESTIMATE',sourceImageIds,
@@ -140,11 +174,37 @@ export function buildEntranceDetails(spec,{peristyle,box,cylinder,walkables,navi
   box(facade,'central-parapet-crown',[p.peristyleDepth+.45,.9,4.0],[p.peristyleX,p.streetHeight+l.centralTowerHeight+.4,0],stone);
   const wings=group('peristyle-end-pavilions');
   for(const sign of [-1,1]){
-    const z=sign*(l.halfSpan+2.0),x=p.peristyleX-l.curve*z*z;
-    box(wings,`peristyle-end-pavilion-${sign}`,[p.peristyleDepth,18.1,4],[x,p.streetHeight+9.05,z],stone);
-    box(wings,`peristyle-end-coping-${sign}`,[p.peristyleDepth+.4,.4,4.3],[x,p.streetHeight+18.2,z],slab);
-    if(sign>0)continue; // Opposite pavilion has a commemorative treatment, not a matching clock.
-    const clock=group(`peristyle-clock-${sign}`,wings);clock.position.set(x-p.peristyleDepth/2-.07,p.streetHeight+14.5,z);clock.rotation.y=-Math.PI/2;
+    const side=sign<0?'north':'south';
+    const wing=group(`peristyle-${side}-wing`,wings);
+    for(let i=1;i<l.wingStations.length;i++){
+      const a=l.wingStations[i-1],b=l.wingStations[i];
+      const dx=b.x-a.x,dz=sign*(b.z-a.z),length=Math.hypot(dx,dz);
+      const centerX=(a.x+b.x)/2,centerZ=sign*(a.z+b.z)/2;
+      const angle=Math.atan2(dx,dz);
+      const thickness=i===1?3.8:2.8;
+      const wall=box(wing,`peristyle-${side}-wall-${i}`,[thickness,b.height,length+thickness],[centerX,l.streetHeight+b.height/2,centerZ],stone);
+      wall.rotation.y=angle;
+      colliders.push(new THREE.Box3().setFromObject(wall));
+      const cap=box(wing,`peristyle-${side}-coping-${i}`,[thickness+.35,.35,length+thickness+.15],[centerX,l.streetHeight+b.height+.175,centerZ],slab);
+      cap.rotation.y=angle;
+    }
+    const end=l.wingStations.at(-1),middle=l.wingStations[2];
+    box(wing,`peristyle-${side}-outer-pylon`,[5.5,end.height,5.4],[end.x,l.streetHeight+end.height/2,sign*(end.z-2)],stone,false,true);
+    box(wing,`peristyle-${side}-outer-pylon-cap`,[5.9,.38,5.8],[end.x,l.streetHeight+end.height+.19,sign*(end.z-2)],slab);
+    const officeX=Math.max(end.x,middle.x)+3,officeZ=sign*(end.z-3.3),officeHeight=6.2,officeDepth=13,officeWidth=13;
+    box(wing,`peristyle-${side}-office`,[officeDepth,officeHeight,officeWidth],[officeX,l.streetHeight+officeHeight/2,officeZ],stone,false,true);
+    box(wing,`peristyle-${side}-office-roof`,[officeDepth+.4,.42,officeWidth+.4],[officeX,l.streetHeight+officeHeight+.21,officeZ],slab);
+    for(const offset of [-4.3,-2.15,0,2.15,4.3]){
+      box(wing,`peristyle-${side}-office-window-${offset}`,[.12,2.3,1.65],[officeX+officeDepth/2+.04,l.streetHeight+3.15,officeZ+offset],dark);
+    }
+    if(sign>0)continue; // The historic clock is on the north pavilion.
+    const clock=group(`peristyle-clock-${sign}`,wing);
+    const clockWall=wing.getObjectByName('peristyle-north-wall-1');
+    const normal=new THREE.Vector3(1,0,0).applyEuler(clockWall.rotation);
+    if(normal.x>0)normal.negate();
+    clock.position.copy(clockWall.position).addScaledVector(normal,1.97);
+    clock.position.y=l.streetHeight+14.5;
+    clock.rotation.y=Math.atan2(normal.x,normal.z);
     mesh(clock,`clock-bezel-${sign}`,new THREE.TorusGeometry(1.2,.045,6,48),bronze);
     for(let hour=1;hour<=12;hour++){
       const a=hour*Math.PI/6,m=new THREE.Mesh(new THREE.BoxGeometry(.055,.19,.045),bronze);m.name=`clock-tick-${sign}-${hour}`;m.position.set(Math.sin(a)*1.0,Math.cos(a)*1.0,0);m.rotation.z=-a;clock.add(m);
@@ -159,7 +219,7 @@ export function buildEntranceDetails(spec,{peristyle,box,cylinder,walkables,navi
   // Memorial plaques and circular medallions repeat at the real piers.
   for(const bay of bays){
     if(bay.index===7)continue;
-    const z=bay.z+bay.width/2-.42,x=p.peristyleX-l.curve*z*z;
+    const z=bay.z+bay.width/2-.42,x=arcadeX(l,z);
     for(const sign of [-1,1]){
       box(facade,`pier-plaque-${bay.index}-${sign}`,[.07,.95,.48],[x+sign*(p.peristyleDepth/2+.055),p.streetHeight+2.7,z],bronze);
       const med=mesh(facade,`arch-medallion-${bay.index}-${sign}`,new THREE.TorusGeometry(.29,.045,6,24),trim);med.rotation.y=Math.PI/2;med.position.set(x+sign*(p.peristyleDepth/2+.05),p.streetHeight+l.smallOpeningHeight+1.0,z);
@@ -174,8 +234,12 @@ export function buildEntranceDetails(spec,{peristyle,box,cylinder,walkables,navi
     const m=mesh(parent,name,mergeGeometries(parts),gateMetal);parts.forEach(g=>g.dispose());return m;
   }
   for(const bay of bays){
-    const g=group(`arch-gate-${String(bay.index+1).padStart(2,'0')}`,gates),width=bay.opening;
-    g.position.set(bay.x+p.peristyleDepth/2+.15,p.streetHeight,bay.z-width/2);
+    const g=group(`arch-gate-${String(bay.index+1).padStart(2,'0')}`,gates);
+    const minZ=bay.z-bay.opening/2,maxZ=bay.z+bay.opening/2;
+    const minX=arcadeX(l,minZ),maxX=arcadeX(l,maxZ);
+    const width=Math.hypot(maxX-minX,bay.opening);
+    g.position.set(minX+l.depth/2+.15,l.streetHeight,minZ);
+    g.rotation.y=Math.atan2(maxX-minX,bay.opening);
     if(bay.index!==7){gateLeaf(g,'barred-gate-panel-'+bay.index,width,2.35);mark(g,{state:'closed schematic grille',placementEstimated:true});}
     else{
       // Two swung leaves keep the central inspection passage open.
@@ -188,7 +252,7 @@ export function buildEntranceDetails(spec,{peristyle,box,cylinder,walkables,navi
   const flags=group('entrance-flags');
   for(const bay of bays){
     if(bay.index===7)continue;
-    const z=bay.z+bay.width/2-.4,x=p.peristyleX-l.curve*z*z+p.peristyleDepth/2+.35;
+    const z=bay.z+bay.width/2-.4,x=arcadeX(l,z)+p.peristyleDepth/2+.35;
     const base=p.streetHeight+p.smallArchHeight-1.2,top=base+l.flagPoleHeight;
     cylinder(flags,`entrance-flagpole-${bay.index}`,.045,.075,l.flagPoleHeight,[x,(base+top)/2,z],metal,8);
     const ball=mesh(flags,`flagpole-finial-${bay.index}`,new THREE.SphereGeometry(.11,8,6),silver);ball.position.set(x,top+.09,z);

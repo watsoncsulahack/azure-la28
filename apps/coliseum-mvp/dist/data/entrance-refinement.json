@@ -1,14 +1,15 @@
 {
-  "revision": "0.4.2",
-  "scope": "Photo-guided peristyle entrance, pale terrace banks and red central stair; gates, handrails, flags, facade lettering and Olympic rings.",
+  "revision": "0.4.3",
+  "scope": "East peristyle with a continuous curved arcade, stepped north and south retaining walls, outer pylons and office wings.",
   "sourceImageIds": [
+    "USC-COL-001",
     "USC-COL-005",
     "USC-COL-006",
     "USC-COL-009",
     "USC-COL-011",
     "USC-COL-014"
   ],
-  "method": "Manual architectural interpretation with shared proportions, constant-rise steps and repeated details. No photogrammetric camera solution or measured image fit has been established.",
+  "method": "The annotated aerial identifies the central arcade and the alternating front and return wall faces. The outline is photo-guided in the existing model frame. The join angle and wall heights, thicknesses and depths are estimated.",
   "syntheticDerivativesUsedForMeasurement": false,
   "physicalAcceptance": "NOT_VALIDATED",
   "parameters": {
@@ -23,7 +24,8 @@
     "stairSteps": 64,
     "centralStairWidth": 6,
     "sideStairWidth": 1.8,
-    "flagPoleHeight": 8.5
+    "flagPoleHeight": 8.5,
+    "rimJoinAngleDegrees": 41.25
   },
   "parameterEvidence": "All new dimensions are architectural estimates from uncalibrated original photographs, anchored only to the existing provisional stadium frame. Base scan-fit input parameters and source-reported count/height controls remain separately preserved.",
   "flags": "Permanent poles with schematic cardinal/gold cloth. Flag graphics and exact pole inventory are not an asserted event or historic configuration.",
@@ -34,13 +36,22 @@
     "Cleaned AI derivatives are excluded from geometric measurement."
   ],
   "provenancePolicy": {
-    "originalPhotographs": "Used to identify permanent features, repetition, colors and relative proportions.",
+    "originalPhotographs": "Used to identify permanent features, repetition, colors and relative proportions. The supplied colored traces identify wall transitions and the rim, with no scale assigned to the colored pixels.",
     "aiCleanedPhotographs": "Review hypotheses only; excluded from feature fitting, measurement and camera estimation.",
     "estimation": "Manual parameterization; no solved photo cameras, bundle adjustment or new measured dimensions.",
     "archCountAndCauldronHeight": "Source-reported controls preserved from the original venue inputs.",
     "exactScaleAndRegistration": "Provisional; no independent control points."
   },
   "sources": [
+    {
+      "id": "USC-COL-001",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Los_Angeles_Memorial_Coliseum.png",
+      "creator": "Quintin Soloviev",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "sha256": "ee10547ed224570e2c3f55037653ec4d2363499886f90674ceab079fb436a2c8",
+      "featuresUsed": "Rim silhouette, steps and returns of the wings, office masses and curved arcade. User annotation guided the interpretation."
+    },
     {
       "id": "USC-COL-005",
       "source_url": "https://commons.wikimedia.org/wiki/File:LA_Coliseum_America250_July_4_II.jpg",
@@ -101,6 +112,12 @@
     "peristyle/entrance-gates",
     "peristyle/entrance-flags",
     "peristyle/entrance-globe-pillars",
-    "peristyle/peristyle-end-pavilions"
+    "peristyle/peristyle-end-pavilions",
+    "peristyle/peristyle-end-pavilions/peristyle-{north,south}-wing"
+  ],
+  "planReferences": [
+    "https://www.lacoliseum.com/wp-content/uploads/2018/03/LAMC_Peristyle-OlympicPlaza_GA.pdf",
+    "https://www.lacoliseum.com/wp-content/uploads/2025/01/Promoter_Guide.pdf#page=30",
+    "https://npgallery.nps.gov/GetAsset/01d28312-f7fd-46da-9e9b-655126d0ecd2/#page=5"
   ]
 }

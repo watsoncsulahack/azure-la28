@@ -18,3 +18,11 @@
 .architecture-list{padding-left:1.4rem;color:#b8c7cf;font-size:1rem}.architecture-list li{margin:.85rem 0}.architecture-list strong{color:#d9e1e5}
 
 @media(max-height:600px){.quick-actions{max-width:calc(100vw - 32px);flex-wrap:wrap;justify-content:flex-end}}
+
+.seating-guide{margin:1.4rem 0;padding:1rem;border:1px solid #ffffff26;border-radius:8px}
+.seating-guide h3{margin:0 0 .4rem;font-size:1rem}
+.seating-guide label{margin-right:.5rem}
+.seating-guide select,.seating-guide button{min-height:42px;padding:.35rem .6rem;border:1px solid #ffffff55;border-radius:6px;background:#253b46;color:#edf2f1;font:inherit}
+.seating-guide button{margin-left:.3rem}
+.seating-guide button:disabled,.seating-guide select:disabled{opacity:.5}
+.seating-guide p:last-child:empty{display:none}

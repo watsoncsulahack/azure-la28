@@ -1,5 +1,6 @@
 import {readFile} from 'node:fs/promises';
 import {spawnSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
 const root=new URL('../',import.meta.url);
 const spec=JSON.parse(await readFile(new URL('dist/data/venue.json',root)));
 // The report command creates the evidence manifest after all checks.
@@ -8,7 +9,7 @@ const manifest=JSON.parse(await readFile(new URL('dist/data/manifest.json',root)
 if(manifest.revision!==spec.revision||!manifest.observationMetadata)throw Error('Run npm run report before packaging');
 const result=spawnSync('python',['-c',`from pathlib import Path
 import zipfile
-root=Path(${JSON.stringify(root.pathname)})
+root=Path(${JSON.stringify(fileURLToPath(root))})
 with zipfile.ZipFile(root/'dist/coliseum-mvp-source.zip','w',zipfile.ZIP_DEFLATED) as z:
  for name in ['README.md','SOURCE.json','package.json','package-lock.json','scripts','dist']:
   p=root/name

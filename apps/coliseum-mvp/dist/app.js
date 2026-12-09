@@ -1,13 +1,13 @@
 import * as THREE from './vendor/three.module.js';
 import {OrbitControls} from './vendor/OrbitControls.js';
-import {buildVenue,checkModel} from './model.js?v=0.4.2';
-import {moveAgent,findSurface,movementVector,EXPLORE_SPEED,FAST_SPEED} from './navigation.js?v=0.4.2';
-import {attachJoystick} from './joystick.js?v=0.4.2';
-import {createMapCamera,resizeMapCamera,createOrbitCamera,fitOrbitCamera,zoomOrbitCamera} from './cameras.js?v=0.4.2';
-import {attachLookControls} from './touch-look.js?v=0.4.2';
-import {buildEvidenceOverlay} from './geospatial-overlay.js?v=0.4.2';
-import {loadNativeSurface} from './native-surface.js?v=0.4.2';
-import {setEvidenceColors} from './hybrid-model.js?v=0.4.2';
+import {buildVenue,checkModel} from './model.js?v=0.4.5';
+import {moveAgent,findSurface,movementVector,EXPLORE_SPEED,FAST_SPEED} from './navigation.js?v=0.4.5';
+import {attachJoystick} from './joystick.js?v=0.4.5';
+import {createMapCamera,resizeMapCamera,createOrbitCamera,fitOrbitCamera,zoomOrbitCamera} from './cameras.js?v=0.4.5';
+import {attachLookControls} from './touch-look.js?v=0.4.5';
+import {buildEvidenceOverlay} from './geospatial-overlay.js?v=0.4.5';
+import {loadNativeSurface} from './native-surface.js?v=0.4.5';
+import {setEvidenceColors} from './hybrid-model.js?v=0.4.5';
 
 const $=s=>document.querySelector(s);
 let toastTimer;
@@ -15,7 +15,7 @@ function toast(message){$('#toast').textContent=message;$('#toast').classList.ad
 function download(data,name,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);}
 
 async function main(){
-  const spec=await fetch('./data/venue.json?v=0.4.2').then(r=>{if(!r.ok)throw Error('Model inputs could not be loaded.');return r.json();});
+  const spec=await fetch('./data/venue.json?v=0.4.5').then(r=>{if(!r.ok)throw Error('Model inputs could not be loaded.');return r.json();});
   const viewport=$('#viewport'),touchDevice=matchMedia('(pointer:coarse)').matches,motionQuery=matchMedia('(prefers-reduced-motion:reduce)');
   let renderer;
   try{renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});}catch{throw Error('This viewer requires WebGL and hardware acceleration.');}
@@ -43,17 +43,17 @@ async function main(){
   try{nativeData=await loadNativeSurface();}catch(error){nativeError=error;console.warn(error);}
   let hybridFit=null,comparison=null,hybridError=null;
   try{
-    const r=await fetch('./data/hybrid-fit.json?v=0.4.2');if(!r.ok)throw Error('Hybrid fit unavailable');hybridFit=await r.json();
+    const r=await fetch('./data/hybrid-fit.json?v=0.4.5');if(!r.ok)throw Error('Hybrid fit unavailable');hybridFit=await r.json();
     if(hybridFit.revision!==spec.revision||JSON.stringify(hybridFit.sourceHashes)!==JSON.stringify(nativeData?.metadata.sources.map(s=>s.sha256)))throw Error('Hybrid source/version mismatch');
   }catch(error){hybridError=error;hybridFit=null;console.warn(error);}
-  try{const r=await fetch('./data/hybrid-comparison.json?v=0.4.2');if(r.ok)comparison=await r.json();}catch(error){console.warn(error);}
+  try{const r=await fetch('./data/hybrid-comparison.json?v=0.4.5');if(r.ok)comparison=await r.json();}catch(error){console.warn(error);}
   let geometryMode=hybridFit&&nativeData?'hybrid':nativeData?'native':'reference';
   const models={};
   function getModel(kind){return models[kind]??=buildVenue(spec,{mode:kind,nativeData,hybridFit,includeScan:true});}
   let model=getModel(geometryMode);scene.add(model.root);
   // GIS evidence is a visual-only layer. It is intentionally excluded from walkables/colliders.
   let evidence=null;
-  try{const r=await fetch('./data/geospatial-evidence.json?v=0.4.2');if(!r.ok)throw Error('GIS unavailable');evidence=await r.json();}catch(error){console.warn(error);}
+  try{const r=await fetch('./data/geospatial-evidence.json?v=0.4.5');if(!r.ok)throw Error('GIS unavailable');evidence=await r.json();}catch(error){console.warn(error);}
   const overlay=evidence?buildEvidenceOverlay(spec,evidence):{group:new THREE.Group(),streets:0,curbRamps:0};
   scene.add(overlay.group);
   overlay.group.visible=true;
@@ -154,11 +154,15 @@ async function main(){
       model.components.seats.visible=$('#seats-toggle').checked;renderer.shadowMap.needsUpdate=true;
     }
     setMode('orbit');
-    const exterior=side==='exterior',target=new THREE.Vector3(exterior?p.peristyleX:116,p.streetHeight+(exterior?13:1),0);
-    orbitControls.target.copy(target);orbitCamera.position.set(...(exterior?[224,40,35]:[48,36,-65]));
+    const exterior=side==='exterior',target=new THREE.Vector3(exterior?p.peristyleX-7:116,p.streetHeight+(exterior?13:1),0);
+    orbitControls.target.copy(target);
+    if(exterior){
+      const distanceScale=Math.max(1,1.25/orbitCamera.aspect);
+      orbitCamera.position.copy(target).addScaledVector(new THREE.Vector3(152,87,9),distanceScale);
+    }else orbitCamera.position.set(48,36,-65);
     orbitCamera.lookAt(target);orbitControls.update();
     $('#location-name').textContent=exterior?'Historic entrance':'Peristyle stairs';
-    $('#location-detail').textContent=exterior?'Lettering, rings, gates and flags':'Pale terraces, red central stair and handrails';
+    $('#location-detail').textContent=exterior?'Curved arcade, retaining walls and pylons':'Pale terraces, red central stair and handrails';
     $('#places-dialog').close();viewport.focus({preventScroll:true});
   }
   $('#entrance-view').addEventListener('click',()=>focusEntrance('exterior'));
@@ -187,15 +191,55 @@ async function main(){
     $('#geometry-status').textContent=geometryMode==='hybrid'?'Hybrid · uniform rows + observed ground':geometryMode==='native'?'LiDAR · 1 m visible surfaces · gaps retained':nativeError?'Reference only · LiDAR failed to load':'Reference · estimated architectural geometry';
     $('#geometry-status').dataset.state=geometryMode;
     $('#seats-toggle').disabled=geometryMode==='native';
+    $('#seating-section').disabled=geometryMode==='native';
+    $('#seating-focus').disabled=geometryMode==='native'||!$('#seating-section').value;
     $('#scan-toggle').disabled=geometryMode==='reference';
     $('#evidence-toggle').disabled=geometryMode!=='hybrid';$('#evidence-legend').hidden=geometryMode!=='hybrid'||!$('#evidence-toggle').checked;
     $('.tower-places').hidden=geometryMode==='native';
-    $('#export-model').textContent=`Download ${geometryMode==='hybrid'?'hybrid':geometryMode==='native'?'LiDAR surface':'reference'} GLB (0.4.2)`;
+    $('#export-model').textContent=`Download ${geometryMode==='hybrid'?'hybrid':geometryMode==='native'?'LiDAR surface':'reference'} GLB (0.4.5)`;
     document.querySelectorAll('[data-place] small').forEach(node=>{
       node.dataset.referenceText??=node.textContent;
       node.textContent=geometryMode==='hybrid'?'Inspect hybrid geometry nearby':geometryMode==='native'?'Inspect supported surface nearby':node.dataset.referenceText;
     });
   }
+  const seating=model.seatingSummary??getModel('reference').seatingSummary;
+  const sections=new Map();
+  for(const level of [...seating.bowl,{level:400,sections:seating.club.sections}]){
+    const group=document.createElement('optgroup');
+    group.label=level.level+' level';
+    for(const section of level.sections){
+      sections.set(section.id,section);
+      const option=new Option(section.id,section.id);
+      option.disabled=!section.target;
+      group.append(option);
+    }
+    $('#seating-section').append(group);
+  }
+  $('#seating-capacity').textContent=`${seating.permanentSeatCount.toLocaleString()} published permanent seats · ${seating.renderedSeats.toLocaleString()} estimated seats in the model`;
+  $('#seating-section').addEventListener('change',e=>{
+    const section=sections.get(e.target.value);
+    $('#seating-focus').disabled=!section?.target||geometryMode==='native';
+    const rowRange=section?.rowRange;
+    const rowCount=rowRange?rowRange[1]-rowRange[0]+1:0;
+    const clippedLabel=rowRange&&section.renderedRows<rowCount?` (${section.renderedRows} modeled)`:'';
+    const rowLabel=rowRange?`Rows ${rowRange.join('–')}${clippedLabel} · `:'';
+    $('#seating-section-status').textContent=section?`${rowLabel}${section.renderedSeats.toLocaleString()} modeled seats · ${section.nominalWidthInches} in nominal width`:'';
+  });
+  $('#seating-focus').addEventListener('click',()=>{
+    const section=sections.get($('#seating-section').value);
+    if(!section?.target||geometryMode==='native')return;
+    setMode('orbit');
+    const target=new THREE.Vector3(...section.target);
+    const offset=new THREE.Vector3(-target.x,0,-target.z).normalize().multiplyScalar(52);
+    offset.y=57;
+    orbitControls.target.copy(target);
+    orbitCamera.position.copy(target).add(offset);
+    orbitCamera.lookAt(target);
+    orbitControls.update();
+    $('#location-name').textContent=`Section ${section.id}`;
+    $('#location-detail').textContent='Estimated seating layout';
+    $('#help-dialog').close();
+  });
   $('#geometry-select').addEventListener('change',e=>{
     if(e.target.value==='native'&&!nativeData){updateGeometryUI();toast('LiDAR assets could not load. Reload to retry.');return;}
     if(e.target.value==='hybrid'&&(!hybridFit||!nativeData)){updateGeometryUI();toast('Hybrid data unavailable. Reload to retry.');return;}

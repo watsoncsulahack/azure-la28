@@ -1,37 +1,41 @@
 {
-  "viewerVersion": "0.4.2",
+  "viewerVersion": "0.4.5",
   "files": {
     "index.html": {
-      "bytes": 13725,
-      "sha256": "b228a769bc2d20b8479f4cce6c87d9b20d1f98af542009735b913ccb2b6a7c05"
+      "bytes": 13961,
+      "sha256": "9cd7cd5cdfe10ff9e51c6d6f1909484278a2d35a627376b58e47f04311104a0c"
     },
     "style.css": {
-      "bytes": 16367,
-      "sha256": "09fca98a93e2c229f8617bf596f9fa2dd58ed3c0648c8d9ae03fd1a414b02800"
+      "bytes": 16886,
+      "sha256": "b34374b23f96771e6bad005cb53bf30f462d922a53cf20ce6984b7001f23e7c2"
     },
     "model.js": {
-      "bytes": 25066,
-      "sha256": "e48abda93f8c3122c45bade4e663ad017a6b506fb9898c0791589fc0ac4a01a1"
+      "bytes": 27974,
+      "sha256": "434abfbd07407efcb556a1910c7c9daf5e95886b8364ffa8d28a63fb3f86901a"
     },
     "hybrid-model.js": {
-      "bytes": 9937,
-      "sha256": "73f7660996c48feffea21d4a233c5b9ea6adb5c045ac4727a325e7a1e5ad9319"
+      "bytes": 9999,
+      "sha256": "0c6353e48592737bdab452200651c3bbb3a0801ae1b89c4d1bb5f2858eb9dcac"
     },
     "app.js": {
-      "bytes": 27642,
-      "sha256": "fd61ebf9363c9deb68b4ddc14e1d85a800caa035cfd894d23ff275a7bdfe314c"
+      "bytes": 29994,
+      "sha256": "efb38191ac6d7e1b4b177096990d97dee5588e2ba8fef740bddca4d23e0956e1"
     },
     "entrance.js": {
-      "bytes": 15122,
-      "sha256": "6c64e64f7ffa279b6003188efa7ccd1ab4d7b87c00ed3ac93aa81cb72d87f45a"
+      "bytes": 18455,
+      "sha256": "af6668f7964871edac07ae4c2997fae9fe47e4d028b644e9a2709706fa2b84f0"
     },
     "entrance-glyphs.js": {
       "bytes": 14798,
       "sha256": "0c1698451f7b11ffbe70e2bdee7bb9fdd651d6d6e1db43be29fb18cbb56da88e"
     },
+    "seating.js": {
+      "bytes": 4110,
+      "sha256": "77dde55337717c400110f34f5f13272d96ad6f7e6603cd579f77ffb684396d34"
+    },
     "navigation.js": {
       "bytes": 4225,
-      "sha256": "92e9415fc6699d71da96d7a14614e59007ffa82969ab1607dbc23cb71aa49c63"
+      "sha256": "f1b354a1996b5b59e4d8149d5ad630a1cdf275febacdbc1af454a973751e7852"
     },
     "cameras.js": {
       "bytes": 1788,
@@ -42,56 +46,60 @@
       "sha256": "4f3894de8c146fc7ab7a6f177bd1c9c230d2f2cd43d21db1e0d4ffecc67d6a66"
     },
     "data/entrance-refinement.json": {
-      "bytes": 5709,
-      "sha256": "c1626115e3a0f8ecb0c574cb34bd71a27a97f523abd4bb2a6cffc7a6abe18810"
+      "bytes": 6776,
+      "sha256": "a0ec4df94e0a980651e63e8e9cfa20c4a95536146c19f2fe9f965fdf691511fd"
     },
-    "coliseum-hybrid-0.4.2.glb": {
-      "bytes": 25200824,
-      "sha256": "1bab7880fa65ad0699e620c39b72a993a776e04e3b22afefb66884d15f6e8fe1"
+    "data/seating-reference.json": {
+      "bytes": 5816,
+      "sha256": "a1b0e1ea974a5ee16b2dd61f9e7a405bcebd50600b8864df4788a3c63ed7d0d7"
     },
-    "coliseum-0.4.2.glb": {
+    "coliseum-hybrid-0.4.5.glb": {
+      "bytes": 33829264,
+      "sha256": "fdd23e1436af6cb93bc24967a57d30a67eef9120418a138fd7765226728e870e"
+    },
+    "coliseum-0.4.5.glb": {
       "bytes": 10083544,
-      "sha256": "87e20e29a6b2b79ac17f1be3f96ee02f3872cc562bceb251efeef77bd68bb04e"
+      "sha256": "6f04c54b8ac999d684741a7d38a9223ad10f60ffae105e62f16587655cc65952"
     },
-    "coliseum-reference-0.4.2.glb": {
-      "bytes": 21059412,
-      "sha256": "8d61c66f72fcd04ea228402dcdebab795e98171dd80e134dd8b763eb8c8c9dd4"
+    "coliseum-reference-0.4.5.glb": {
+      "bytes": 29683580,
+      "sha256": "e0a146eeb568f41515c15c83326a87a71f3a0c1b9a7e9f32980ce9d641337dcb"
     },
     "data/validation.json": {
-      "bytes": 25148,
-      "sha256": "ec209ae72e5fc5874f830e5d75e108af322b38606c5f0298135d9a5c4f14671a"
+      "bytes": 66890,
+      "sha256": "36ec961a60f6091cc72f264fdf0c399d1bd00d0147bd356adcd8f45b8e74510b"
     },
     "data/hybrid-validation.json": {
-      "bytes": 4390,
-      "sha256": "ebfc16dc7e301c07838fa7303c4e4662ce67ef50ada68459980b682eddd7b8a9"
+      "bytes": 4381,
+      "sha256": "956deb518de9c2d85e1b5b923305322956788712f8d2e1c83996f0b75f38c4fb"
     },
     "data/reference-validation.json": {
-      "bytes": 9648,
-      "sha256": "df9f4557c85dcd5a2ede0f75f0ba763350a8fba4ab6965f0faec8bb5e4878748"
+      "bytes": 9738,
+      "sha256": "bc04c21d8a2e73c68f1daabb08c7580aac7f8f0c9a5adc7b73fec4cf27543389"
     },
     "data/orbit-validation.json": {
       "bytes": 530,
       "sha256": "e882b0d86f3c7f0964c9defdea7913f14e93d5e790d95073cbb42d09484c44cd"
     },
     "data/browser-validation.json": {
-      "bytes": 584,
-      "sha256": "5dd2e8adb6bc249deefe686bebed79797f08a1f465ebfc4c4148154c4520faf9"
+      "bytes": 385,
+      "sha256": "a6a0c2bdb7a89ea834e61cc0bbe6968c73f80da7f40f3a1463f690845adf6e97"
     },
     "data/stadium-details-validation.json": {
-      "bytes": 480,
-      "sha256": "31258bf672e40c47e198cd40174ee2bb96fdd1903636d354bf82ba2e9296e38f"
+      "bytes": 38736,
+      "sha256": "a89da28dd9fe8ec11d79db817223114b65cff0c8ee2fe3ce26f2dc33fceb4d7a"
     },
     "data/entrance-validation.json": {
-      "bytes": 929,
-      "sha256": "97aa7c4743604f2d6508a5f69c503dc5a615207000efc6716852ac552a078402"
+      "bytes": 1058,
+      "sha256": "92b919e2757c8a36b6954ad5b83176dc0fc494ac49455ddd1f299cd19a1036bd"
     },
     "data/venue.json": {
-      "bytes": 18861,
-      "sha256": "5ee0fe5b52fa5aea05b8751e2086eb52423f20753e20abbd11771153f5ddc3bb"
+      "bytes": 28557,
+      "sha256": "e7b87f20237b564954cf325821937f53608b25083fd7f8f3c0906b59221607ce"
     },
     "data/manifest.json": {
-      "bytes": 51225,
-      "sha256": "4d745e2e913bef422c81c1f5b23b4a16f200bbb5133039230b54f06535973e00"
+      "bytes": 70788,
+      "sha256": "46656b7b37f8eb09f0a86034be9abb12aef8b6efe249dfeb4ff29752cb7bbe49"
     }
   }
 }

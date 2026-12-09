@@ -1,6 +1,6 @@
 {
   "revision": "0.4.0",
-  "generatorVersion": "0.4.2",
+  "generatorVersion": "0.4.5",
   "units": "meters",
   "targetPhysicalToleranceM": 0.3,
   "scope": "Generated geometry checked against chosen published controls. These are source-consistency checks, not independent measurements of the venue.",
@@ -16,7 +16,7 @@
     {
       "id": "historic-provisional-envelope-length",
       "measurementId": "M158",
-      "actual": 297.703369140625,
+      "actual": 279.26170349121094,
       "expected": 316.3824,
       "status": "BOUNDARY_UNRESOLVED",
       "reason": "Partial bowl group excludes the east opening; historic approximate overall ellipse endpoints are not equivalent. No pass/fail tolerance assigned."
@@ -166,25 +166,25 @@
     "bowl": {
       "min": [
         -158.19119262695312,
-        -0.05000000074505806,
-        -112.47119903564453
+        0,
+        -112.46858978271484
       ],
       "max": [
-        139.51217651367188,
+        121.07051086425781,
         35.25519943237305,
-        112.47119903564453
+        112.46858978271484
       ]
     },
     "seats": {
       "min": [
-        -154.14605302389282,
-        0.4431900084018707,
-        -108.42103910938313
+        -154.27084186041472,
+        0.3736073672771454,
+        -108.5421831915055
       ],
       "max": [
-        134.9450246237256,
+        118.807846350143,
         36.187646245743046,
-        91.22039526741541
+        102.3603704663397
       ]
     },
     "circulation": {
@@ -195,7 +195,7 @@
       ],
       "max": [
         226.5,
-        35.270198822021484,
+        35.27119827270508,
         200.5
       ]
     },
@@ -203,7 +203,7 @@
       "min": [
         -67,
         11.970600005960465,
-        65.7
+        64.69999997615814
       ],
       "max": [
         67,
@@ -215,12 +215,12 @@
       "min": [
         83.25,
         -0.05000000074505806,
-        -56.65000009536743
+        -76.76619987042791
       ],
       "max": [
         206,
         50.06340001192093,
-        56.65000009536743
+        76.76619987042791
       ]
     },
     "displays": {
@@ -252,7 +252,7 @@
         "seats",
         "circulation"
       ],
-      "description": "Eighty visual row bands, uniform interpolated bowl profiles, aisle gaps, seat spacing and the inner seating boundary are estimates. Instance count is not stadium capacity."
+      "description": "The 80 model rows and their division among the three seating levels are estimates. Section boundaries come from the 2024 USC football map, interpreted in the modeled bowl frame. Seat positions use row arc lengths and nominal widths with an estimated mounting allowance."
     },
     {
       "id": "A003",
@@ -311,7 +311,7 @@
         "peristyle",
         "circulation"
       ],
-      "description": "Entrance 0.4.2 is manually proportioned from original photo references. Terraces, stair count, rails, gates, lettering, rings and flagpoles are estimated; no synthetic inpainting pixels are treated as evidence."
+      "description": "The architecture was manually proportioned from original photographs and the supplied annotated aerial. Arcade curvature, stepped returns, flanking pylons, office masses, terraces and details remain estimates."
     }
   ],
   "independentPhysicalChecks": 0,
@@ -322,8 +322,8 @@
     "openCentralArch": true,
     "solidArchPier": true,
     "fieldAndBowlSurfaces": true,
-    "triangles": 1884012,
-    "visualSeatInstances": 45684
+    "triangles": 2818168,
+    "visualSeatInstances": 69062
   },
   "navigationChecks": {
     "axisMovement": true,

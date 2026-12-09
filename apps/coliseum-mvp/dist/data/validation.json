@@ -1,6 +1,6 @@
 {
   "revision": "0.4.0",
-  "generatorVersion": "0.4.2",
+  "generatorVersion": "0.4.5",
   "representation": "experimental-hybrid",
   "scope": "Uniform reference concrete terraces and estimated seating; scan-fitted field plane and native exterior ground",
   "physicalAcceptance": {
@@ -13,7 +13,7 @@
   "targetPhysicalToleranceM": 0.3,
   "changes": {
     "fittedMeshes": 0,
-    "regularizedMeshes": 81,
+    "regularizedMeshes": 96,
     "movedSeatParts": 0,
     "observedGroundTriangles": 175460,
     "omittedReferenceConnectors": [
@@ -59,25 +59,25 @@
     "bowl": {
       "min": [
         -158.19119262695312,
-        -0.05000000074505806,
-        -112.47119903564453
+        0,
+        -112.46858978271484
       ],
       "max": [
-        139.51217651367188,
+        121.07051086425781,
         35.25519943237305,
-        112.47119903564453
+        112.46858978271484
       ]
     },
     "seats": {
       "min": [
-        -154.14605302389282,
-        0.4431900084018707,
-        -108.42103910938313
+        -154.27084186041472,
+        0.3736073672771454,
+        -108.5421831915055
       ],
       "max": [
-        134.9450246237256,
+        118.807846350143,
         36.187646245743046,
-        91.22039526741541
+        102.3603704663397
       ]
     },
     "circulation": {
@@ -88,7 +88,7 @@
       ],
       "max": [
         171.19119262695312,
-        35.270198822021484,
+        35.27119827270508,
         149.47120666503906
       ]
     },
@@ -96,7 +96,7 @@
       "min": [
         -67,
         11.970600005960465,
-        65.7
+        64.69999997615814
       ],
       "max": [
         67,
@@ -108,12 +108,12 @@
       "min": [
         83.25,
         -0.05000000074505806,
-        -56.65000009536743
+        -76.76619987042791
       ],
       "max": [
         206,
         50.06340001192093,
-        56.65000009536743
+        76.76619987042791
       ]
     },
     "displays": {
@@ -139,8 +139,8 @@
   "checks": [
     {
       "id": "uniform-concrete-bowl-bands",
-      "actual": 81,
-      "expected": 81,
+      "actual": 96,
+      "expected": 96,
       "pass": true
     }
   ],
@@ -158,7 +158,7 @@
     "fittedProfileCount": 17,
     "movedSeatParts": 0,
     "groundTriangles": 175460,
-    "totalVisualTriangles": 2046569,
+    "totalVisualTriangles": 2980733,
     "meshSamplerAgreementSamples": 63,
     "evidenceTogglePreservesGeometry": true,
     "unsupportedHolesAndVisibility": true
@@ -168,11 +168,11 @@
     "actualDeformedTriangles": true,
     "interpretation": "Exploration only; Inferred uniform terraces and reference floors are not verified walking surfaces."
   },
-  "viewerVersion": "0.4.2",
+  "viewerVersion": "0.4.5",
   "defaultRepresentation": "hybrid",
   "referenceValidation": {
     "revision": "0.4.0",
-    "generatorVersion": "0.4.2",
+    "generatorVersion": "0.4.5",
     "units": "meters",
     "targetPhysicalToleranceM": 0.3,
     "scope": "Generated geometry checked against chosen published controls. These are source-consistency checks, not independent measurements of the venue.",
@@ -188,7 +188,7 @@
       {
         "id": "historic-provisional-envelope-length",
         "measurementId": "M158",
-        "actual": 297.703369140625,
+        "actual": 279.26170349121094,
         "expected": 316.3824,
         "status": "BOUNDARY_UNRESOLVED",
         "reason": "Partial bowl group excludes the east opening; historic approximate overall ellipse endpoints are not equivalent. No pass/fail tolerance assigned."
@@ -338,25 +338,25 @@
       "bowl": {
         "min": [
           -158.19119262695312,
-          -0.05000000074505806,
-          -112.47119903564453
+          0,
+          -112.46858978271484
         ],
         "max": [
-          139.51217651367188,
+          121.07051086425781,
           35.25519943237305,
-          112.47119903564453
+          112.46858978271484
         ]
       },
       "seats": {
         "min": [
-          -154.14605302389282,
-          0.4431900084018707,
-          -108.42103910938313
+          -154.27084186041472,
+          0.3736073672771454,
+          -108.5421831915055
         ],
         "max": [
-          134.9450246237256,
+          118.807846350143,
           36.187646245743046,
-          91.22039526741541
+          102.3603704663397
         ]
       },
       "circulation": {
@@ -367,7 +367,7 @@
         ],
         "max": [
           226.5,
-          35.270198822021484,
+          35.27119827270508,
           200.5
         ]
       },
@@ -375,7 +375,7 @@
         "min": [
           -67,
           11.970600005960465,
-          65.7
+          64.69999997615814
         ],
         "max": [
           67,
@@ -387,12 +387,12 @@
         "min": [
           83.25,
           -0.05000000074505806,
-          -56.65000009536743
+          -76.76619987042791
         ],
         "max": [
           206,
           50.06340001192093,
-          56.65000009536743
+          76.76619987042791
         ]
       },
       "displays": {
@@ -424,7 +424,7 @@
           "seats",
           "circulation"
         ],
-        "description": "Eighty visual row bands, uniform interpolated bowl profiles, aisle gaps, seat spacing and the inner seating boundary are estimates. Instance count is not stadium capacity."
+        "description": "The 80 model rows and their division among the three seating levels are estimates. Section boundaries come from the 2024 USC football map, interpreted in the modeled bowl frame. Seat positions use row arc lengths and nominal widths with an estimated mounting allowance."
       },
       {
         "id": "A003",
@@ -483,7 +483,7 @@
           "peristyle",
           "circulation"
         ],
-        "description": "Entrance 0.4.2 is manually proportioned from original photo references. Terraces, stair count, rails, gates, lettering, rings and flagpoles are estimated; no synthetic inpainting pixels are treated as evidence."
+        "description": "The architecture was manually proportioned from original photographs and the supplied annotated aerial. Arcade curvature, stepped returns, flanking pylons, office masses, terraces and details remain estimates."
       }
     ],
     "independentPhysicalChecks": 0,
@@ -494,8 +494,8 @@
       "openCentralArch": true,
       "solidArchPier": true,
       "fieldAndBowlSurfaces": true,
-      "triangles": 1884012,
-      "visualSeatInstances": 45684
+      "triangles": 2818168,
+      "visualSeatInstances": 69062
     },
     "navigationChecks": {
       "axisMovement": true,
@@ -673,22 +673,22 @@
     ],
     "referenceComparison": {
       "scope": "Conditional provisional-frame shape diagnostic against actual reference navigation surfaces, on identical supported same-survey withheld records. No physical acceptance test.",
-      "eligibleReferenceReturns": 4842,
-      "comparedReturns": 4728,
-      "observedCoverageFraction": 0.976456009913259,
+      "eligibleReferenceReturns": 4851,
+      "comparedReturns": 4737,
+      "observedCoverageFraction": 0.9764996907854051,
       "referenceResidual": {
-        "count": 4728,
-        "signedMedianM": 5.707259847412111,
-        "medianAbsoluteM": 6.327260686645509,
-        "rmseM": 7.94448051531191,
+        "count": 4737,
+        "signedMedianM": 5.699831578947368,
+        "medianAbsoluteM": 6.299730450021844,
+        "rmseM": 7.921692920933343,
         "p95AbsoluteM": 16.984400305175782,
         "maxAbsoluteM": 22.364401373291017
       },
       "observedResidual": {
-        "count": 4728,
-        "signedMedianM": 0.0038363075256344636,
-        "medianAbsoluteM": 0.034635801315307635,
-        "rmseM": 1.4545784759983595,
+        "count": 4737,
+        "signedMedianM": 0.0038781356811536938,
+        "medianAbsoluteM": 0.03461806774139403,
+        "rmseM": 1.4531977203549395,
         "p95AbsoluteM": 0.18410246372222971,
         "maxAbsoluteM": 17.305992736816407
       }
@@ -734,12 +734,1745 @@
     }
   },
   "detailValidation": {
-    "viewerVersion": "0.4.2",
-    "rowsChecked": 160,
-    "seatsChecked": 91368,
+    "viewerVersion": "0.4.5",
+    "rowsChecked": 190,
+    "seatsChecked": 138124,
+    "seatingSummary": {
+      "permanentSeatCount": 76119,
+      "bowl": [
+        {
+          "level": 100,
+          "publishedSeats": 28460,
+          "renderedSeats": 26834,
+          "sections": [
+            {
+              "id": "101",
+              "rowRange": [
+                15,
+                43
+              ],
+              "renderedRows": 29,
+              "renderedSeats": 720,
+              "nominalWidthInches": 19,
+              "target": [
+                81.55,
+                11.15,
+                43.77
+              ]
+            },
+            {
+              "id": "102",
+              "rowRange": [
+                15,
+                43
+              ],
+              "renderedRows": 29,
+              "renderedSeats": 615,
+              "nominalWidthInches": 19,
+              "target": [
+                69.39,
+                11.55,
+                51.04
+              ]
+            },
+            {
+              "id": "103A",
+              "rowRange": [
+                1,
+                40
+              ],
+              "renderedRows": 40,
+              "renderedSeats": 540,
+              "nominalWidthInches": 20,
+              "target": [
+                60.22,
+                7.8,
+                47.73
+              ]
+            },
+            {
+              "id": "103B",
+              "rowRange": [
+                1,
+                40
+              ],
+              "renderedRows": 40,
+              "renderedSeats": 606,
+              "nominalWidthInches": 20,
+              "target": [
+                51.3,
+                7.69,
+                50.57
+              ]
+            },
+            {
+              "id": "104A",
+              "rowRange": [
+                1,
+                40
+              ],
+              "renderedRows": 40,
+              "renderedSeats": 671,
+              "nominalWidthInches": 20,
+              "target": [
+                41.4,
+                7.53,
+                52.95
+              ]
+            },
+            {
+              "id": "104B",
+              "rowRange": [
+                1,
+                39
+              ],
+              "renderedRows": 39,
+              "renderedSeats": 701,
+              "nominalWidthInches": 20,
+              "target": [
+                30.72,
+                7.26,
+                54.6
+              ]
+            },
+            {
+              "id": "105A",
+              "rowRange": [
+                1,
+                39
+              ],
+              "renderedRows": 39,
+              "renderedSeats": 770,
+              "nominalWidthInches": 20,
+              "target": [
+                18.98,
+                7.2,
+                56.05
+              ]
+            },
+            {
+              "id": "105B",
+              "rowRange": [
+                1,
+                39
+              ],
+              "renderedRows": 39,
+              "renderedSeats": 780,
+              "nominalWidthInches": 20,
+              "target": [
+                6.57,
+                7.15,
+                56.78
+              ]
+            },
+            {
+              "id": "106A",
+              "rowRange": [
+                1,
+                39
+              ],
+              "renderedRows": 39,
+              "renderedSeats": 794,
+              "nominalWidthInches": 20,
+              "target": [
+                -6.05,
+                7.17,
+                56.83
+              ]
+            },
+            {
+              "id": "106B",
+              "rowRange": [
+                1,
+                39
+              ],
+              "renderedRows": 39,
+              "renderedSeats": 748,
+              "nominalWidthInches": 20,
+              "target": [
+                -18.38,
+                7.24,
+                56.17
+              ]
+            },
+            {
+              "id": "107A",
+              "rowRange": [
+                1,
+                39
+              ],
+              "renderedRows": 39,
+              "renderedSeats": 718,
+              "nominalWidthInches": 20,
+              "target": [
+                -30.15,
+                7.27,
+                54.71
+              ]
+            },
+            {
+              "id": "107B",
+              "rowRange": [
+                1,
+                39
+              ],
+              "renderedRows": 39,
+              "renderedSeats": 634,
+              "nominalWidthInches": 20,
+              "target": [
+                -40.95,
+                7.41,
+                52.84
+              ]
+            },
+            {
+              "id": "108A",
+              "rowRange": [
+                1,
+                39
+              ],
+              "renderedRows": 39,
+              "renderedSeats": 612,
+              "nominalWidthInches": 20,
+              "target": [
+                -50.92,
+                7.52,
+                50.37
+              ]
+            },
+            {
+              "id": "108B",
+              "rowRange": [
+                1,
+                39
+              ],
+              "renderedRows": 39,
+              "renderedSeats": 521,
+              "nominalWidthInches": 20,
+              "target": [
+                -59.82,
+                7.63,
+                47.55
+              ]
+            },
+            {
+              "id": "109A",
+              "rowRange": [
+                1,
+                39
+              ],
+              "renderedRows": 39,
+              "renderedSeats": 424,
+              "nominalWidthInches": 20,
+              "target": [
+                -67.41,
+                7.92,
+                44.95
+              ]
+            },
+            {
+              "id": "109B",
+              "rowRange": [
+                1,
+                40
+              ],
+              "renderedRows": 40,
+              "renderedSeats": 397,
+              "nominalWidthInches": 20,
+              "target": [
+                -73.97,
+                8.27,
+                42.39
+              ]
+            },
+            {
+              "id": "110A",
+              "rowRange": [
+                1,
+                40
+              ],
+              "renderedRows": 40,
+              "renderedSeats": 320,
+              "nominalWidthInches": 20,
+              "target": [
+                -79.91,
+                8.89,
+                40.21
+              ]
+            },
+            {
+              "id": "110B",
+              "rowRange": [
+                1,
+                40
+              ],
+              "renderedRows": 40,
+              "renderedSeats": 300,
+              "nominalWidthInches": 20,
+              "target": [
+                -85.13,
+                8.99,
+                36.94
+              ]
+            },
+            {
+              "id": "111",
+              "rowRange": [
+                24,
+                43
+              ],
+              "renderedRows": 20,
+              "renderedSeats": 510,
+              "nominalWidthInches": 20,
+              "target": [
+                -95.78,
+                12.61,
+                36.25
+              ]
+            },
+            {
+              "id": "112",
+              "rowRange": [
+                1,
+                43
+              ],
+              "renderedRows": 43,
+              "renderedSeats": 698,
+              "nominalWidthInches": 20,
+              "target": [
+                -101.89,
+                9.88,
+                22.28
+              ]
+            },
+            {
+              "id": "113",
+              "rowRange": [
+                1,
+                43
+              ],
+              "renderedRows": 43,
+              "renderedSeats": 769,
+              "nominalWidthInches": 20,
+              "target": [
+                -106.54,
+                9.45,
+                11.35
+              ]
+            },
+            {
+              "id": "114",
+              "rowRange": [
+                10,
+                43
+              ],
+              "renderedRows": 34,
+              "renderedSeats": 646,
+              "nominalWidthInches": 20,
+              "target": [
+                -110.45,
+                10.6,
+                -0.35
+              ]
+            },
+            {
+              "id": "115",
+              "rowRange": [
+                1,
+                43
+              ],
+              "renderedRows": 43,
+              "renderedSeats": 769,
+              "nominalWidthInches": 20,
+              "target": [
+                -106.29,
+                9.44,
+                -12.01
+              ]
+            },
+            {
+              "id": "116",
+              "rowRange": [
+                1,
+                43
+              ],
+              "renderedRows": 43,
+              "renderedSeats": 778,
+              "nominalWidthInches": 20,
+              "target": [
+                -100.65,
+                9.44,
+                -22.71
+              ]
+            },
+            {
+              "id": "117",
+              "rowRange": [
+                1,
+                43
+              ],
+              "renderedRows": 43,
+              "renderedSeats": 820,
+              "nominalWidthInches": 20,
+              "target": [
+                -92.35,
+                9.4,
+                -31.94
+              ]
+            },
+            {
+              "id": "118A",
+              "rowRange": [
+                1,
+                39
+              ],
+              "renderedRows": 39,
+              "renderedSeats": 287,
+              "nominalWidthInches": 20,
+              "target": [
+                -84.74,
+                8.77,
+                -36.75
+              ]
+            },
+            {
+              "id": "118B",
+              "rowRange": [
+                1,
+                39
+              ],
+              "renderedRows": 39,
+              "renderedSeats": 286,
+              "nominalWidthInches": 20,
+              "target": [
+                -79.72,
+                8.69,
+                -39.93
+              ]
+            },
+            {
+              "id": "119A",
+              "rowRange": [
+                1,
+                39
+              ],
+              "renderedRows": 39,
+              "renderedSeats": 381,
+              "nominalWidthInches": 20,
+              "target": [
+                -73.95,
+                8.03,
+                -41.91
+              ]
+            },
+            {
+              "id": "119B",
+              "rowRange": [
+                1,
+                39
+              ],
+              "renderedRows": 39,
+              "renderedSeats": 420,
+              "nominalWidthInches": 20,
+              "target": [
+                -67.41,
+                7.95,
+                -45
+              ]
+            },
+            {
+              "id": "120A",
+              "rowRange": [
+                1,
+                39
+              ],
+              "renderedRows": 39,
+              "renderedSeats": 528,
+              "nominalWidthInches": 20,
+              "target": [
+                -59.85,
+                7.6,
+                -47.49
+              ]
+            },
+            {
+              "id": "120B",
+              "rowRange": [
+                1,
+                39
+              ],
+              "renderedRows": 39,
+              "renderedSeats": 607,
+              "nominalWidthInches": 20,
+              "target": [
+                -50.8,
+                7.54,
+                -50.44
+              ]
+            },
+            {
+              "id": "121A",
+              "rowRange": [
+                1,
+                39
+              ],
+              "renderedRows": 39,
+              "renderedSeats": 636,
+              "nominalWidthInches": 20,
+              "target": [
+                -41,
+                7.4,
+                -52.81
+              ]
+            },
+            {
+              "id": "121B",
+              "rowRange": [
+                1,
+                39
+              ],
+              "renderedRows": 39,
+              "renderedSeats": 715,
+              "nominalWidthInches": 20,
+              "target": [
+                -30.17,
+                7.27,
+                -54.7
+              ]
+            },
+            {
+              "id": "122A",
+              "rowRange": [
+                1,
+                39
+              ],
+              "renderedRows": 39,
+              "renderedSeats": 748,
+              "nominalWidthInches": 20,
+              "target": [
+                -18.48,
+                7.24,
+                -56.16
+              ]
+            },
+            {
+              "id": "122B",
+              "rowRange": [
+                1,
+                39
+              ],
+              "renderedRows": 39,
+              "renderedSeats": 792,
+              "nominalWidthInches": 20,
+              "target": [
+                -6.11,
+                7.19,
+                -56.88
+              ]
+            },
+            {
+              "id": "123A",
+              "rowRange": [
+                1,
+                39
+              ],
+              "renderedRows": 39,
+              "renderedSeats": 803,
+              "nominalWidthInches": 19,
+              "target": [
+                6.4,
+                7.15,
+                -56.79
+              ]
+            },
+            {
+              "id": "123B",
+              "rowRange": [
+                1,
+                39
+              ],
+              "renderedRows": 39,
+              "renderedSeats": 791,
+              "nominalWidthInches": 19,
+              "target": [
+                18.6,
+                7.25,
+                -56.18
+              ]
+            },
+            {
+              "id": "124A",
+              "rowRange": [
+                1,
+                39
+              ],
+              "renderedRows": 39,
+              "renderedSeats": 735,
+              "nominalWidthInches": 19,
+              "target": [
+                30.29,
+                7.26,
+                -54.66
+              ]
+            },
+            {
+              "id": "124B",
+              "rowRange": [
+                1,
+                39
+              ],
+              "renderedRows": 39,
+              "renderedSeats": 676,
+              "nominalWidthInches": 19,
+              "target": [
+                41.02,
+                7.39,
+                -52.78
+              ]
+            },
+            {
+              "id": "125A",
+              "rowRange": [
+                1,
+                43
+              ],
+              "renderedRows": 43,
+              "renderedSeats": 679,
+              "nominalWidthInches": 19,
+              "target": [
+                50.48,
+                8.25,
+                -51.86
+              ]
+            },
+            {
+              "id": "125B",
+              "rowRange": [
+                1,
+                43
+              ],
+              "renderedRows": 43,
+              "renderedSeats": 539,
+              "nominalWidthInches": 19,
+              "target": [
+                58.88,
+                8.77,
+                -50.05
+              ]
+            },
+            {
+              "id": "126",
+              "rowRange": [
+                15,
+                43
+              ],
+              "renderedRows": 29,
+              "renderedSeats": 656,
+              "nominalWidthInches": 19,
+              "target": [
+                68.72,
+                11.39,
+                -51.04
+              ]
+            },
+            {
+              "id": "127",
+              "rowRange": [
+                15,
+                43
+              ],
+              "renderedRows": 29,
+              "renderedSeats": 694,
+              "nominalWidthInches": 19,
+              "target": [
+                81.03,
+                11.16,
+                -44.11
+              ]
+            }
+          ]
+        },
+        {
+          "level": 200,
+          "publishedSeats": 20325,
+          "renderedSeats": 18326,
+          "sections": [
+            {
+              "id": "200",
+              "rowRange": [
+                1,
+                25
+              ],
+              "renderedRows": 25,
+              "renderedSeats": 888,
+              "nominalWidthInches": 19,
+              "target": [
+                103.3,
+                21.4,
+                50.05
+              ]
+            },
+            {
+              "id": "201",
+              "rowRange": [
+                1,
+                25
+              ],
+              "renderedRows": 25,
+              "renderedSeats": 884,
+              "nominalWidthInches": 19,
+              "target": [
+                86.87,
+                21.37,
+                61.48
+              ]
+            },
+            {
+              "id": "202",
+              "rowRange": [
+                3,
+                25
+              ],
+              "renderedRows": 23,
+              "renderedSeats": 765,
+              "nominalWidthInches": 19,
+              "target": [
+                69.47,
+                21.61,
+                70.45
+              ]
+            },
+            {
+              "id": "203A",
+              "rowRange": [
+                1,
+                21
+              ],
+              "renderedRows": 21,
+              "renderedSeats": 315,
+              "nominalWidthInches": 20,
+              "target": [
+                56.19,
+                20.41,
+                72.98
+              ]
+            },
+            {
+              "id": "203B",
+              "rowRange": [
+                1,
+                21
+              ],
+              "renderedRows": 21,
+              "renderedSeats": 330,
+              "nominalWidthInches": 20,
+              "target": [
+                46.63,
+                20.39,
+                75.61
+              ]
+            },
+            {
+              "id": "204A",
+              "rowRange": [
+                1,
+                18
+              ],
+              "renderedRows": 18,
+              "renderedSeats": 288,
+              "nominalWidthInches": 20,
+              "target": [
+                36.83,
+                19.85,
+                76.76
+              ]
+            },
+            {
+              "id": "209B",
+              "rowRange": [
+                1,
+                18
+              ],
+              "renderedRows": 18,
+              "renderedSeats": 246,
+              "nominalWidthInches": 20,
+              "target": [
+                -73.43,
+                19.91,
+                65.54
+              ]
+            },
+            {
+              "id": "210A",
+              "rowRange": [
+                1,
+                21
+              ],
+              "renderedRows": 21,
+              "renderedSeats": 317,
+              "nominalWidthInches": 20,
+              "target": [
+                -82.02,
+                20.58,
+                62.68
+              ]
+            },
+            {
+              "id": "210B",
+              "rowRange": [
+                1,
+                21
+              ],
+              "renderedRows": 21,
+              "renderedSeats": 315,
+              "nominalWidthInches": 20,
+              "target": [
+                -90.55,
+                20.6,
+                57.76
+              ]
+            },
+            {
+              "id": "211",
+              "rowRange": [
+                1,
+                25
+              ],
+              "renderedRows": 25,
+              "renderedSeats": 904,
+              "nominalWidthInches": 19,
+              "target": [
+                -103.16,
+                21.39,
+                50.12
+              ]
+            },
+            {
+              "id": "212",
+              "rowRange": [
+                1,
+                25
+              ],
+              "renderedRows": 25,
+              "renderedSeats": 864,
+              "nominalWidthInches": 19,
+              "target": [
+                -116.9,
+                21.39,
+                35.64
+              ]
+            },
+            {
+              "id": "213",
+              "rowRange": [
+                1,
+                25
+              ],
+              "renderedRows": 25,
+              "renderedSeats": 862,
+              "nominalWidthInches": 19,
+              "target": [
+                -126.21,
+                21.41,
+                18.51
+              ]
+            },
+            {
+              "id": "214",
+              "rowRange": [
+                1,
+                25
+              ],
+              "renderedRows": 25,
+              "renderedSeats": 839,
+              "nominalWidthInches": 19,
+              "target": [
+                -129.48,
+                21.42,
+                -0.45
+              ]
+            },
+            {
+              "id": "215",
+              "rowRange": [
+                1,
+                25
+              ],
+              "renderedRows": 25,
+              "renderedSeats": 855,
+              "nominalWidthInches": 19,
+              "target": [
+                -125.93,
+                21.41,
+                -19.27
+              ]
+            },
+            {
+              "id": "216",
+              "rowRange": [
+                1,
+                25
+              ],
+              "renderedRows": 25,
+              "renderedSeats": 856,
+              "nominalWidthInches": 19,
+              "target": [
+                -116.51,
+                21.4,
+                -36.2
+              ]
+            },
+            {
+              "id": "217",
+              "rowRange": [
+                1,
+                25
+              ],
+              "renderedRows": 25,
+              "renderedSeats": 890,
+              "nominalWidthInches": 19,
+              "target": [
+                -102.8,
+                21.38,
+                -50.42
+              ]
+            },
+            {
+              "id": "218A",
+              "rowRange": [
+                1,
+                21
+              ],
+              "renderedRows": 21,
+              "renderedSeats": 315,
+              "nominalWidthInches": 20,
+              "target": [
+                -90.29,
+                20.6,
+                -57.93
+              ]
+            },
+            {
+              "id": "218B",
+              "rowRange": [
+                1,
+                21
+              ],
+              "renderedRows": 21,
+              "renderedSeats": 300,
+              "nominalWidthInches": 20,
+              "target": [
+                -81.95,
+                20.57,
+                -62.69
+              ]
+            },
+            {
+              "id": "219A",
+              "rowRange": [
+                1,
+                21
+              ],
+              "renderedRows": 21,
+              "renderedSeats": 285,
+              "nominalWidthInches": 20,
+              "target": [
+                -73.66,
+                20.48,
+                -66.55
+              ]
+            },
+            {
+              "id": "219B",
+              "rowRange": [
+                1,
+                21
+              ],
+              "renderedRows": 21,
+              "renderedSeats": 304,
+              "nominalWidthInches": 20,
+              "target": [
+                -65.08,
+                20.48,
+                -70.06
+              ]
+            },
+            {
+              "id": "220A",
+              "rowRange": [
+                1,
+                21
+              ],
+              "renderedRows": 21,
+              "renderedSeats": 315,
+              "nominalWidthInches": 20,
+              "target": [
+                -55.99,
+                20.41,
+                -73.04
+              ]
+            },
+            {
+              "id": "220B",
+              "rowRange": [
+                1,
+                21
+              ],
+              "renderedRows": 21,
+              "renderedSeats": 336,
+              "nominalWidthInches": 20,
+              "target": [
+                -46.44,
+                20.41,
+                -75.69
+              ]
+            },
+            {
+              "id": "221A",
+              "rowRange": [
+                1,
+                21
+              ],
+              "renderedRows": 21,
+              "renderedSeats": 332,
+              "nominalWidthInches": 20,
+              "target": [
+                -36.57,
+                20.37,
+                -77.77
+              ]
+            },
+            {
+              "id": "221B",
+              "rowRange": [
+                1,
+                21
+              ],
+              "renderedRows": 21,
+              "renderedSeats": 344,
+              "nominalWidthInches": 20,
+              "target": [
+                -26.43,
+                20.35,
+                -79.38
+              ]
+            },
+            {
+              "id": "222A",
+              "rowRange": [
+                1,
+                21
+              ],
+              "renderedRows": 21,
+              "renderedSeats": 342,
+              "nominalWidthInches": 20,
+              "target": [
+                -15.94,
+                20.36,
+                -80.51
+              ]
+            },
+            {
+              "id": "222B",
+              "rowRange": [
+                1,
+                21
+              ],
+              "renderedRows": 21,
+              "renderedSeats": 359,
+              "nominalWidthInches": 20,
+              "target": [
+                -5.28,
+                20.39,
+                -81.13
+              ]
+            },
+            {
+              "id": "223A",
+              "rowRange": [
+                1,
+                21
+              ],
+              "renderedRows": 21,
+              "renderedSeats": 336,
+              "nominalWidthInches": 20,
+              "target": [
+                5.37,
+                20.41,
+                -81.16
+              ]
+            },
+            {
+              "id": "223B",
+              "rowRange": [
+                1,
+                21
+              ],
+              "renderedRows": 21,
+              "renderedSeats": 351,
+              "nominalWidthInches": 20,
+              "target": [
+                16.03,
+                20.36,
+                -80.51
+              ]
+            },
+            {
+              "id": "224A",
+              "rowRange": [
+                1,
+                21
+              ],
+              "renderedRows": 21,
+              "renderedSeats": 336,
+              "nominalWidthInches": 20,
+              "target": [
+                26.45,
+                20.41,
+                -79.48
+              ]
+            },
+            {
+              "id": "224B",
+              "rowRange": [
+                1,
+                21
+              ],
+              "renderedRows": 21,
+              "renderedSeats": 336,
+              "nominalWidthInches": 20,
+              "target": [
+                36.56,
+                20.41,
+                -77.84
+              ]
+            },
+            {
+              "id": "225A",
+              "rowRange": [
+                1,
+                25
+              ],
+              "renderedRows": 25,
+              "renderedSeats": 400,
+              "nominalWidthInches": 19,
+              "target": [
+                46.21,
+                21.15,
+                -77.13
+              ]
+            },
+            {
+              "id": "225B",
+              "rowRange": [
+                1,
+                25
+              ],
+              "renderedRows": 25,
+              "renderedSeats": 398,
+              "nominalWidthInches": 19,
+              "target": [
+                55.87,
+                21.17,
+                -74.52
+              ]
+            },
+            {
+              "id": "226",
+              "rowRange": [
+                3,
+                25
+              ],
+              "renderedRows": 23,
+              "renderedSeats": 765,
+              "nominalWidthInches": 19,
+              "target": [
+                69.23,
+                21.61,
+                -70.55
+              ]
+            },
+            {
+              "id": "227",
+              "rowRange": [
+                1,
+                25
+              ],
+              "renderedRows": 25,
+              "renderedSeats": 861,
+              "nominalWidthInches": 19,
+              "target": [
+                86.46,
+                21.38,
+                -61.75
+              ]
+            },
+            {
+              "id": "228",
+              "rowRange": [
+                1,
+                25
+              ],
+              "renderedRows": 25,
+              "renderedSeats": 893,
+              "nominalWidthInches": 19,
+              "target": [
+                102.79,
+                21.39,
+                -50.44
+              ]
+            }
+          ]
+        },
+        {
+          "level": 300,
+          "publishedSeats": 25065,
+          "renderedSeats": 22786,
+          "sections": [
+            {
+              "id": "300A",
+              "rowRange": [
+                1,
+                14
+              ],
+              "renderedRows": 13,
+              "renderedSeats": 69,
+              "nominalWidthInches": 19,
+              "target": [
+                115.2,
+                27.63,
+                54.23
+              ]
+            },
+            {
+              "id": "300B",
+              "rowRange": [
+                1,
+                25
+              ],
+              "renderedRows": 25,
+              "renderedSeats": 608,
+              "nominalWidthInches": 19,
+              "target": [
+                107.5,
+                30.33,
+                66.92
+              ]
+            },
+            {
+              "id": "301",
+              "rowRange": [
+                1,
+                25
+              ],
+              "renderedRows": 25,
+              "renderedSeats": 1126,
+              "nominalWidthInches": 19,
+              "target": [
+                91.07,
+                30.95,
+                78.66
+              ]
+            },
+            {
+              "id": "302",
+              "rowRange": [
+                1,
+                25
+              ],
+              "renderedRows": 25,
+              "renderedSeats": 925,
+              "nominalWidthInches": 19,
+              "target": [
+                70.26,
+                30.88,
+                88.04
+              ]
+            },
+            {
+              "id": "303A",
+              "rowRange": [
+                1,
+                25
+              ],
+              "renderedRows": 25,
+              "renderedSeats": 388,
+              "nominalWidthInches": 20,
+              "target": [
+                55.63,
+                30.88,
+                92.9
+              ]
+            },
+            {
+              "id": "303B",
+              "rowRange": [
+                1,
+                14
+              ],
+              "renderedRows": 14,
+              "renderedSeats": 219,
+              "nominalWidthInches": 20,
+              "target": [
+                45.88,
+                28.79,
+                91.48
+              ]
+            },
+            {
+              "id": "310A",
+              "rowRange": [
+                1,
+                25
+              ],
+              "renderedRows": 25,
+              "renderedSeats": 617,
+              "nominalWidthInches": 20,
+              "target": [
+                -82.85,
+                31.44,
+                83.87
+              ]
+            },
+            {
+              "id": "310B",
+              "rowRange": [
+                1,
+                25
+              ],
+              "renderedRows": 25,
+              "renderedSeats": 613,
+              "nominalWidthInches": 20,
+              "target": [
+                -93.71,
+                29.87,
+                75.03
+              ]
+            },
+            {
+              "id": "311",
+              "rowRange": [
+                1,
+                25
+              ],
+              "renderedRows": 25,
+              "renderedSeats": 1170,
+              "nominalWidthInches": 19,
+              "target": [
+                -111.88,
+                30.97,
+                64.77
+              ]
+            },
+            {
+              "id": "312",
+              "rowRange": [
+                1,
+                25
+              ],
+              "renderedRows": 25,
+              "renderedSeats": 1138,
+              "nominalWidthInches": 19,
+              "target": [
+                -129.74,
+                30.98,
+                46.52
+              ]
+            },
+            {
+              "id": "313",
+              "rowRange": [
+                1,
+                25
+              ],
+              "renderedRows": 25,
+              "renderedSeats": 1156,
+              "nominalWidthInches": 19,
+              "target": [
+                -141.96,
+                30.99,
+                24.37
+              ]
+            },
+            {
+              "id": "314",
+              "rowRange": [
+                1,
+                25
+              ],
+              "renderedRows": 25,
+              "renderedSeats": 1136,
+              "nominalWidthInches": 19,
+              "target": [
+                -146.34,
+                31,
+                -0.48
+              ]
+            },
+            {
+              "id": "315",
+              "rowRange": [
+                1,
+                25
+              ],
+              "renderedRows": 25,
+              "renderedSeats": 1151,
+              "nominalWidthInches": 19,
+              "target": [
+                -141.66,
+                31,
+                -25.22
+              ]
+            },
+            {
+              "id": "316",
+              "rowRange": [
+                1,
+                25
+              ],
+              "renderedRows": 25,
+              "renderedSeats": 1128,
+              "nominalWidthInches": 19,
+              "target": [
+                -129.27,
+                30.98,
+                -47.12
+              ]
+            },
+            {
+              "id": "317",
+              "rowRange": [
+                1,
+                25
+              ],
+              "renderedRows": 25,
+              "renderedSeats": 1159,
+              "nominalWidthInches": 19,
+              "target": [
+                -111.5,
+                30.98,
+                -65.11
+              ]
+            },
+            {
+              "id": "318",
+              "rowRange": [
+                1,
+                25
+              ],
+              "renderedRows": 25,
+              "renderedSeats": 1105,
+              "nominalWidthInches": 19,
+              "target": [
+                -90.58,
+                30.96,
+                -78.94
+              ]
+            },
+            {
+              "id": "319",
+              "rowRange": [
+                1,
+                25
+              ],
+              "renderedRows": 25,
+              "renderedSeats": 926,
+              "nominalWidthInches": 19,
+              "target": [
+                -69.92,
+                30.88,
+                -88.17
+              ]
+            },
+            {
+              "id": "320",
+              "rowRange": [
+                1,
+                25
+              ],
+              "renderedRows": 25,
+              "renderedSeats": 896,
+              "nominalWidthInches": 19,
+              "target": [
+                -50.36,
+                30.82,
+                -94.14
+              ]
+            },
+            {
+              "id": "321",
+              "rowRange": [
+                1,
+                25
+              ],
+              "renderedRows": 25,
+              "renderedSeats": 900,
+              "nominalWidthInches": 19,
+              "target": [
+                -30.63,
+                30.8,
+                -98.02
+              ]
+            },
+            {
+              "id": "322",
+              "rowRange": [
+                1,
+                25
+              ],
+              "renderedRows": 25,
+              "renderedSeats": 922,
+              "nominalWidthInches": 19,
+              "target": [
+                -10.12,
+                30.79,
+                -99.98
+              ]
+            },
+            {
+              "id": "323",
+              "rowRange": [
+                1,
+                25
+              ],
+              "renderedRows": 25,
+              "renderedSeats": 912,
+              "nominalWidthInches": 19,
+              "target": [
+                10.37,
+                30.77,
+                -99.93
+              ]
+            },
+            {
+              "id": "324",
+              "rowRange": [
+                1,
+                25
+              ],
+              "renderedRows": 25,
+              "renderedSeats": 900,
+              "nominalWidthInches": 19,
+              "target": [
+                30.61,
+                30.8,
+                -98.02
+              ]
+            },
+            {
+              "id": "325",
+              "rowRange": [
+                1,
+                25
+              ],
+              "renderedRows": 25,
+              "renderedSeats": 896,
+              "nominalWidthInches": 19,
+              "target": [
+                50.43,
+                30.82,
+                -94.12
+              ]
+            },
+            {
+              "id": "326",
+              "rowRange": [
+                1,
+                25
+              ],
+              "renderedRows": 25,
+              "renderedSeats": 925,
+              "nominalWidthInches": 19,
+              "target": [
+                69.89,
+                30.88,
+                -88.18
+              ]
+            },
+            {
+              "id": "327",
+              "rowRange": [
+                1,
+                25
+              ],
+              "renderedRows": 25,
+              "renderedSeats": 1105,
+              "nominalWidthInches": 19,
+              "target": [
+                90.54,
+                30.96,
+                -78.96
+              ]
+            },
+            {
+              "id": "328A",
+              "rowRange": [
+                1,
+                25
+              ],
+              "renderedRows": 25,
+              "renderedSeats": 618,
+              "nominalWidthInches": 19,
+              "target": [
+                106.91,
+                30.43,
+                -67.57
+              ]
+            },
+            {
+              "id": "328B",
+              "rowRange": [
+                1,
+                14
+              ],
+              "renderedRows": 14,
+              "renderedSeats": 78,
+              "nominalWidthInches": 19,
+              "target": [
+                114.77,
+                28,
+                -55.55
+              ]
+            }
+          ]
+        }
+      ],
+      "bowlSeatCount": 67946,
+      "club": {
+        "publishedSeats": 1116,
+        "renderedSeats": 1116,
+        "sections": [
+          {
+            "id": "C401",
+            "renderedSeats": 93,
+            "nominalWidthInches": 21,
+            "target": [
+              52.25,
+              26.040599999999998,
+              68.85
+            ]
+          },
+          {
+            "id": "C402",
+            "renderedSeats": 93,
+            "nominalWidthInches": 21,
+            "target": [
+              42.75,
+              26.040599999999998,
+              68.85
+            ]
+          },
+          {
+            "id": "C403",
+            "renderedSeats": 93,
+            "nominalWidthInches": 21,
+            "target": [
+              33.25,
+              26.040599999999998,
+              68.85
+            ]
+          },
+          {
+            "id": "C404",
+            "renderedSeats": 93,
+            "nominalWidthInches": 21,
+            "target": [
+              23.75,
+              26.040599999999998,
+              68.85
+            ]
+          },
+          {
+            "id": "C405",
+            "renderedSeats": 93,
+            "nominalWidthInches": 21,
+            "target": [
+              14.25,
+              26.040599999999998,
+              68.85
+            ]
+          },
+          {
+            "id": "C406",
+            "renderedSeats": 93,
+            "nominalWidthInches": 21,
+            "target": [
+              4.75,
+              26.040599999999998,
+              68.85
+            ]
+          },
+          {
+            "id": "C407",
+            "renderedSeats": 93,
+            "nominalWidthInches": 21,
+            "target": [
+              -4.75,
+              26.040599999999998,
+              68.85
+            ]
+          },
+          {
+            "id": "C408",
+            "renderedSeats": 93,
+            "nominalWidthInches": 21,
+            "target": [
+              -14.25,
+              26.040599999999998,
+              68.85
+            ]
+          },
+          {
+            "id": "C409",
+            "renderedSeats": 93,
+            "nominalWidthInches": 21,
+            "target": [
+              -23.75,
+              26.040599999999998,
+              68.85
+            ]
+          },
+          {
+            "id": "C410",
+            "renderedSeats": 93,
+            "nominalWidthInches": 21,
+            "target": [
+              -33.25,
+              26.040599999999998,
+              68.85
+            ]
+          },
+          {
+            "id": "C411",
+            "renderedSeats": 93,
+            "nominalWidthInches": 21,
+            "target": [
+              -42.75,
+              26.040599999999998,
+              68.85
+            ]
+          },
+          {
+            "id": "C412",
+            "renderedSeats": 93,
+            "nominalWidthInches": 21,
+            "target": [
+              -52.25,
+              26.040599999999998,
+              68.85
+            ]
+          }
+        ]
+      },
+      "renderedSeats": 69062,
+      "evidence": "Schematic angles transcribed from the vector section boundaries of the 2024 USC football map after normalizing the plan axes. Section row ranges follow public football listings. Tread elevations, seat pitch allowance, aisle widths and wall clearances are model estimates. The model does not provide a surveyed seating manifest."
+    },
     "checks": {
       "levelConcreteRows": true,
       "constantRowRise": true,
+      "footballMapSections": true,
+      "clearCrossAisles": true,
+      "clubSeatsOnTreads": true,
       "fieldFacingUprightSeats": true,
       "horizontalSeatPans": true,
       "consistentSeatMountHeight": true,
@@ -747,12 +2480,12 @@
       "oneYardSidelineTicks": true,
       "collegeHashSpacing": true,
       "yardNumerals": true
-    },
-    "browserRendering": "Unverified: required cua_repl browser tool unavailable in this session."
+    }
   },
   "entranceValidation": {
-    "viewerVersion": "0.4.2",
+    "viewerVersion": "0.4.5",
     "sourceImageIds": [
+      "USC-COL-001",
       "USC-COL-005",
       "USC-COL-006",
       "USC-COL-009",
@@ -765,6 +2498,8 @@
         "meshNavigationAgreement": true,
         "constantRisers": true,
         "connectedOpenCentralPassage": true,
+        "openArchMasonry": true,
+        "wingsConnectArcadeAndRim": true,
         "exteriorLettering": true,
         "letteringClearsArch": true,
         "fiveOlympicRings": true,
@@ -775,6 +2510,8 @@
         "meshNavigationAgreement": true,
         "constantRisers": true,
         "connectedOpenCentralPassage": true,
+        "openArchMasonry": true,
+        "wingsConnectArcadeAndRim": true,
         "exteriorLettering": true,
         "letteringClearsArch": true,
         "fiveOlympicRings": true,
@@ -783,7 +2520,7 @@
       }
     },
     "physicalAccuracy": "NOT_VALIDATED",
-    "browserRendering": "Not verified: required managed browser tool unavailable."
+    "scope": "Node geometry and navigation checks"
   },
   "orbitValidation": {
     "revision": "0.4.0",
@@ -800,16 +2537,16 @@
   },
   "browserVerification": {
     "revision": "0.4.0",
-    "status": "NOT_RUN_IN_THIS_ENVIRONMENT",
-    "passed": null,
-    "reason": "Required managed cua_repl browser tool unavailable; browser rendering and layout not verified for 0.4.2.",
-    "verifiedInstead": [
-      "Actual Three.js camera projection and OrbitControls mouse/touch events tested in Node; see orbit-validation.json.",
-      "Hybrid mesh, navigation, source integrity, comparisons and export/import checked in Node/Python."
-    ],
-    "previousBrowserReport": "browser-validation-0.3.0.json",
-    "physicalPhoneTesting": "NOT_RUN",
-    "viewerVersion": "0.4.2"
+    "viewerVersion": "0.4.5",
+    "browser": "Chromium via Playwright",
+    "passed": true,
+    "checks": {
+      "indexedSections": 117,
+      "section121BShowsRows1Through39": true,
+      "mapUsesOrthographicCamera": true,
+      "firstPersonUsesPerspectiveCamera": true
+    },
+    "scope": "Targeted browser checks of the section picker and view controls using local assets."
   },
   "exportImportChecks": {
     "native": {
@@ -834,5 +2571,5 @@
     "file": "hybrid-comparison.json",
     "appliesToCurrentConcreteRows": false
   },
-  "cadNotice": "Existing CAD artifacts describe original 0.4.0 scan-fit research and were not regenerated for viewer 0.4.2."
+  "cadNotice": "Existing CAD artifacts describe original 0.4.0 scan-fit research and were not regenerated for viewer 0.4.5."
 }

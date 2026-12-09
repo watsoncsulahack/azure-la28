@@ -1,7 +1,7 @@
 import * as THREE from './vendor/three.module.js';
-import {sampleNative} from './native-surface.js?v=0.4.2';
-import {sampleSurfaceIndex} from './surface-index.js?v=0.4.2';
-import {entranceHeightAt,terraceX} from './entrance.js?v=0.4.2';
+import {sampleNative} from './native-surface.js?v=0.4.5';
+import {sampleSurfaceIndex} from './surface-index.js?v=0.4.5';
+import {entranceHeightAt,terraceX} from './entrance.js?v=0.4.5';
 
 export const EXPLORE_SPEED=8;
 export const FAST_SPEED=16;
