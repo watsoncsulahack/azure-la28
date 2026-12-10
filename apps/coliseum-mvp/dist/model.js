@@ -1,12 +1,14 @@
 import * as THREE from './vendor/three.module.js';
 import {mergeGeometries} from './vendor/BufferGeometryUtils.js';
 import {buildObservedVenue,checkObservedVenue} from './native-surface.js?v=0.4.5';
-import {buildHybridVenue,checkHybridVenue} from './hybrid-model.js?v=0.4.5';
+import {buildHybridVenue,checkHybridVenue} from './hybrid-model.js?v=0.4.6';
 import {arcadeX,buildEntranceDetails,entranceLayout,terraceX,wingSeatLimit} from './entrance.js?v=0.4.3';
-import {addBowlAisles,addBowlRowSeats,isBowlOpening,prepareSeating,summarizeBowlSeating} from './seating.js?v=0.4.5';
+import {addBowlAisles,addBowlRowSeats,occupiedArcs,prepareSeating,summarizeBowlSeating} from './seating.js?v=0.4.6';
+import {createSurfaceIndex} from './surface-index.js?v=0.4.6';
+import {attachDatum} from './datum.js?v=0.4.6';
 
-export const GENERATOR_VERSION = '0.4.5';
-export const REFERENCE_GENERATOR_VERSION = '0.4.5';
+export const GENERATOR_VERSION = '0.4.6';
+export const REFERENCE_GENERATOR_VERSION = '0.4.6';
 const TAU = Math.PI * 2;
 const lerp = THREE.MathUtils.lerp;
 const radial = (rx, rz, a, y) => [rx * Math.cos(a), y, rz * Math.sin(a)];
@@ -19,7 +21,10 @@ export function buildVenue(spec,options={}) {
   }
   if(mode==='native')return buildObservedVenue(spec,options.nativeData,options);
   if(mode!=='reference')throw Error('Unknown geometry representation: '+mode);
-  return buildReferenceVenue(spec);
+  const model=buildReferenceVenue(spec);
+  model.surfaceIndex=createSurfaceIndex(model.walkables);
+  attachDatum(model);
+  return model;
 }
 
 function buildReferenceVenue(spec) {
@@ -75,31 +80,59 @@ function buildReferenceVenue(spec) {
     const mesh=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,n),mat);
     mesh.name=name;mesh.position.set(...pos);mesh.castShadow=true;mesh.receiveShadow=true;parent.add(mesh);return mesh;
   }
-  function ring(parent,name,ri,ro,y,h,mat,{start=0,end=TAU,segments=192,skip=null,walk=false}={}) {
+  function ring(parent,name,ri,ro,y,h,mat,{start=0,end=TAU,segments=192,skip=null,walk=false,arcs=null}={}) {
     const vertices=[];
     const tri=(a,b,c)=>{
       const u=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],v=[c[0]-a[0],c[1]-a[1],c[2]-a[2]];
       const cross=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];
       if(cross[0]**2+cross[1]**2+cross[2]**2>1e-14)vertices.push(...a,...b,...c);
     };
-    const included=Array.from({length:segments},(_,j)=>!skip?.(lerp(start,end,(j+.5)/segments)));
-    const fullCircle=end-start===TAU;
-    for(let j=0;j<segments;j++) {
-      const a=lerp(start,end,j/segments),b=lerp(start,end,(j+1)/segments);
-      if(!included[j])continue;
-      const ia=radial(...ri,a,y),ib=radial(...ri,b,y),oa=radial(...ro,a,y),ob=radial(...ro,b,y);
-      tri(ia,ib,ob);tri(ia,ob,oa);
-      if(h>0){
-        const iab=radial(...ri,a,y-h),ibb=radial(...ri,b,y-h),oab=radial(...ro,a,y-h),obb=radial(...ro,b,y-h);
-        tri(ia,iab,ibb);tri(ia,ibb,ib);tri(oa,ob,obb);tri(oa,obb,oab);
-        tri(iab,oab,obb);tri(iab,obb,ibb);
-        if(!included[j-1]&&!(j===0&&fullCircle&&included.at(-1))){tri(ia,oa,oab);tri(ia,oab,iab);}
-        if(!included[j+1]&&!(j===segments-1&&fullCircle&&included[0])){tri(ib,ibb,obb);tri(ib,obb,ob);}
+    if(arcs){
+      // Use the same angular grid on both edges of every ellipse. Insert exact
+      // cut endpoints, rather than dropping whole facets at the section line.
+      const da=TAU/segments;
+      const stations=([a,b])=>[a,...Array.from({length:Math.max(0,Math.ceil(b/da)-Math.floor(a/da)-1)},(_,i)=>(Math.floor(a/da)+i+1)*da),b];
+      const lower=([x,,z])=>[x,y-h,z];
+      for(const [inside,outside] of arcs){
+        const as=stations(inside),bs=stations(outside);
+        const inner=as.map(a=>radial(...ri,a,y)),outer=bs.map(b=>radial(...ro,b,y));
+        let i=0,j=0;
+        while(i+1<as.length||j+1<bs.length){
+          const a=inner[i],b=outer[j];
+          // Merge the angular samples into a triangle strip along the tread.
+          if(j+1===bs.length||(i+1<as.length&&as[i+1]<=bs[j+1])){
+            const next=inner[++i];tri(a,next,b);
+            if(h>0){tri(lower(a),lower(b),lower(next));tri(a,lower(a),lower(next));tri(a,lower(next),next);}
+          }else{
+            const next=outer[++j];tri(a,next,b);
+            if(h>0){tri(lower(a),lower(b),lower(next));tri(b,next,lower(next));tri(b,lower(next),lower(b));}
+          }
+        }
+        if(h>0){
+          const a=inner[0],b=outer[0],c=inner.at(-1),d=outer.at(-1);
+          tri(a,b,lower(b));tri(a,lower(b),lower(a));tri(c,lower(c),lower(d));tri(c,lower(d),d);
+        }
+      }
+    }else{
+      const included=Array.from({length:segments},(_,j)=>!skip?.(lerp(start,end,(j+.5)/segments)));
+      const fullCircle=end-start===TAU;
+      for(let j=0;j<segments;j++) {
+        const a=lerp(start,end,j/segments),b=lerp(start,end,(j+1)/segments);
+        if(!included[j])continue;
+        const ia=radial(...ri,a,y),ib=radial(...ri,b,y),oa=radial(...ro,a,y),ob=radial(...ro,b,y);
+        tri(ia,ib,ob);tri(ia,ob,oa);
+        if(h>0){
+          const iab=radial(...ri,a,y-h),ibb=radial(...ri,b,y-h),oab=radial(...ro,a,y-h),obb=radial(...ro,b,y-h);
+          tri(ia,iab,ibb);tri(ia,ibb,ib);tri(oa,ob,obb);tri(oa,obb,oab);
+          tri(iab,oab,obb);tri(iab,obb,ibb);
+          if(!included[j-1]&&!(j===0&&fullCircle&&included.at(-1))){tri(ia,oa,oab);tri(ia,oab,iab);}
+          if(!included[j+1]&&!(j===segments-1&&fullCircle&&included[0])){tri(ib,ibb,obb);tri(ib,obb,ob);}
+        }
       }
     }
     const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(vertices,3));geo.computeVertexNormals();
     const mesh=new THREE.Mesh(geo,mat);mesh.name=name;mesh.receiveShadow=true;mesh.castShadow=h>0;parent.add(mesh);
-    if(walk){walkables.push(mesh);navigationSurfaces.push({type:'ring',mesh,inner:ri,outer:ro,height:y,skip,start,end,segments});}return mesh;
+    if(walk){walkables.push(mesh);if(!arcs)navigationSurfaces.push({type:'ring',mesh,inner:ri,outer:ro,height:y,skip,start,end,segments});}return mesh;
   }
   // Schematic preview stairs, not surveyed physical routes.
   function stairs(name,start,end,width){
@@ -189,27 +222,49 @@ function buildReferenceVenue(spec) {
     for(const z of [-2.82,2.82])cylinder(field,`goalpost-upright-${sign}-${z}`,.07,.07,5.5,[x,5.8,z],gold);
   }
   // The official map supplies section boundaries. The row heights and individual placements remain estimated.
-  const seatingBands=prepareSeating(spec.seatingPlan);
+  const radiiAtRow=row=>inner.map((r,i)=>lerp(r,outer[i]-3.8,row/terraceCount));
+  const seatingBands=prepareSeating(spec.seatingPlan,radiiAtRow);
+  // Find the last point inside the Peristyle clearance on each radius. This
+  // leaves one clean cut, rather than isolated facets between the wing steps.
+  const entranceAngle=r=>{
+    const start=p.peristyleOpeningHalfAngle,step=.002;
+    for(let a=entrance.joinAngle+.2;a>=start;a-=step){
+      if(!entranceCut(a,...r))continue;
+      let lo=a,hi=a+step;
+      for(let i=0;i<20;i++){
+        const mid=(lo+hi)/2;
+        if(entranceCut(mid,...r))lo=mid;else hi=mid;
+      }
+      return hi;
+    }
+    return start;
+  };
+  // Carry larger wall clearances into neighboring rows. This avoids a kink
+  // where a stepped wall return starts, without moving any part into the wall.
+  const rowCuts=Array.from({length:terraceCount+1},(_,row)=>entranceAngle(radiiAtRow(row)));
+  for(let row=0;row<terraceCount;row++){
+    const cut=entranceAngle(radiiAtRow(row+.72));
+    rowCuts[row]=Math.max(rowCuts[row],cut);rowCuts[row+1]=Math.max(rowCuts[row+1],cut);
+  }
+  const maxCutChange=.012; // radians per tread, model clearance, not survey evidence
+  for(let i=1;i<rowCuts.length;i++)rowCuts[i]=Math.max(rowCuts[i],rowCuts[i-1]-maxCutChange);
+  for(let i=rowCuts.length-2;i>=0;i--)rowCuts[i]=Math.max(rowCuts[i],rowCuts[i+1]-maxCutChange);
   const aisleVertices=[];
   const seatTransforms=[];const dummy=new THREE.Object3D();
   for(let row=0;row<terraceCount;row++) {
-    const t0=row/terraceCount,t1=(row+1)/terraceCount;
-    const r0=[lerp(inner[0],outer[0]-3.8,t0),lerp(inner[1],outer[1]-3.8,t0)];
-    const r1=[lerp(inner[0],outer[0]-3.8,t1),lerp(inner[1],outer[1]-3.8,t1)];
+    const r0=radiiAtRow(row),r1=radiiAtRow(row+1),rs=radiiAtRow(row+.72);
     const y=(row+1)*step;
     const band=seatingBands.find(({rows})=>row>=rows[0]&&row<rows[1]);
-    const normalized=offset=>(row+offset-band.rows[0])/(band.rows[1]-band.rows[0]);
-    const excluded=a=>gap(a)||entranceCut(a,rx,rz)||(band&&isBowlOpening(band,a,normalized(center)));
-    const center=.72;
-    const rx=lerp(r0[0],r1[0],center),rz=lerp(r0[1],r1[1],center);
-    const segments=384,cellAngle=TAU/segments;
-    ring(bowl,`terrace-${String(row+1).padStart(3,'0')}`,r0,r1,y,step,concrete,{segments,skip:excluded,walk:true});
+    const cut0=rowCuts[row],cut1=rowCuts[row+1];
+    const arcs0=occupiedArcs(band,r0,cut0),arcs1=occupiedArcs(band,r1,cut1);
+    const arcs=arcs0.map((a,i)=>[a,arcs1[i]]),segments=384;
+    ring(bowl,`terrace-${String(row+1).padStart(3,'0')}`,r0,r1,y,step,concrete,{segments,arcs,walk:true});
     if(band){
-      addBowlRowSeats(seatTransforms,band,row-band.rows[0]+1,rx,rz,y,normalized(center),
-        a=>excluded(a)||excluded((Math.floor(a/cellAngle)+.5)*cellAngle));
-      addBowlAisles(aisleVertices,band,r0,r1,y+.016,normalized(0),normalized(1),a=>gap(a)||entranceCut(a,...r1));
+      const clearance=Math.max(cut0,cut1);
+      addBowlRowSeats(seatTransforms,band,row-band.rows[0]+1,rs,y,occupiedArcs(band,rs,clearance));
+      addBowlAisles(aisleVertices,band,r0,r1,y+.006,arcs0,arcs1);
     }else{
-      ring(circulation,`bowl-cross-aisle-${row+1}`,r0,r1,y+.016,0,slab,{segments,skip:excluded});
+      ring(circulation,`bowl-cross-aisle-${row+1}`,r0,r1,y+.006,0,slab,{segments,arcs});
     }
   }
   const bowlSeatCount=seatTransforms.length;

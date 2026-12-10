@@ -402,7 +402,7 @@
         "seats",
         "circulation"
       ],
-      "description": "The 80 model rows and their division among the three seating levels are estimates. Section boundaries come from the 2024 USC football map, interpreted in the modeled bowl frame. Seat positions use row arc lengths and nominal widths with an estimated mounting allowance."
+      "description": "The 95 level treads (including two cross aisles) are estimates. Straight plan section edges connect the transcribed 2024 USC football map boundaries in the modeled bowl frame. Seat positions use row arc lengths and nominal widths with an estimated mounting allowance."
     },
     {
       "id": "A003",
@@ -1290,9 +1290,9 @@
     "entrance-validation.json"
   ],
   "artifacts": {
-    "hybridGLB": "coliseum-hybrid-0.4.5.glb",
-    "nativeGLB": "coliseum-0.4.5.glb",
-    "referenceGLB": "coliseum-reference-0.4.5.glb"
+    "hybridGLB": "coliseum-hybrid-0.4.6.glb",
+    "nativeGLB": "coliseum-0.4.6.glb",
+    "referenceGLB": "coliseum-reference-0.4.6.glb"
   },
   "cadPackage": "research/coliseum-cad/hybrid-0.4.0",
   "cadChecks": {
@@ -1304,21 +1304,20 @@
   "sourceInventory": "analysis/coliseum-model/mvp-0.4.0/source-inventory.json",
   "traceability": "analysis/coliseum-model/mvp-0.4.0/component-traceability.csv",
   "browserVerification": {
-    "revision": "0.4.0",
-    "viewerVersion": "0.4.5",
-    "browser": "Chromium via Playwright",
+    "viewerVersion": "0.4.6",
+    "browser": "159.0.8154.6",
     "passed": true,
     "checks": {
-      "indexedSections": 117,
-      "section121BShowsRows1Through39": true,
-      "mapUsesOrthographicCamera": true,
-      "firstPersonUsesPerspectiveCamera": true
+      "architecturalDatumOverlay": true,
+      "unchangedNativeFrameUI": true,
+      "section300AInspection": true,
+      "referenceGLBDownload": true
     },
-    "scope": "Targeted browser checks of the section picker and view controls using local assets."
+    "scope": "Focused headless Chromium browser smoke test with DOM input; not the full touch, layout or screenshot suite."
   },
-  "viewerVersion": "0.4.5",
+  "viewerVersion": "0.4.6",
   "rowConstruction": {
-    "policy": "uniform level elliptical terraces",
+    "policy": "uniform level elliptical terraces with straight plan-section edges and exact cut endpoints",
     "rows": 95,
     "evidence": "Level elliptical treads support football-map section boundaries. Two modeled cross aisles separate the three bowl levels. Each section uses its published row range where available. Tread elevations and the placement of numbered rows within each band are estimated."
   },
@@ -1327,7 +1326,7 @@
     "file": "hybrid-comparison.json",
     "appliesToCurrentConcreteRows": false
   },
-  "cadNotice": "Existing CAD artifacts describe original 0.4.0 scan-fit research and were not regenerated for viewer 0.4.5.",
+  "cadNotice": "Existing CAD artifacts describe original 0.4.0 scan-fit research and were not regenerated for viewer 0.4.6.",
   "entranceRefinement": {
     "revision": "0.4.3",
     "scope": "East peristyle with a continuous curved arcade, stepped north and south retaining walls, outer pylons and office wings.",
@@ -2400,37 +2399,37 @@
         "blocks": [
           [
             "300A",
-            32.8,
-            36.9,
-            34,
-            38.4
+            39.8,
+            44.1,
+            44,
+            48
           ],
           [
             "300B",
-            36.9,
-            44.6,
-            38.4,
-            47.3
+            44.1,
+            50,
+            48,
+            53.3
           ],
           [
             "301",
-            44.6,
-            55.3,
-            47.3,
-            58.5
+            50,
+            58.5,
+            53.3,
+            61.5
           ],
           [
             "302",
-            55.3,
-            64.2,
             58.5,
-            67
+            65.8,
+            61.5,
+            68.4
           ],
           [
             "303A",
-            64.2,
+            65.8,
             68.5,
-            67,
+            68.4,
             70.9
           ],
           [
@@ -2562,30 +2561,30 @@
           [
             "326",
             295.8,
-            304.7,
+            302.7,
             292.9,
-            301.4
+            299.9
           ],
           [
             "327",
-            304.7,
-            315.2,
-            301.4,
-            312.4
+            302.7,
+            310.2,
+            299.9,
+            308.4
           ],
           [
             "328A",
-            315.2,
-            322.8,
-            312.4,
-            321.2
+            310.2,
+            315.8,
+            308.4,
+            312
           ],
           [
             "328B",
-            322.8,
-            327,
-            321.2,
-            326
+            315.8,
+            320.2,
+            312,
+            316
           ]
         ]
       }
@@ -2600,7 +2599,12 @@
       ],
       "estimatedRows": 7
     },
-    "rowRanges": "Zero-based start inclusive, end exclusive. Rows 35 and 57 in one-based viewer numbering are the two cross aisles.",
-    "blockCoordinates": "Section ID followed by start and end angles at the inner edge, then start and end angles at the outer edge. Degrees clockwise from schematic east in the ellipse frame."
+    "rowRanges": "Zero-based start inclusive, end exclusive. Treads 44 and 70 in one-based viewer numbering are the two cross aisles.",
+    "blockCoordinates": "Section ID followed by start and end angles at the inner edge, then start and end angles at the outer edge. Degrees clockwise from schematic east in the ellipse frame. Each endpoint pair defines a straight line in plan; the treads intersect that line."
+  },
+  "floorDatum": {
+    "reference": "Nominal street / entrance concourse level, M011 (40 ft 9 in above the nominal field envelope)",
+    "scope": "Local project datum for the two architectural models, not a surveyed elevation or an accessible-route assessment. The native LiDAR frame is unchanged.",
+    "accessibilityContextUrl": "https://www.lacoliseum.com/ada-information/"
   }
 }

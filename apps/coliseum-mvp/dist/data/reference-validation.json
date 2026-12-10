@@ -1,6 +1,6 @@
 {
   "revision": "0.4.0",
-  "generatorVersion": "0.4.5",
+  "generatorVersion": "0.4.6",
   "units": "meters",
   "targetPhysicalToleranceM": 0.3,
   "scope": "Generated geometry checked against chosen published controls. These are source-consistency checks, not independent measurements of the venue.",
@@ -16,7 +16,7 @@
     {
       "id": "historic-provisional-envelope-length",
       "measurementId": "M158",
-      "actual": 279.26170349121094,
+      "actual": 277.1256332397461,
       "expected": 316.3824,
       "status": "BOUNDARY_UNRESOLVED",
       "reason": "Partial bowl group excludes the east opening; historic approximate overall ellipse endpoints are not equivalent. No pass/fail tolerance assigned."
@@ -170,21 +170,21 @@
         -112.46858978271484
       ],
       "max": [
-        121.07051086425781,
+        118.93444061279297,
         35.25519943237305,
         112.46858978271484
       ]
     },
     "seats": {
       "min": [
-        -154.27084186041472,
+        -154.270740316777,
         0.3736073672771454,
-        -108.5421831915055
+        -108.54300865688279
       ],
       "max": [
-        118.807846350143,
+        112.18998385062193,
         36.187646245743046,
-        102.3603704663397
+        102.35576900981613
       ]
     },
     "circulation": {
@@ -195,7 +195,7 @@
       ],
       "max": [
         226.5,
-        35.27119827270508,
+        35.261199951171875,
         200.5
       ]
     },
@@ -252,7 +252,7 @@
         "seats",
         "circulation"
       ],
-      "description": "The 80 model rows and their division among the three seating levels are estimates. Section boundaries come from the 2024 USC football map, interpreted in the modeled bowl frame. Seat positions use row arc lengths and nominal widths with an estimated mounting allowance."
+      "description": "The 95 level treads (including two cross aisles) are estimates. Straight plan section edges connect the transcribed 2024 USC football map boundaries in the modeled bowl frame. Seat positions use row arc lengths and nominal widths with an estimated mounting allowance."
     },
     {
       "id": "A003",
@@ -322,8 +322,8 @@
     "openCentralArch": true,
     "solidArchPier": true,
     "fieldAndBowlSurfaces": true,
-    "triangles": 2818168,
-    "visualSeatInstances": 69062
+    "triangles": 2754408,
+    "visualSeatInstances": 67302
   },
   "navigationChecks": {
     "axisMovement": true,

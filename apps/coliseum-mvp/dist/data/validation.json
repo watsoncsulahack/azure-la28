@@ -1,6 +1,6 @@
 {
   "revision": "0.4.0",
-  "generatorVersion": "0.4.5",
+  "generatorVersion": "0.4.6",
   "representation": "experimental-hybrid",
   "scope": "Uniform reference concrete terraces and estimated seating; scan-fitted field plane and native exterior ground",
   "physicalAcceptance": {
@@ -63,21 +63,21 @@
         -112.46858978271484
       ],
       "max": [
-        121.07051086425781,
+        118.93444061279297,
         35.25519943237305,
         112.46858978271484
       ]
     },
     "seats": {
       "min": [
-        -154.27084186041472,
+        -154.270740316777,
         0.3736073672771454,
-        -108.5421831915055
+        -108.54300865688279
       ],
       "max": [
-        118.807846350143,
+        112.18998385062193,
         36.187646245743046,
-        102.3603704663397
+        102.35576900981613
       ]
     },
     "circulation": {
@@ -88,7 +88,7 @@
       ],
       "max": [
         171.19119262695312,
-        35.27119827270508,
+        35.261199951171875,
         149.47120666503906
       ]
     },
@@ -158,7 +158,7 @@
     "fittedProfileCount": 17,
     "movedSeatParts": 0,
     "groundTriangles": 175460,
-    "totalVisualTriangles": 2980733,
+    "totalVisualTriangles": 2916973,
     "meshSamplerAgreementSamples": 63,
     "evidenceTogglePreservesGeometry": true,
     "unsupportedHolesAndVisibility": true
@@ -168,11 +168,11 @@
     "actualDeformedTriangles": true,
     "interpretation": "Exploration only; Inferred uniform terraces and reference floors are not verified walking surfaces."
   },
-  "viewerVersion": "0.4.5",
+  "viewerVersion": "0.4.6",
   "defaultRepresentation": "hybrid",
   "referenceValidation": {
     "revision": "0.4.0",
-    "generatorVersion": "0.4.5",
+    "generatorVersion": "0.4.6",
     "units": "meters",
     "targetPhysicalToleranceM": 0.3,
     "scope": "Generated geometry checked against chosen published controls. These are source-consistency checks, not independent measurements of the venue.",
@@ -188,7 +188,7 @@
       {
         "id": "historic-provisional-envelope-length",
         "measurementId": "M158",
-        "actual": 279.26170349121094,
+        "actual": 277.1256332397461,
         "expected": 316.3824,
         "status": "BOUNDARY_UNRESOLVED",
         "reason": "Partial bowl group excludes the east opening; historic approximate overall ellipse endpoints are not equivalent. No pass/fail tolerance assigned."
@@ -342,21 +342,21 @@
           -112.46858978271484
         ],
         "max": [
-          121.07051086425781,
+          118.93444061279297,
           35.25519943237305,
           112.46858978271484
         ]
       },
       "seats": {
         "min": [
-          -154.27084186041472,
+          -154.270740316777,
           0.3736073672771454,
-          -108.5421831915055
+          -108.54300865688279
         ],
         "max": [
-          118.807846350143,
+          112.18998385062193,
           36.187646245743046,
-          102.3603704663397
+          102.35576900981613
         ]
       },
       "circulation": {
@@ -367,7 +367,7 @@
         ],
         "max": [
           226.5,
-          35.27119827270508,
+          35.261199951171875,
           200.5
         ]
       },
@@ -424,7 +424,7 @@
           "seats",
           "circulation"
         ],
-        "description": "The 80 model rows and their division among the three seating levels are estimates. Section boundaries come from the 2024 USC football map, interpreted in the modeled bowl frame. Seat positions use row arc lengths and nominal widths with an estimated mounting allowance."
+        "description": "The 95 level treads (including two cross aisles) are estimates. Straight plan section edges connect the transcribed 2024 USC football map boundaries in the modeled bowl frame. Seat positions use row arc lengths and nominal widths with an estimated mounting allowance."
       },
       {
         "id": "A003",
@@ -494,8 +494,8 @@
       "openCentralArch": true,
       "solidArchPier": true,
       "fieldAndBowlSurfaces": true,
-      "triangles": 2818168,
-      "visualSeatInstances": 69062
+      "triangles": 2754408,
+      "visualSeatInstances": 67302
     },
     "navigationChecks": {
       "axisMovement": true,
@@ -673,22 +673,22 @@
     ],
     "referenceComparison": {
       "scope": "Conditional provisional-frame shape diagnostic against actual reference navigation surfaces, on identical supported same-survey withheld records. No physical acceptance test.",
-      "eligibleReferenceReturns": 4851,
-      "comparedReturns": 4737,
-      "observedCoverageFraction": 0.9764996907854051,
+      "eligibleReferenceReturns": 4847,
+      "comparedReturns": 4733,
+      "observedCoverageFraction": 0.9764802970909842,
       "referenceResidual": {
-        "count": 4737,
-        "signedMedianM": 5.699831578947368,
-        "medianAbsoluteM": 6.299730450021844,
-        "rmseM": 7.921692920933343,
-        "p95AbsoluteM": 16.984400305175782,
-        "maxAbsoluteM": 22.364401373291017
+        "count": 4733,
+        "signedMedianM": 5.699831008911133,
+        "medianAbsoluteM": 6.300600528717041,
+        "rmseM": 7.924282053869914,
+        "p95AbsoluteM": 16.984400749206543,
+        "maxAbsoluteM": 22.364401817321777
       },
       "observedResidual": {
-        "count": 4737,
+        "count": 4733,
         "signedMedianM": 0.0038781356811536938,
         "medianAbsoluteM": 0.03461806774139403,
-        "rmseM": 1.4531977203549395,
+        "rmseM": 1.4538106087877427,
         "p95AbsoluteM": 0.18410246372222971,
         "maxAbsoluteM": 17.305992736816407
       }
@@ -719,31 +719,35 @@
         "componentIdentity": true,
         "meterScale": true,
         "coordinateMetadata": true,
+        "floorDatum": "native frame unchanged",
         "triangles": 422060
       },
       "reference": {
         "componentIdentity": true,
         "meterScale": true,
-        "coordinateMetadata": false
+        "coordinateMetadata": true,
+        "floorDatum": "street level at GLB Y=0; datum points reimported"
       },
       "hybrid": {
         "componentIdentity": true,
         "meterScale": true,
-        "coordinateMetadata": true
+        "coordinateMetadata": true,
+        "floorDatum": "street level at GLB Y=0; datum points reimported"
       }
     }
   },
   "detailValidation": {
-    "viewerVersion": "0.4.5",
+    "viewerVersion": "0.4.6",
     "rowsChecked": 190,
-    "seatsChecked": 138124,
+    "seatsChecked": 134604,
+    "aisleTrianglesChecked": 14120,
     "seatingSummary": {
       "permanentSeatCount": 76119,
       "bowl": [
         {
           "level": 100,
           "publishedSeats": 28460,
-          "renderedSeats": 26834,
+          "renderedSeats": 26471,
           "sections": [
             {
               "id": "101",
@@ -752,12 +756,12 @@
                 43
               ],
               "renderedRows": 29,
-              "renderedSeats": 720,
+              "renderedSeats": 729,
               "nominalWidthInches": 19,
               "target": [
-                81.55,
-                11.15,
-                43.77
+                80.8,
+                11.13,
+                44.19
               ]
             },
             {
@@ -767,12 +771,12 @@
                 43
               ],
               "renderedRows": 29,
-              "renderedSeats": 615,
+              "renderedSeats": 646,
               "nominalWidthInches": 19,
               "target": [
-                69.39,
-                11.55,
-                51.04
+                68.31,
+                11.44,
+                51.32
               ]
             },
             {
@@ -782,12 +786,12 @@
                 40
               ],
               "renderedRows": 40,
-              "renderedSeats": 540,
+              "renderedSeats": 516,
               "nominalWidthInches": 20,
               "target": [
-                60.22,
-                7.8,
-                47.73
+                58.73,
+                7.85,
+                48.36
               ]
             },
             {
@@ -797,12 +801,12 @@
                 40
               ],
               "renderedRows": 40,
-              "renderedSeats": 606,
+              "renderedSeats": 579,
               "nominalWidthInches": 20,
               "target": [
-                51.3,
-                7.69,
-                50.57
+                49.98,
+                7.74,
+                51.05
               ]
             },
             {
@@ -812,12 +816,12 @@
                 40
               ],
               "renderedRows": 40,
-              "renderedSeats": 671,
+              "renderedSeats": 640,
               "nominalWidthInches": 20,
               "target": [
-                41.4,
-                7.53,
-                52.95
+                40.31,
+                7.61,
+                53.34
               ]
             },
             {
@@ -827,12 +831,12 @@
                 39
               ],
               "renderedRows": 39,
-              "renderedSeats": 701,
+              "renderedSeats": 672,
               "nominalWidthInches": 20,
               "target": [
-                30.72,
+                29.88,
                 7.26,
-                54.6
+                54.73
               ]
             },
             {
@@ -842,12 +846,12 @@
                 39
               ],
               "renderedRows": 39,
-              "renderedSeats": 770,
+              "renderedSeats": 746,
               "nominalWidthInches": 20,
               "target": [
-                18.98,
-                7.2,
-                56.05
+                18.41,
+                7.19,
+                56.08
               ]
             },
             {
@@ -857,12 +861,12 @@
                 39
               ],
               "renderedRows": 39,
-              "renderedSeats": 780,
+              "renderedSeats": 757,
               "nominalWidthInches": 20,
               "target": [
-                6.57,
-                7.15,
-                56.78
+                6.29,
+                7.13,
+                56.77
               ]
             },
             {
@@ -872,12 +876,12 @@
                 39
               ],
               "renderedRows": 39,
-              "renderedSeats": 794,
+              "renderedSeats": 771,
               "nominalWidthInches": 20,
               "target": [
-                -6.05,
-                7.17,
-                56.83
+                -6.02,
+                7.15,
+                56.81
               ]
             },
             {
@@ -887,12 +891,12 @@
                 39
               ],
               "renderedRows": 39,
-              "renderedSeats": 748,
+              "renderedSeats": 726,
               "nominalWidthInches": 20,
               "target": [
-                -18.38,
-                7.24,
-                56.17
+                -18.1,
+                7.19,
+                56.12
               ]
             },
             {
@@ -902,12 +906,12 @@
                 39
               ],
               "renderedRows": 39,
-              "renderedSeats": 718,
+              "renderedSeats": 694,
               "nominalWidthInches": 20,
               "target": [
-                -30.15,
-                7.27,
-                54.71
+                -29.57,
+                7.26,
+                54.77
               ]
             },
             {
@@ -917,12 +921,12 @@
                 39
               ],
               "renderedRows": 39,
-              "renderedSeats": 634,
+              "renderedSeats": 624,
               "nominalWidthInches": 20,
               "target": [
-                -40.95,
-                7.41,
-                52.84
+                -40.14,
+                7.42,
+                53.04
               ]
             },
             {
@@ -932,12 +936,12 @@
                 39
               ],
               "renderedRows": 39,
-              "renderedSeats": 612,
+              "renderedSeats": 585,
               "nominalWidthInches": 20,
               "target": [
-                -50.92,
-                7.52,
-                50.37
+                -49.87,
+                7.42,
+                50.5
               ]
             },
             {
@@ -947,12 +951,12 @@
                 39
               ],
               "renderedRows": 39,
-              "renderedSeats": 521,
+              "renderedSeats": 498,
               "nominalWidthInches": 20,
               "target": [
-                -59.82,
-                7.63,
-                47.55
+                -58.61,
+                7.67,
+                48.07
               ]
             },
             {
@@ -962,12 +966,12 @@
                 39
               ],
               "renderedRows": 39,
-              "renderedSeats": 424,
+              "renderedSeats": 405,
               "nominalWidthInches": 20,
               "target": [
-                -67.41,
-                7.92,
-                44.95
+                -66.11,
+                7.98,
+                45.64
               ]
             },
             {
@@ -977,12 +981,12 @@
                 40
               ],
               "renderedRows": 40,
-              "renderedSeats": 397,
+              "renderedSeats": 382,
               "nominalWidthInches": 20,
               "target": [
-                -73.97,
-                8.27,
-                42.39
+                -72.71,
+                8.32,
+                43.15
               ]
             },
             {
@@ -992,12 +996,12 @@
                 40
               ],
               "renderedRows": 40,
-              "renderedSeats": 320,
+              "renderedSeats": 322,
               "nominalWidthInches": 20,
               "target": [
-                -79.91,
-                8.89,
-                40.21
+                -78.75,
+                8.91,
+                40.97
               ]
             },
             {
@@ -1007,12 +1011,12 @@
                 40
               ],
               "renderedRows": 40,
-              "renderedSeats": 300,
+              "renderedSeats": 308,
               "nominalWidthInches": 20,
               "target": [
-                -85.13,
-                8.99,
-                36.94
+                -84.18,
+                9,
+                37.63
               ]
             },
             {
@@ -1022,12 +1026,12 @@
                 43
               ],
               "renderedRows": 20,
-              "renderedSeats": 510,
+              "renderedSeats": 512,
               "nominalWidthInches": 20,
               "target": [
-                -95.78,
-                12.61,
-                36.25
+                -95.16,
+                12.6,
+                36.81
               ]
             },
             {
@@ -1037,12 +1041,12 @@
                 43
               ],
               "renderedRows": 43,
-              "renderedSeats": 698,
+              "renderedSeats": 740,
               "nominalWidthInches": 20,
               "target": [
-                -101.89,
-                9.88,
-                22.28
+                -101.44,
+                9.8,
+                22.69
               ]
             },
             {
@@ -1052,12 +1056,12 @@
                 43
               ],
               "renderedRows": 43,
-              "renderedSeats": 769,
+              "renderedSeats": 794,
               "nominalWidthInches": 20,
               "target": [
-                -106.54,
-                9.45,
-                11.35
+                -106.43,
+                9.43,
+                11.51
               ]
             },
             {
@@ -1067,12 +1071,12 @@
                 43
               ],
               "renderedRows": 34,
-              "renderedSeats": 646,
+              "renderedSeats": 669,
               "nominalWidthInches": 20,
               "target": [
-                -110.45,
-                10.6,
-                -0.35
+                -110.33,
+                10.54,
+                -0.48
               ]
             },
             {
@@ -1082,12 +1086,12 @@
                 43
               ],
               "renderedRows": 43,
-              "renderedSeats": 769,
+              "renderedSeats": 794,
               "nominalWidthInches": 20,
               "target": [
-                -106.29,
-                9.44,
-                -12.01
+                -106.04,
+                9.38,
+                -12.38
               ]
             },
             {
@@ -1097,12 +1101,12 @@
                 43
               ],
               "renderedRows": 43,
-              "renderedSeats": 778,
+              "renderedSeats": 801,
               "nominalWidthInches": 20,
               "target": [
-                -100.65,
-                9.44,
-                -22.71
+                -100.18,
+                9.4,
+                -23.26
               ]
             },
             {
@@ -1112,12 +1116,12 @@
                 43
               ],
               "renderedRows": 43,
-              "renderedSeats": 820,
+              "renderedSeats": 844,
               "nominalWidthInches": 20,
               "target": [
-                -92.35,
-                9.4,
-                -31.94
+                -91.54,
+                9.37,
+                -32.6
               ]
             },
             {
@@ -1127,12 +1131,12 @@
                 39
               ],
               "renderedRows": 39,
-              "renderedSeats": 287,
+              "renderedSeats": 295,
               "nominalWidthInches": 20,
               "target": [
-                -84.74,
-                8.77,
-                -36.75
+                -83.6,
+                8.81,
+                -37.65
               ]
             },
             {
@@ -1142,12 +1146,12 @@
                 39
               ],
               "renderedRows": 39,
-              "renderedSeats": 286,
+              "renderedSeats": 292,
               "nominalWidthInches": 20,
               "target": [
-                -79.72,
-                8.69,
-                -39.93
+                -78.32,
+                8.71,
+                -40.81
               ]
             },
             {
@@ -1157,12 +1161,12 @@
                 39
               ],
               "renderedRows": 39,
-              "renderedSeats": 381,
+              "renderedSeats": 366,
               "nominalWidthInches": 20,
               "target": [
-                -73.95,
-                8.03,
-                -41.91
+                -72.47,
+                8.08,
+                -42.82
               ]
             },
             {
@@ -1172,12 +1176,12 @@
                 39
               ],
               "renderedRows": 39,
-              "renderedSeats": 420,
+              "renderedSeats": 402,
               "nominalWidthInches": 20,
               "target": [
-                -67.41,
-                7.95,
-                -45
+                -65.91,
+                8,
+                -45.77
               ]
             },
             {
@@ -1187,12 +1191,12 @@
                 39
               ],
               "renderedRows": 39,
-              "renderedSeats": 528,
+              "renderedSeats": 504,
               "nominalWidthInches": 20,
               "target": [
-                -59.85,
-                7.6,
-                -47.49
+                -58.39,
+                7.65,
+                -48.13
               ]
             },
             {
@@ -1202,12 +1206,12 @@
                 39
               ],
               "renderedRows": 39,
-              "renderedSeats": 607,
+              "renderedSeats": 575,
               "nominalWidthInches": 20,
               "target": [
-                -50.8,
-                7.54,
-                -50.44
+                -49.59,
+                7.52,
+                -50.76
               ]
             },
             {
@@ -1217,12 +1221,12 @@
                 39
               ],
               "renderedRows": 39,
-              "renderedSeats": 636,
+              "renderedSeats": 624,
               "nominalWidthInches": 20,
               "target": [
-                -41,
-                7.4,
-                -52.81
+                -39.92,
+                7.42,
+                -53.09
               ]
             },
             {
@@ -1232,12 +1236,12 @@
                 39
               ],
               "renderedRows": 39,
-              "renderedSeats": 715,
+              "renderedSeats": 690,
               "nominalWidthInches": 20,
               "target": [
-                -30.17,
-                7.27,
-                -54.7
+                -29.36,
+                7.28,
+                -54.84
               ]
             },
             {
@@ -1247,12 +1251,12 @@
                 39
               ],
               "renderedRows": 39,
-              "renderedSeats": 748,
+              "renderedSeats": 726,
               "nominalWidthInches": 20,
               "target": [
-                -18.48,
-                7.24,
-                -56.16
+                -17.92,
+                7.19,
+                -56.14
               ]
             },
             {
@@ -1262,12 +1266,12 @@
                 39
               ],
               "renderedRows": 39,
-              "renderedSeats": 792,
+              "renderedSeats": 770,
               "nominalWidthInches": 20,
               "target": [
-                -6.11,
-                7.19,
-                -56.88
+                -5.84,
+                7.18,
+                -56.87
               ]
             },
             {
@@ -1277,12 +1281,12 @@
                 39
               ],
               "renderedRows": 39,
-              "renderedSeats": 803,
+              "renderedSeats": 782,
               "nominalWidthInches": 19,
               "target": [
-                6.4,
-                7.15,
-                -56.79
+                6.38,
+                7.14,
+                -56.77
               ]
             },
             {
@@ -1292,12 +1296,12 @@
                 39
               ],
               "renderedRows": 39,
-              "renderedSeats": 791,
+              "renderedSeats": 770,
               "nominalWidthInches": 19,
               "target": [
-                18.6,
-                7.25,
-                -56.18
+                18.32,
+                7.22,
+                -56.15
               ]
             },
             {
@@ -1307,12 +1311,12 @@
                 39
               ],
               "renderedRows": 39,
-              "renderedSeats": 735,
+              "renderedSeats": 707,
               "nominalWidthInches": 19,
               "target": [
-                30.29,
+                29.71,
                 7.26,
-                -54.66
+                -54.75
               ]
             },
             {
@@ -1322,12 +1326,12 @@
                 39
               ],
               "renderedRows": 39,
-              "renderedSeats": 676,
+              "renderedSeats": 654,
               "nominalWidthInches": 19,
               "target": [
-                41.02,
-                7.39,
-                -52.78
+                40.23,
+                7.35,
+                -52.88
               ]
             },
             {
@@ -1337,12 +1341,12 @@
                 43
               ],
               "renderedRows": 43,
-              "renderedSeats": 679,
+              "renderedSeats": 656,
               "nominalWidthInches": 19,
               "target": [
-                50.48,
-                8.25,
-                -51.86
+                49.55,
+                8.28,
+                -52.2
               ]
             },
             {
@@ -1352,12 +1356,12 @@
                 43
               ],
               "renderedRows": 43,
-              "renderedSeats": 539,
+              "renderedSeats": 523,
               "nominalWidthInches": 19,
               "target": [
-                58.88,
-                8.77,
-                -50.05
+                57.88,
+                8.81,
+                -50.5
               ]
             },
             {
@@ -1367,12 +1371,12 @@
                 43
               ],
               "renderedRows": 29,
-              "renderedSeats": 656,
+              "renderedSeats": 677,
               "nominalWidthInches": 19,
               "target": [
-                68.72,
-                11.39,
-                -51.04
+                67.95,
+                11.34,
+                -51.28
               ]
             },
             {
@@ -1382,12 +1386,12 @@
                 43
               ],
               "renderedRows": 29,
-              "renderedSeats": 694,
+              "renderedSeats": 704,
               "nominalWidthInches": 19,
               "target": [
-                81.03,
-                11.16,
-                -44.11
+                80.52,
+                11.13,
+                -44.37
               ]
             }
           ]
@@ -1395,7 +1399,7 @@
         {
           "level": 200,
           "publishedSeats": 20325,
-          "renderedSeats": 18326,
+          "renderedSeats": 18144,
           "sections": [
             {
               "id": "200",
@@ -1404,12 +1408,12 @@
                 25
               ],
               "renderedRows": 25,
-              "renderedSeats": 888,
+              "renderedSeats": 845,
               "nominalWidthInches": 19,
               "target": [
-                103.3,
-                21.4,
-                50.05
+                102.59,
+                21.21,
+                50.22
               ]
             },
             {
@@ -1419,12 +1423,12 @@
                 25
               ],
               "renderedRows": 25,
-              "renderedSeats": 884,
+              "renderedSeats": 882,
               "nominalWidthInches": 19,
               "target": [
-                86.87,
+                86.57,
                 21.37,
-                61.48
+                61.65
               ]
             },
             {
@@ -1434,12 +1438,12 @@
                 25
               ],
               "renderedRows": 23,
-              "renderedSeats": 765,
+              "renderedSeats": 759,
               "nominalWidthInches": 19,
               "target": [
-                69.47,
-                21.61,
-                70.45
+                69.11,
+                21.6,
+                70.59
               ]
             },
             {
@@ -1449,12 +1453,12 @@
                 21
               ],
               "renderedRows": 21,
-              "renderedSeats": 315,
+              "renderedSeats": 314,
               "nominalWidthInches": 20,
               "target": [
-                56.19,
-                20.41,
-                72.98
+                55.84,
+                20.42,
+                73.11
               ]
             },
             {
@@ -1464,12 +1468,12 @@
                 21
               ],
               "renderedRows": 21,
-              "renderedSeats": 330,
+              "renderedSeats": 315,
               "nominalWidthInches": 20,
               "target": [
-                46.63,
-                20.39,
-                75.61
+                46.35,
+                20.41,
+                75.71
               ]
             },
             {
@@ -1482,9 +1486,9 @@
               "renderedSeats": 288,
               "nominalWidthInches": 20,
               "target": [
-                36.83,
+                36.58,
                 19.85,
-                76.76
+                76.81
               ]
             },
             {
@@ -1494,12 +1498,12 @@
                 18
               ],
               "renderedRows": 18,
-              "renderedSeats": 246,
+              "renderedSeats": 242,
               "nominalWidthInches": 20,
               "target": [
-                -73.43,
-                19.91,
-                65.54
+                -73.29,
+                19.92,
+                65.61
               ]
             },
             {
@@ -1509,12 +1513,12 @@
                 21
               ],
               "renderedRows": 21,
-              "renderedSeats": 317,
+              "renderedSeats": 314,
               "nominalWidthInches": 20,
               "target": [
-                -82.02,
-                20.58,
-                62.68
+                -81.9,
+                20.59,
+                62.75
               ]
             },
             {
@@ -1524,12 +1528,12 @@
                 21
               ],
               "renderedRows": 21,
-              "renderedSeats": 315,
+              "renderedSeats": 313,
               "nominalWidthInches": 20,
               "target": [
-                -90.55,
-                20.6,
-                57.76
+                -90.45,
+                20.61,
+                57.85
               ]
             },
             {
@@ -1542,9 +1546,9 @@
               "renderedSeats": 904,
               "nominalWidthInches": 19,
               "target": [
-                -103.16,
+                -103.12,
                 21.39,
-                50.12
+                50.15
               ]
             },
             {
@@ -1554,7 +1558,7 @@
                 25
               ],
               "renderedRows": 25,
-              "renderedSeats": 864,
+              "renderedSeats": 866,
               "nominalWidthInches": 19,
               "target": [
                 -116.9,
@@ -1569,12 +1573,12 @@
                 25
               ],
               "renderedRows": 25,
-              "renderedSeats": 862,
+              "renderedSeats": 866,
               "nominalWidthInches": 19,
               "target": [
-                -126.21,
+                -126.23,
                 21.41,
-                18.51
+                18.44
               ]
             },
             {
@@ -1584,12 +1588,12 @@
                 25
               ],
               "renderedRows": 25,
-              "renderedSeats": 839,
+              "renderedSeats": 843,
               "nominalWidthInches": 19,
               "target": [
-                -129.48,
-                21.42,
-                -0.45
+                -129.46,
+                21.41,
+                -0.58
               ]
             },
             {
@@ -1599,12 +1603,12 @@
                 25
               ],
               "renderedRows": 25,
-              "renderedSeats": 855,
+              "renderedSeats": 859,
               "nominalWidthInches": 19,
               "target": [
-                -125.93,
+                -125.86,
                 21.41,
-                -19.27
+                -19.46
               ]
             },
             {
@@ -1614,12 +1618,12 @@
                 25
               ],
               "renderedRows": 25,
-              "renderedSeats": 856,
+              "renderedSeats": 859,
               "nominalWidthInches": 19,
               "target": [
-                -116.51,
+                -116.36,
                 21.4,
-                -36.2
+                -36.4
               ]
             },
             {
@@ -1629,12 +1633,12 @@
                 25
               ],
               "renderedRows": 25,
-              "renderedSeats": 890,
+              "renderedSeats": 889,
               "nominalWidthInches": 19,
               "target": [
-                -102.8,
-                21.38,
-                -50.42
+                -102.58,
+                21.39,
+                -50.61
               ]
             },
             {
@@ -1647,9 +1651,9 @@
               "renderedSeats": 315,
               "nominalWidthInches": 20,
               "target": [
-                -90.29,
+                -89.97,
                 20.6,
-                -57.93
+                -58.13
               ]
             },
             {
@@ -1659,12 +1663,12 @@
                 21
               ],
               "renderedRows": 21,
-              "renderedSeats": 300,
+              "renderedSeats": 296,
               "nominalWidthInches": 20,
               "target": [
-                -81.95,
+                -81.59,
                 20.57,
-                -62.69
+                -62.89
               ]
             },
             {
@@ -1674,12 +1678,12 @@
                 21
               ],
               "renderedRows": 21,
-              "renderedSeats": 285,
+              "renderedSeats": 282,
               "nominalWidthInches": 20,
               "target": [
-                -73.66,
+                -73.27,
                 20.48,
-                -66.55
+                -66.73
               ]
             },
             {
@@ -1689,12 +1693,12 @@
                 21
               ],
               "renderedRows": 21,
-              "renderedSeats": 304,
+              "renderedSeats": 299,
               "nominalWidthInches": 20,
               "target": [
-                -65.08,
-                20.48,
-                -70.06
+                -64.71,
+                20.5,
+                -70.23
               ]
             },
             {
@@ -1704,12 +1708,12 @@
                 21
               ],
               "renderedRows": 21,
-              "renderedSeats": 315,
+              "renderedSeats": 301,
               "nominalWidthInches": 20,
               "target": [
-                -55.99,
-                20.41,
-                -73.04
+                -55.68,
+                20.47,
+                -73.25
               ]
             },
             {
@@ -1719,12 +1723,12 @@
                 21
               ],
               "renderedRows": 21,
-              "renderedSeats": 336,
+              "renderedSeats": 324,
               "nominalWidthInches": 20,
               "target": [
-                -46.44,
-                20.41,
-                -75.69
+                -46.18,
+                20.47,
+                -75.87
               ]
             },
             {
@@ -1734,11 +1738,11 @@
                 21
               ],
               "renderedRows": 21,
-              "renderedSeats": 332,
+              "renderedSeats": 324,
               "nominalWidthInches": 20,
               "target": [
-                -36.57,
-                20.37,
+                -36.33,
+                20.35,
                 -77.77
               ]
             },
@@ -1749,12 +1753,12 @@
                 21
               ],
               "renderedRows": 21,
-              "renderedSeats": 344,
+              "renderedSeats": 336,
               "nominalWidthInches": 20,
               "target": [
-                -26.43,
-                20.35,
-                -79.38
+                -26.15,
+                20.41,
+                -79.52
               ]
             },
             {
@@ -1764,12 +1768,12 @@
                 21
               ],
               "renderedRows": 21,
-              "renderedSeats": 342,
+              "renderedSeats": 339,
               "nominalWidthInches": 20,
               "target": [
-                -15.94,
-                20.36,
-                -80.51
+                -15.75,
+                20.38,
+                -80.56
               ]
             },
             {
@@ -1779,12 +1783,12 @@
                 21
               ],
               "renderedRows": 21,
-              "renderedSeats": 359,
+              "renderedSeats": 358,
               "nominalWidthInches": 20,
               "target": [
-                -5.28,
-                20.39,
-                -81.13
+                -5.11,
+                20.4,
+                -81.15
               ]
             },
             {
@@ -1797,7 +1801,7 @@
               "renderedSeats": 336,
               "nominalWidthInches": 20,
               "target": [
-                5.37,
+                5.56,
                 20.41,
                 -81.16
               ]
@@ -1809,12 +1813,12 @@
                 21
               ],
               "renderedRows": 21,
-              "renderedSeats": 351,
+              "renderedSeats": 348,
               "nominalWidthInches": 20,
               "target": [
-                16.03,
-                20.36,
-                -80.51
+                16.08,
+                20.35,
+                -80.48
               ]
             },
             {
@@ -1824,12 +1828,12 @@
                 21
               ],
               "renderedRows": 21,
-              "renderedSeats": 336,
+              "renderedSeats": 333,
               "nominalWidthInches": 20,
               "target": [
-                26.45,
-                20.41,
-                -79.48
+                26.43,
+                20.38,
+                -79.43
               ]
             },
             {
@@ -1842,9 +1846,9 @@
               "renderedSeats": 336,
               "nominalWidthInches": 20,
               "target": [
-                36.56,
+                36.49,
                 20.41,
-                -77.84
+                -77.86
               ]
             },
             {
@@ -1857,7 +1861,7 @@
               "renderedSeats": 400,
               "nominalWidthInches": 19,
               "target": [
-                46.21,
+                46.23,
                 21.15,
                 -77.13
               ]
@@ -1869,12 +1873,12 @@
                 25
               ],
               "renderedRows": 25,
-              "renderedSeats": 398,
+              "renderedSeats": 385,
               "nominalWidthInches": 19,
               "target": [
-                55.87,
-                21.17,
-                -74.52
+                55.72,
+                21.23,
+                -74.66
               ]
             },
             {
@@ -1884,12 +1888,12 @@
                 25
               ],
               "renderedRows": 23,
-              "renderedSeats": 765,
+              "renderedSeats": 759,
               "nominalWidthInches": 19,
               "target": [
-                69.23,
-                21.61,
-                -70.55
+                69.11,
+                21.6,
+                -70.59
               ]
             },
             {
@@ -1899,12 +1903,12 @@
                 25
               ],
               "renderedRows": 25,
-              "renderedSeats": 861,
+              "renderedSeats": 860,
               "nominalWidthInches": 19,
               "target": [
-                86.46,
+                86.38,
                 21.38,
-                -61.75
+                -61.79
               ]
             },
             {
@@ -1914,12 +1918,12 @@
                 25
               ],
               "renderedRows": 25,
-              "renderedSeats": 893,
+              "renderedSeats": 855,
               "nominalWidthInches": 19,
               "target": [
-                102.79,
-                21.39,
-                -50.44
+                102.33,
+                21.23,
+                -50.47
               ]
             }
           ]
@@ -1927,7 +1931,7 @@
         {
           "level": 300,
           "publishedSeats": 25065,
-          "renderedSeats": 22786,
+          "renderedSeats": 21571,
           "sections": [
             {
               "id": "300A",
@@ -1935,13 +1939,13 @@
                 1,
                 14
               ],
-              "renderedRows": 13,
-              "renderedSeats": 69,
+              "renderedRows": 14,
+              "renderedSeats": 193,
               "nominalWidthInches": 19,
               "target": [
-                115.2,
-                27.63,
-                54.23
+                103.93,
+                28.79,
+                66.22
               ]
             },
             {
@@ -1951,12 +1955,12 @@
                 25
               ],
               "renderedRows": 25,
-              "renderedSeats": 608,
+              "renderedSeats": 521,
               "nominalWidthInches": 19,
               "target": [
-                107.5,
-                30.33,
-                66.92
+                95.93,
+                30.83,
+                75.77
               ]
             },
             {
@@ -1966,12 +1970,12 @@
                 25
               ],
               "renderedRows": 25,
-              "renderedSeats": 1126,
+              "renderedSeats": 858,
               "nominalWidthInches": 19,
               "target": [
-                91.07,
-                30.95,
-                78.66
+                81.81,
+                30.89,
+                83.25
               ]
             },
             {
@@ -1981,12 +1985,12 @@
                 25
               ],
               "renderedRows": 25,
-              "renderedSeats": 925,
+              "renderedSeats": 747,
               "nominalWidthInches": 19,
               "target": [
-                70.26,
-                30.88,
-                88.04
+                64.85,
+                30.87,
+                89.99
               ]
             },
             {
@@ -1996,12 +2000,12 @@
                 25
               ],
               "renderedRows": 25,
-              "renderedSeats": 388,
+              "renderedSeats": 219,
               "nominalWidthInches": 20,
               "target": [
-                55.63,
-                30.88,
-                92.9
+                53.63,
+                30.9,
+                93.51
               ]
             },
             {
@@ -2011,12 +2015,12 @@
                 14
               ],
               "renderedRows": 14,
-              "renderedSeats": 219,
+              "renderedSeats": 210,
               "nominalWidthInches": 20,
               "target": [
-                45.88,
-                28.79,
-                91.48
+                45.68,
+                28.76,
+                91.47
               ]
             },
             {
@@ -2026,12 +2030,12 @@
                 25
               ],
               "renderedRows": 25,
-              "renderedSeats": 617,
+              "renderedSeats": 620,
               "nominalWidthInches": 20,
               "target": [
-                -82.85,
-                31.44,
-                83.87
+                -83.02,
+                31.43,
+                83.76
               ]
             },
             {
@@ -2041,12 +2045,12 @@
                 25
               ],
               "renderedRows": 25,
-              "renderedSeats": 613,
+              "renderedSeats": 581,
               "nominalWidthInches": 20,
               "target": [
-                -93.71,
-                29.87,
-                75.03
+                -93.94,
+                29.82,
+                74.8
               ]
             },
             {
@@ -2056,12 +2060,12 @@
                 25
               ],
               "renderedRows": 25,
-              "renderedSeats": 1170,
+              "renderedSeats": 1171,
               "nominalWidthInches": 19,
               "target": [
-                -111.88,
+                -111.91,
                 30.97,
-                64.77
+                64.76
               ]
             },
             {
@@ -2071,12 +2075,12 @@
                 25
               ],
               "renderedRows": 25,
-              "renderedSeats": 1138,
+              "renderedSeats": 1139,
               "nominalWidthInches": 19,
               "target": [
-                -129.74,
+                -129.76,
                 30.98,
-                46.52
+                46.49
               ]
             },
             {
@@ -2086,12 +2090,12 @@
                 25
               ],
               "renderedRows": 25,
-              "renderedSeats": 1156,
+              "renderedSeats": 1158,
               "nominalWidthInches": 19,
               "target": [
-                -141.96,
+                -141.99,
                 30.99,
-                24.37
+                24.29
               ]
             },
             {
@@ -2101,12 +2105,12 @@
                 25
               ],
               "renderedRows": 25,
-              "renderedSeats": 1136,
+              "renderedSeats": 1138,
               "nominalWidthInches": 19,
               "target": [
                 -146.34,
                 31,
-                -0.48
+                -0.6
               ]
             },
             {
@@ -2116,12 +2120,12 @@
                 25
               ],
               "renderedRows": 25,
-              "renderedSeats": 1151,
+              "renderedSeats": 1153,
               "nominalWidthInches": 19,
               "target": [
-                -141.66,
+                -141.6,
                 31,
-                -25.22
+                -25.39
               ]
             },
             {
@@ -2131,12 +2135,12 @@
                 25
               ],
               "renderedRows": 25,
-              "renderedSeats": 1128,
+              "renderedSeats": 1129,
               "nominalWidthInches": 19,
               "target": [
-                -129.27,
+                -129.14,
                 30.98,
-                -47.12
+                -47.29
               ]
             },
             {
@@ -2146,12 +2150,12 @@
                 25
               ],
               "renderedRows": 25,
-              "renderedSeats": 1159,
+              "renderedSeats": 1160,
               "nominalWidthInches": 19,
               "target": [
-                -111.5,
-                30.98,
-                -65.11
+                -111.3,
+                30.97,
+                -65.26
               ]
             },
             {
@@ -2161,12 +2165,12 @@
                 25
               ],
               "renderedRows": 25,
-              "renderedSeats": 1105,
+              "renderedSeats": 1104,
               "nominalWidthInches": 19,
               "target": [
-                -90.58,
+                -90.33,
                 30.96,
-                -78.94
+                -79.07
               ]
             },
             {
@@ -2176,12 +2180,12 @@
                 25
               ],
               "renderedRows": 25,
-              "renderedSeats": 926,
+              "renderedSeats": 921,
               "nominalWidthInches": 19,
               "target": [
-                -69.92,
+                -69.65,
                 30.88,
-                -88.17
+                -88.27
               ]
             },
             {
@@ -2191,12 +2195,12 @@
                 25
               ],
               "renderedRows": 25,
-              "renderedSeats": 896,
+              "renderedSeats": 888,
               "nominalWidthInches": 19,
               "target": [
-                -50.36,
-                30.82,
-                -94.14
+                -50.15,
+                30.83,
+                -94.22
               ]
             },
             {
@@ -2209,9 +2213,9 @@
               "renderedSeats": 900,
               "nominalWidthInches": 19,
               "target": [
-                -30.63,
+                -30.35,
                 30.8,
-                -98.02
+                -98.06
               ]
             },
             {
@@ -2221,12 +2225,12 @@
                 25
               ],
               "renderedRows": 25,
-              "renderedSeats": 922,
+              "renderedSeats": 917,
               "nominalWidthInches": 19,
               "target": [
-                -10.12,
-                30.79,
-                -99.98
+                -10.01,
+                30.77,
+                -99.96
               ]
             },
             {
@@ -2236,12 +2240,12 @@
                 25
               ],
               "renderedRows": 25,
-              "renderedSeats": 912,
+              "renderedSeats": 907,
               "nominalWidthInches": 19,
               "target": [
-                10.37,
-                30.77,
-                -99.93
+                10.45,
+                30.78,
+                -99.94
               ]
             },
             {
@@ -2254,9 +2258,9 @@
               "renderedSeats": 900,
               "nominalWidthInches": 19,
               "target": [
-                30.61,
+                30.66,
                 30.8,
-                -98.02
+                -98.01
               ]
             },
             {
@@ -2266,12 +2270,12 @@
                 25
               ],
               "renderedRows": 25,
-              "renderedSeats": 896,
+              "renderedSeats": 888,
               "nominalWidthInches": 19,
               "target": [
-                50.43,
-                30.82,
-                -94.12
+                50.39,
+                30.83,
+                -94.16
               ]
             },
             {
@@ -2281,12 +2285,12 @@
                 25
               ],
               "renderedRows": 25,
-              "renderedSeats": 925,
+              "renderedSeats": 726,
               "nominalWidthInches": 19,
               "target": [
-                69.89,
-                30.88,
-                -88.18
+                67.99,
+                30.93,
+                -89.01
               ]
             },
             {
@@ -2296,12 +2300,12 @@
                 25
               ],
               "renderedRows": 25,
-              "renderedSeats": 1105,
+              "renderedSeats": 820,
               "nominalWidthInches": 19,
               "target": [
-                90.54,
-                30.96,
-                -78.96
+                84.36,
+                31.02,
+                -82.32
               ]
             },
             {
@@ -2311,12 +2315,12 @@
                 25
               ],
               "renderedRows": 25,
-              "renderedSeats": 618,
+              "renderedSeats": 407,
               "nominalWidthInches": 19,
               "target": [
-                106.91,
-                30.43,
-                -67.57
+                96.7,
+                30.53,
+                -74.7
               ]
             },
             {
@@ -2326,18 +2330,18 @@
                 14
               ],
               "renderedRows": 14,
-              "renderedSeats": 78,
+              "renderedSeats": 196,
               "nominalWidthInches": 19,
               "target": [
-                114.77,
-                28,
-                -55.55
+                103.86,
+                28.76,
+                -66.21
               ]
             }
           ]
         }
       ],
-      "bowlSeatCount": 67946,
+      "bowlSeatCount": 66186,
       "club": {
         "publishedSeats": 1116,
         "renderedSeats": 1116,
@@ -2464,15 +2468,180 @@
           }
         ]
       },
-      "renderedSeats": 69062,
+      "renderedSeats": 67302,
       "evidence": "Schematic angles transcribed from the vector section boundaries of the 2024 USC football map after normalizing the plan axes. Section row ranges follow public football listings. Tread elevations, seat pitch allowance, aisle widths and wall clearances are model estimates. The model does not provide a surveyed seating manifest."
+    },
+    "datums": {
+      "reference": {
+        "units": "metres",
+        "plane": "XY",
+        "elevationZ": 0,
+        "reference": "Nominal street / entrance concourse level, M011 (40 ft 9 in above the nominal field envelope)",
+        "scope": "Local project datum for the two architectural models, not a surveyed elevation or an accessible-route assessment. The native LiDAR frame is unchanged.",
+        "axes": {
+          "x": "schematic east",
+          "y": "schematic north",
+          "z": "up"
+        },
+        "viewerOrigin": [
+          0,
+          12.4206,
+          0
+        ],
+        "coordinateRule": "Project XYZ = [viewer X, -viewer Z, viewer Y - streetHeight]; GLB world XYZ = [project X, project Z, -project Y]",
+        "points": [
+          {
+            "id": "D0",
+            "label": "Floor datum origin",
+            "viewerXYZ": [
+              0,
+              12.4206,
+              0
+            ],
+            "surface": null,
+            "projectXYZ": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "D1",
+            "label": "Midfield turf",
+            "viewerXYZ": [
+              0,
+              0.05499999955295096,
+              0
+            ],
+            "surface": "football-playing-surface",
+            "projectXYZ": [
+              0,
+              0,
+              -12.36560000044705
+            ]
+          },
+          {
+            "id": "D2",
+            "label": "North rim coping",
+            "viewerXYZ": [
+              0,
+              35.25519943237305,
+              -110.4712
+            ],
+            "surface": "rim-coping",
+            "projectXYZ": [
+              0,
+              110.4712,
+              22.834599432373047
+            ]
+          },
+          {
+            "id": "D3",
+            "label": "Northwest exterior wall top",
+            "viewerXYZ": [
+              -111.04489744567287,
+              34.15520095825195,
+              -78.71597540982388
+            ],
+            "surface": "bowl-exterior-shell",
+            "projectXYZ": [
+              -111.04489744567287,
+              78.71597540982388,
+              21.734600958251953
+            ]
+          }
+        ]
+      },
+      "hybrid": {
+        "units": "metres",
+        "plane": "XY",
+        "elevationZ": 0,
+        "reference": "Nominal street / entrance concourse level, M011 (40 ft 9 in above the nominal field envelope)",
+        "scope": "Local project datum for the two architectural models, not a surveyed elevation or an accessible-route assessment. The native LiDAR frame is unchanged.",
+        "axes": {
+          "x": "schematic east",
+          "y": "schematic north",
+          "z": "up"
+        },
+        "viewerOrigin": [
+          0,
+          12.4206,
+          0
+        ],
+        "coordinateRule": "Project XYZ = [viewer X, -viewer Z, viewer Y - streetHeight]; GLB world XYZ = [project X, project Z, -project Y]",
+        "points": [
+          {
+            "id": "D0",
+            "label": "Floor datum origin",
+            "viewerXYZ": [
+              0,
+              12.4206,
+              0
+            ],
+            "surface": null,
+            "projectXYZ": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "D1",
+            "label": "Midfield turf",
+            "viewerXYZ": [
+              0,
+              0.04046319875866175,
+              0
+            ],
+            "surface": "football-playing-surface",
+            "projectXYZ": [
+              0,
+              0,
+              -12.380136801241338
+            ]
+          },
+          {
+            "id": "D2",
+            "label": "North rim coping",
+            "viewerXYZ": [
+              0,
+              35.25519943237305,
+              -110.4712
+            ],
+            "surface": "rim-coping",
+            "projectXYZ": [
+              0,
+              110.4712,
+              22.834599432373047
+            ]
+          },
+          {
+            "id": "D3",
+            "label": "Northwest exterior wall top",
+            "viewerXYZ": [
+              -111.04489744567287,
+              34.15520095825195,
+              -78.71597540982388
+            ],
+            "surface": "bowl-exterior-shell",
+            "projectXYZ": [
+              -111.04489744567287,
+              78.71597540982388,
+              21.734600958251953
+            ]
+          }
+        ]
+      }
     },
     "checks": {
       "levelConcreteRows": true,
       "constantRowRise": true,
+      "straightPlanAisles": true,
+      "aisleTrianglesOnTreads": true,
       "footballMapSections": true,
       "clearCrossAisles": true,
-      "clubSeatsOnTreads": true,
+      "bowlAndClubSeatsOnTreads": true,
+      "signedDatumHeights": true,
       "fieldFacingUprightSeats": true,
       "horizontalSeatPans": true,
       "consistentSeatMountHeight": true,
@@ -2483,7 +2652,7 @@
     }
   },
   "entranceValidation": {
-    "viewerVersion": "0.4.5",
+    "viewerVersion": "0.4.6",
     "sourceImageIds": [
       "USC-COL-001",
       "USC-COL-005",
@@ -2536,34 +2705,36 @@
     "passed": true
   },
   "browserVerification": {
-    "revision": "0.4.0",
-    "viewerVersion": "0.4.5",
-    "browser": "Chromium via Playwright",
+    "viewerVersion": "0.4.6",
+    "browser": "159.0.8154.6",
     "passed": true,
     "checks": {
-      "indexedSections": 117,
-      "section121BShowsRows1Through39": true,
-      "mapUsesOrthographicCamera": true,
-      "firstPersonUsesPerspectiveCamera": true
+      "architecturalDatumOverlay": true,
+      "unchangedNativeFrameUI": true,
+      "section300AInspection": true,
+      "referenceGLBDownload": true
     },
-    "scope": "Targeted browser checks of the section picker and view controls using local assets."
+    "scope": "Focused headless Chromium browser smoke test with DOM input; not the full touch, layout or screenshot suite."
   },
   "exportImportChecks": {
     "native": {
       "componentIdentity": true,
       "meterScale": true,
       "coordinateMetadata": true,
+      "floorDatum": "native frame unchanged",
       "triangles": 422060
     },
     "reference": {
       "componentIdentity": true,
       "meterScale": true,
-      "coordinateMetadata": false
+      "coordinateMetadata": true,
+      "floorDatum": "street level at GLB Y=0; datum points reimported"
     },
     "hybrid": {
       "componentIdentity": true,
       "meterScale": true,
-      "coordinateMetadata": true
+      "coordinateMetadata": true,
+      "floorDatum": "street level at GLB Y=0; datum points reimported"
     }
   },
   "archivedFitStudy": {
@@ -2571,5 +2742,5 @@
     "file": "hybrid-comparison.json",
     "appliesToCurrentConcreteRows": false
   },
-  "cadNotice": "Existing CAD artifacts describe original 0.4.0 scan-fit research and were not regenerated for viewer 0.4.5."
+  "cadNotice": "Existing CAD artifacts describe original 0.4.0 scan-fit research and were not regenerated for viewer 0.4.6."
 }

@@ -1,6 +1,7 @@
 import * as THREE from './vendor/three.module.js';
 import {buildObservedVenue} from './native-surface.js?v=0.4.5';
 import {createSurfaceIndex} from './surface-index.js?v=0.4.5';
+import {attachDatum} from './datum.js?v=0.4.6';
 
 const clamp=THREE.MathUtils.clamp,lerp=THREE.MathUtils.lerp;
 export function bowlCoordinates(x,z,p){
@@ -94,13 +95,14 @@ export function buildHybridVenue(spec,fit,nativeData,{includeScan=false,referenc
   })});
   for(const mesh of [...observed.components.context.children]){mesh.removeFromParent();mesh.name='hybrid-observed-ground';model.components.context.add(mesh);model.walkables.push(mesh);evidence(mesh,'OBSERVED_NATIVE_SURFACE');}
   if(observed.scan){observed.scan.removeFromParent();model.root.add(observed.scan);model.scan=observed.scan;}
-  model.root.userData={...model.root.userData,revision:spec.revision,generatorVersion:'0.4.5',representation:'experimental-hybrid',registrationStatus:'PROVISIONAL',
+  model.root.userData={...model.root.userData,revision:spec.revision,generatorVersion:spec.viewerVersion,representation:'experimental-hybrid',registrationStatus:'PROVISIONAL',
     threejsToNative:fit.sourceFrame.threejs_to_utm_matrix_row_major,sourceHashes:fit.sourceHashes,fitConfigSHA256:fit.configSHA256,
     limitations:[...fit.limitations,'Concrete rows regularized in 0.4.1; original scan-fit comparison metrics do not describe these rows.'],rowPolicy:'uniform-level-reference-terraces',omittedReferenceConnectors:omitted};
   for(const [id,group]of Object.entries(model.components))group.userData={...group.userData,hybridScope:id==='bowl'?'Uniform inferred concrete terraces; scan envelope deformation disabled':'Mixed evidence; inspect child evidenceClass properties'};
   model.root.updateMatrixWorld(true);model.surfaceIndex=createSurfaceIndex(model.walkables);
   model.navigationWalkables=model.walkables;model.navigationSurfaces=[];model.hybridFit=fit;model.representation='hybrid';model.evidenceMaterials=materials;
   model.hybridChanges={fittedMeshes:0,regularizedMeshes,movedSeatParts:0,observedGroundTriangles:observed.triangleCount,omittedReferenceConnectors:omitted};
+  attachDatum(model);
   return model;
 }
 
@@ -110,7 +112,7 @@ export function setEvidenceColors(model,visible){
 
 export function checkHybridVenue(model){
   const bounds=Object.fromEntries(Object.entries(model.components).map(([id,c])=>{const b=new THREE.Box3().setFromObject(c);return[id,b.isEmpty()?null:{min:b.min.toArray(),max:b.max.toArray()}];}));
-  return {revision:model.spec.revision,generatorVersion:'0.4.5',representation:'experimental-hybrid',scope:'Uniform reference concrete terraces and estimated seating; scan-fitted field plane and native exterior ground',
+  return {revision:model.spec.revision,generatorVersion:model.spec.viewerVersion,representation:'experimental-hybrid',scope:'Uniform reference concrete terraces and estimated seating; scan-fitted field plane and native exterior ground',
     physicalAcceptance:{status:'NOT_VALIDATED',targetStatus:'provisional engineering target',requirementId:'SR-3D-10',featureTolerancesApproved:false},
     independentPhysicalChecks:0,targetPhysicalToleranceM:model.spec.targetPhysicalToleranceM,
     changes:model.hybridChanges,componentBounds:bounds,registration:model.hybridFit.coordinateRegistration,

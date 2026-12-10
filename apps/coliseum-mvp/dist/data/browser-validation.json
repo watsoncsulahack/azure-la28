@@ -1,13 +1,12 @@
 {
-  "revision": "0.4.0",
-  "viewerVersion": "0.4.5",
-  "browser": "Chromium via Playwright",
+  "viewerVersion": "0.4.6",
+  "browser": "159.0.8154.6",
   "passed": true,
   "checks": {
-    "indexedSections": 117,
-    "section121BShowsRows1Through39": true,
-    "mapUsesOrthographicCamera": true,
-    "firstPersonUsesPerspectiveCamera": true
+    "architecturalDatumOverlay": true,
+    "unchangedNativeFrameUI": true,
+    "section300AInspection": true,
+    "referenceGLBDownload": true
   },
-  "scope": "Targeted browser checks of the section picker and view controls using local assets."
+  "scope": "Focused headless Chromium browser smoke test with DOM input; not the full touch, layout or screenshot suite."
 }

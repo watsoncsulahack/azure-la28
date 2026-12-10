@@ -1,6 +1,6 @@
 {
   "name": "coliseum-model-mvp",
-  "version": "0.4.5",
+  "version": "0.4.6",
   "private": true,
   "type": "module",
   "scripts": {
@@ -8,6 +8,7 @@
     "build:surfaces": "python scripts/build-native-surfaces.py",
     "export": "node scripts/export-model.mjs && node scripts/check-export.mjs",
     "check:browser": "node scripts/check-browser.mjs",
+    "check:datum-browser": "node scripts/check-datum-browser.mjs",
     "check:evidence": "node scripts/audit-evidence.mjs",
     "package": "node scripts/package.mjs",
     "report": "node scripts/refresh-viewer-report.mjs",

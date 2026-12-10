@@ -1,6 +1,7 @@
 import {readFile,writeFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {buildVenue} from '../dist/model.js';
+import {placeExportOnDatum} from '../dist/datum.js';
 import {GLTFExporter} from '../dist/vendor/GLTFExporter.js';
 import {readNativeData} from './native-data.mjs';
 
@@ -15,6 +16,7 @@ const nativeData=await readNativeData(),hybridFit=JSON.parse(fitBytes);
 for(const mode of ['native','reference','hybrid']){
   const model=buildVenue(spec,{mode,nativeData,hybridFit});
   if(mode==='hybrid')model.root.userData.fitArtifactSHA256=createHash('sha256').update(fitBytes).digest('hex');
+  placeExportOnDatum(model);
   // Scan/GIS inspection overlays are deliberately separate from the surface artifact.
   const glb=await new GLTFExporter().parseAsync(model.root,{binary:true,onlyVisible:false});
   const bytes=Buffer.from(glb);

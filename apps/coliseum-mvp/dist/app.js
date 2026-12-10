@@ -1,13 +1,14 @@
 import * as THREE from './vendor/three.module.js';
 import {OrbitControls} from './vendor/OrbitControls.js';
-import {buildVenue,checkModel} from './model.js?v=0.4.5';
+import {buildVenue,checkModel} from './model.js?v=0.4.6';
 import {moveAgent,findSurface,movementVector,EXPLORE_SPEED,FAST_SPEED} from './navigation.js?v=0.4.5';
 import {attachJoystick} from './joystick.js?v=0.4.5';
 import {createMapCamera,resizeMapCamera,createOrbitCamera,fitOrbitCamera,zoomOrbitCamera} from './cameras.js?v=0.4.5';
 import {attachLookControls} from './touch-look.js?v=0.4.5';
 import {buildEvidenceOverlay} from './geospatial-overlay.js?v=0.4.5';
 import {loadNativeSurface} from './native-surface.js?v=0.4.5';
-import {setEvidenceColors} from './hybrid-model.js?v=0.4.5';
+import {setEvidenceColors} from './hybrid-model.js?v=0.4.6';
+import {createDatumOverlay} from './datum.js?v=0.4.6';
 
 const $=s=>document.querySelector(s);
 let toastTimer;
@@ -15,7 +16,7 @@ function toast(message){$('#toast').textContent=message;$('#toast').classList.ad
 function download(data,name,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);}
 
 async function main(){
-  const spec=await fetch('./data/venue.json?v=0.4.5').then(r=>{if(!r.ok)throw Error('Model inputs could not be loaded.');return r.json();});
+  const spec=await fetch('./data/venue.json?v=0.4.6').then(r=>{if(!r.ok)throw Error('Model inputs could not be loaded.');return r.json();});
   const viewport=$('#viewport'),touchDevice=matchMedia('(pointer:coarse)').matches,motionQuery=matchMedia('(prefers-reduced-motion:reduce)');
   let renderer;
   try{renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});}catch{throw Error('This viewer requires WebGL and hardware acceleration.');}
@@ -186,6 +187,36 @@ async function main(){
   }else $('#compare-open').disabled=true;
   $('#compare-open').addEventListener('click',()=>{clearInput();$('#compare-dialog').showModal();});
   $('#evidence-toggle').addEventListener('change',e=>{setEvidenceColors(model,e.target.checked);$('#evidence-legend').hidden=!e.target.checked||geometryMode!=='hybrid';});
+  const datumOverlays=new WeakMap();
+  let datumOverlay;
+  const formatZ=z=>`${z>0?'+':z<0?'−':''}${Math.abs(z).toFixed(2)} m`;
+  function updateDatumUI(){
+    const button=$('#datum-view'),available=!!model.datum;
+    button.disabled=!available;
+    $('#datum-description').textContent=available?'Street / entrance concourse is the modeled XY plane at Z = 0. X points east, Y north, and Z up in this local, unsurveyed frame.':'Datum references apply to the architectural models. The LiDAR survey keeps its native frame.';
+    if(datumOverlay)scene.remove(datumOverlay);
+    datumOverlay=null;
+    $('#datum-points').replaceChildren();$('#datum-labels').replaceChildren();
+    if(!available)return;
+    if(!datumOverlays.has(model))datumOverlays.set(model,createDatumOverlay(model.datum));
+    datumOverlay=datumOverlays.get(model);
+    scene.add(datumOverlay);
+    for(const point of model.datum.points){
+      const entry=document.createElement('li');
+      entry.textContent=`${point.id} · ${point.label}: ${formatZ(point.projectXYZ[2])}`;
+      $('#datum-points').append(entry);
+      const label=document.createElement('span');label.className='datum-label';
+      label.textContent=`${point.id} · ${formatZ(point.projectXYZ[2])}`;
+      $('#datum-labels').append(label);
+    }
+  }
+  $('#datum-view').addEventListener('click',()=>{
+    if(!model.datum)return;
+    if(mode!=='orbit')setMode('orbit');
+    const visible=$('#datum-view').getAttribute('aria-pressed')!=='true';
+    $('#datum-view').setAttribute('aria-pressed',String(visible));
+    $('#help-dialog').close();
+  });
   function updateGeometryUI(){
     $('#geometry-select').value=geometryMode;
     $('#geometry-status').textContent=geometryMode==='hybrid'?'Hybrid · uniform rows + observed ground':geometryMode==='native'?'LiDAR · 1 m visible surfaces · gaps retained':nativeError?'Reference only · LiDAR failed to load':'Reference · estimated architectural geometry';
@@ -196,7 +227,8 @@ async function main(){
     $('#scan-toggle').disabled=geometryMode==='reference';
     $('#evidence-toggle').disabled=geometryMode!=='hybrid';$('#evidence-legend').hidden=geometryMode!=='hybrid'||!$('#evidence-toggle').checked;
     $('.tower-places').hidden=geometryMode==='native';
-    $('#export-model').textContent=`Download ${geometryMode==='hybrid'?'hybrid':geometryMode==='native'?'LiDAR surface':'reference'} GLB (0.4.5)`;
+    $('#export-model').textContent=`Download ${geometryMode==='hybrid'?'hybrid':geometryMode==='native'?'LiDAR surface':'reference'} GLB (${spec.viewerVersion})`;
+    updateDatumUI();
     document.querySelectorAll('[data-place] small').forEach(node=>{
       node.dataset.referenceText??=node.textContent;
       node.textContent=geometryMode==='hybrid'?'Inspect hybrid geometry nearby':geometryMode==='native'?'Inspect supported surface nearby':node.dataset.referenceText;
@@ -308,13 +340,13 @@ async function main(){
     }catch(error){console.error(error);toast('The download could not start. Please try again.');}
     finally{button.disabled=false;}
   });
-  function placeScreenNode(node,point){
-    const v=point.clone().project(mapCamera),w=viewport.clientWidth,h=viewport.clientHeight;
+  function placeScreenNode(node,point,camera=mapCamera){
+    const v=point.clone().project(camera),w=viewport.clientWidth,h=viewport.clientHeight;
     node.hidden=v.z< -1||v.z>1||Math.abs(v.x)>1||Math.abs(v.y)>1;
     node.style.left=`${(v.x*.5+.5)*w}px`;node.style.top=`${(-v.y*.5+.5)*h}px`;
   }
   window.addEventListener('resize',resize);resize();teleport('field');setMode('orbit');
-  window.coliseumModel={revision:spec.revision,get report(){return checkModel(model);},get representation(){return geometryMode;},
+  window.coliseumModel={revision:spec.revision,get report(){return checkModel(model);},get representation(){return geometryMode;},get datum(){return model.datum??null;},
     get position(){return player.toArray();},get renderInfo(){return {calls:renderer.info.render.calls,triangles:renderer.info.render.triangles};},
     get look(){return {yaw,pitch};},get mapZoom(){return mapCamera.zoom;},
     get viewMode(){return mode;},get orbitPosition(){return orbitCamera.position.toArray();},get orbitTarget(){return orbitControls.target.toArray();},
@@ -366,6 +398,13 @@ async function main(){
       }
       placeScreenNode($('#position-pin'),player);
       if(selectedPoint)placeScreenNode($('#selected-pin'),selectedPoint);else $('#selected-pin').hidden=true;
+    }
+    const showDatum=!!model.datum&&mode==='orbit'&&$('#datum-view').getAttribute('aria-pressed')==='true';
+    if(datumOverlay)datumOverlay.visible=showDatum;
+    $('#datum-labels').hidden=!showDatum;
+    if(showDatum){
+      camera.updateMatrixWorld();
+      for(const [i,point] of model.datum.points.entries())placeScreenNode($('#datum-labels').children[i],new THREE.Vector3(...point.viewerXYZ),camera);
     }
     $('#compass-needle').style.transform=mode==='map'?'rotate(0rad)':`rotate(${mode==='orbit'?-orbitControls.getAzimuthalAngle():-yaw}rad)`;
     renderer.render(scene,camera);

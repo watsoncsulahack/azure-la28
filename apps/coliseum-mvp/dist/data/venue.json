@@ -13,6 +13,11 @@
     "georeferenced": false,
     "scope": "Legacy reference reconstruction. For native observation coordinates, use native-surface.json frame and CRS."
   },
+  "floorDatum": {
+    "reference": "Nominal street / entrance concourse level, M011 (40 ft 9 in above the nominal field envelope)",
+    "scope": "Local project datum for the two architectural models, not a surveyed elevation or an accessible-route assessment. The native LiDAR frame is unchanged.",
+    "accessibilityContextUrl": "https://www.lacoliseum.com/ada-information/"
+  },
   "targetPhysicalToleranceM": 0.3,
   "parameters": {
     "bowlLength": 316.3824,
@@ -402,7 +407,7 @@
         "seats",
         "circulation"
       ],
-      "description": "The 80 model rows and their division among the three seating levels are estimates. Section boundaries come from the 2024 USC football map, interpreted in the modeled bowl frame. Seat positions use row arc lengths and nominal widths with an estimated mounting allowance."
+      "description": "The 95 level treads (including two cross aisles) are estimates. Straight plan section edges connect the transcribed 2024 USC football map boundaries in the modeled bowl frame. Seat positions use row arc lengths and nominal widths with an estimated mounting allowance."
     },
     {
       "id": "A003",
@@ -496,9 +501,9 @@
     "hybridFitFile": "hybrid-fit.json",
     "hybridScope": "Uniform inferred concrete rows and photo-guided entrance; fitted field plane and observed exterior ground."
   },
-  "viewerVersion": "0.4.5",
+  "viewerVersion": "0.4.6",
   "rowConstruction": {
-    "policy": "uniform level elliptical terraces",
+    "policy": "uniform level elliptical terraces with straight plan-section edges and exact cut endpoints",
     "rows": 95,
     "evidence": "Level elliptical treads support football-map section boundaries. Two modeled cross aisles separate the three bowl levels. Each section uses its published row range where available. Tread elevations and the placement of numbered rows within each band are estimated."
   },
@@ -788,11 +793,11 @@
         ],
         "publishedSeats": 25065,
         "blocks": [
-          ["300A", 32.8, 36.9, 34.0, 38.4],
-          ["300B", 36.9, 44.6, 38.4, 47.3],
-          ["301", 44.6, 55.3, 47.3, 58.5],
-          ["302", 55.3, 64.2, 58.5, 67.0],
-          ["303A", 64.2, 68.5, 67.0, 70.9],
+          ["300A", 39.8, 44.1, 44.0, 48.0],
+          ["300B", 44.1, 50.0, 48.0, 53.3],
+          ["301", 50.0, 58.5, 53.3, 61.5],
+          ["302", 58.5, 65.8, 61.5, 68.4],
+          ["303A", 65.8, 68.5, 68.4, 70.9],
           ["303B", 68.5, 72.8, 70.9, 74.7],
           ["310A", 120.2, 124.6, 121.4, 129.8],
           ["310B", 124.6, 135.4, 129.8, 132.6],
@@ -811,10 +816,10 @@
           ["323", 270.1, 278.7, 270.1, 277.6],
           ["324", 278.7, 287.2, 277.6, 285.2],
           ["325", 287.2, 295.8, 285.2, 292.9],
-          ["326", 295.8, 304.7, 292.9, 301.4],
-          ["327", 304.7, 315.2, 301.4, 312.4],
-          ["328A", 315.2, 322.8, 312.4, 321.2],
-          ["328B", 322.8, 327.0, 321.2, 326.0]
+          ["326", 295.8, 302.7, 292.9, 299.9],
+          ["327", 302.7, 310.2, 299.9, 308.4],
+          ["328A", 310.2, 315.8, 308.4, 312.0],
+          ["328B", 315.8, 320.2, 312.0, 316.0]
         ]
       }
     ],
@@ -828,7 +833,7 @@
       ],
       "estimatedRows": 7
     },
-    "rowRanges": "Zero-based start inclusive, end exclusive. Rows 35 and 57 in one-based viewer numbering are the two cross aisles.",
-    "blockCoordinates": "Section ID followed by start and end angles at the inner edge, then start and end angles at the outer edge. Degrees clockwise from schematic east in the ellipse frame."
+    "rowRanges": "Zero-based start inclusive, end exclusive. Treads 44 and 70 in one-based viewer numbering are the two cross aisles.",
+    "blockCoordinates": "Section ID followed by start and end angles at the inner edge, then start and end angles at the outer edge. Degrees clockwise from schematic east in the ellipse frame. Each endpoint pair defines a straight line in plan; the treads intersect that line."
   }
 }

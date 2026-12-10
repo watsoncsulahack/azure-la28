@@ -26,3 +26,8 @@
 .seating-guide button{margin-left:.3rem}
 .seating-guide button:disabled,.seating-guide select:disabled{opacity:.5}
 .seating-guide p:last-child:empty{display:none}
+#datum-labels{position:absolute;inset:0;pointer-events:none;z-index:2}
+.datum-label{position:absolute;transform:translate(7px,-50%);padding:2px 5px;border-radius:4px;background:#102932;color:#fff2a4;font-size:.75rem;white-space:nowrap}
+#datum-view{min-height:42px;padding:.35rem .65rem;border:1px solid #ffffff55;border-radius:6px;background:#253b46;color:#edf2f1;font:inherit}
+#datum-view[aria-pressed=true]{border-color:#7cf3ff;color:#7cf3ff}
+#datum-view:disabled{opacity:.5}
