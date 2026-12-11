@@ -1,8 +1,261 @@
+diff --git a/assets/coliseum-accessible-areas.json b/assets/coliseum-accessible-areas.json
+new file mode 100644
+index 0000000..8fa9cf2
+--- /dev/null
++++ b/assets/coliseum-accessible-areas.json
+@@ -0,0 +1,224 @@
++{
++  "chartSHA256": "a7125052c16a30136da8384c624434bbd5b38451cfc1a647f9a1c26c2d32c3e2",
++  "sourceUrl": "https://www.lacoliseum.com/wp-content/uploads/2024/09/2024-Coliseum-Venue-Map-USC-Football-1.pdf",
++  "scope": "Wheelchair symbols traced around the seating bowl on the 2024 USC Football venue chart. Section is the adjacent 100-level block for orientation, not a seat assignment or verified step-free route. Plaza and legend symbols are excluded.",
++  "areas": [
++    {
++      "section": "102",
++      "position": [
++        703.77,
++        568.6
++      ]
++    },
++    {
++      "section": "104B",
++      "position": [
++        599.76,
++        577.74
++      ]
++    },
++    {
++      "section": "105A",
++      "position": [
++        572.64,
++        578.34
++      ]
++    },
++    {
++      "section": "105B",
++      "position": [
++        553.62,
++        578.79
++      ]
++    },
++    {
++      "section": "106A",
++      "position": [
++        526.67,
++        578.7
++      ]
++    },
++    {
++      "section": "106B",
++      "position": [
++        507.56,
++        578.38
++      ]
++    },
++    {
++      "section": "107A",
++      "position": [
++        480.46,
++        577.68
++      ]
++    },
++    {
++      "section": "107B",
++      "position": [
++        461.25,
++        576.12
++      ]
++    },
++    {
++      "section": "108A",
++      "position": [
++        433.17,
++        573.8
++      ]
++    },
++    {
++      "section": "108B",
++      "position": [
++        414.02,
++        571.18
++      ]
++    },
++    {
++      "section": "109A",
++      "position": [
++        386.6,
++        566.27
++      ]
++    },
++    {
++      "section": "113",
++      "position": [
++        247.35,
++        450.93
++      ]
++    },
++    {
++      "section": "114",
++      "position": [
++        240.68,
++        408.18
++      ]
++    },
++    {
++      "section": "115",
++      "position": [
++        246.71,
++        363.65
++      ]
++    },
++    {
++      "section": "116",
++      "position": [
++        264.6,
++        323.14
++      ]
++    },
++    {
++      "section": "117",
++      "position": [
++        295.02,
++        288.04
++      ]
++    },
++    {
++      "section": "118A",
++      "position": [
++        324.92,
++        267.83
++      ]
++    },
++    {
++      "section": "118B",
++      "position": [
++        342.24,
++        259.45
++      ]
++    },
++    {
++      "section": "119A",
++      "position": [
++        367.77,
++        251.27
++      ]
++    },
++    {
++      "section": "119B",
++      "position": [
++        386.29,
++        246.58
++      ]
++    },
++    {
++      "section": "120A",
++      "position": [
++        414.02,
++        241.97
++      ]
++    },
++    {
++      "section": "120B",
++      "position": [
++        433.04,
++        239.1
++      ]
++    },
++    {
++      "section": "121A",
++      "position": [
++        461.21,
++        236.85
++      ]
++    },
++    {
++      "section": "121B",
++      "position": [
++        480.42,
++        235.3
++      ]
++    },
++    {
++      "section": "122A",
++      "position": [
++        507.55,
++        234.62
++      ]
++    },
++    {
++      "section": "122B",
++      "position": [
++        526.64,
++        234.19
++      ]
++    },
++    {
++      "section": "123A",
++      "position": [
++        553.6,
++        234.18
++      ]
++    },
++    {
++      "section": "123B",
++      "position": [
++        572.79,
++        234.62
++      ]
++    },
++    {
++      "section": "124A",
++      "position": [
++        599.89,
++        235.29
++      ]
++    },
++    {
++      "section": "124B",
++      "position": [
++        619.16,
++        236.78
++      ]
++    },
++    {
++      "section": "126",
++      "position": [
++        702.88,
++        249.05
++      ]
++    }
++  ]
++}
 diff --git a/lib/data/demo/coliseum_chart.dart b/lib/data/demo/coliseum_chart.dart
-index 7ed0962..5df26e8 100644
+index 7ed0962..2d7fb90 100644
 --- a/lib/data/demo/coliseum_chart.dart
 +++ b/lib/data/demo/coliseum_chart.dart
-@@ -63,9 +63,13 @@ class ColiseumChart {
+@@ -17,6 +17,8 @@ class ColiseumChart {
+     this.sectionCenters,
+     this.anchors,
+     this._byPosition,
++    this._bowlScale,
++    this._bowlCenter,
+   );
+
+   static const attribution =
+@@ -28,10 +30,13 @@ class ColiseumChart {
+   final Map<String, Offset> sectionCenters;
+   final Map<String, Offset> anchors;
+   final Map<SpatialCoordinate, Offset> _byPosition;
++  final Size _bowlScale;
++  final Offset _bowlCenter;
+
+   static Future<ColiseumChart> load(
+     ColiseumDemo demo,
+     Iterable<String> sectionIds,
++    Size bowlSize,
+   ) async {
+     final source = await rootBundle.loadString(
+       'assets/coliseum-chart-data.json',
+@@ -63,9 +68,13 @@ class ColiseumChart {
      Offset point(List values) =>
          Offset((values[0] as num).toDouble(), (values[1] as num).toDouble());
      final dimensions = point(data['size'] as List);
@@ -17,7 +270,7 @@ index 7ed0962..5df26e8 100644
      };
      final sections = <String, List<Offset>>{
        for (final entry in (data['sections'] as Map<String, dynamic>).entries)
-@@ -73,7 +77,6 @@ class ColiseumChart {
+@@ -73,7 +82,6 @@ class ColiseumChart {
            for (final vertex in entry.value as List) point(vertex as List),
          ]),
      };
@@ -25,11 +278,63 @@ index 7ed0962..5df26e8 100644
      final ids = sectionIds.toSet();
      if (sections.length != ids.length ||
          !sections.keys.every(ids.contains) ||
+@@ -101,6 +109,8 @@ class ColiseumChart {
+         for (final entry in anchors.entries)
+           waypoints[entry.key]!.position: entry.value,
+       }),
++      Size(720 / bowlSize.width, 530 / bowlSize.height),
++      point(data['bowlCenter'] as List),
+     );
+   }
+
+@@ -109,7 +119,24 @@ class ColiseumChart {
+   /// and their directions stay in the model instead of distorting the map art.
+   List<Offset> pathForStep(List<SpatialCoordinate> step) {
+     final from = step.first, to = step.last;
+-    final start = _byPosition[from]!, end = _byPosition[to]!;
++    final start = _byPosition[from], end = _byPosition[to];
++    if (start == null || end == null) {
++      // Generated seat corridors are curved model coordinates, not traced
++      // chart paths. Preserve their shape using the approximate bowl frame.
++      return [
++        for (var i = 0; i < step.length; i++)
++          (i == 0
++                  ? start
++                  : i == step.length - 1
++                  ? end
++                  : null) ??
++              _bowlCenter +
++                  Offset(
++                    step[i].x * _bowlScale.width,
++                    -step[i].y * _bowlScale.height,
++                  ),
++      ];
++    }
+     final dx = to.x - from.x, dy = to.y - from.y;
+     final length2 = dx * dx + dy * dy;
+     return [
 diff --git a/lib/data/demo/coliseum_demo.dart b/lib/data/demo/coliseum_demo.dart
-index 913140f..939bae1 100644
+index 913140f..41bb210 100644
 --- a/lib/data/demo/coliseum_demo.dart
 +++ b/lib/data/demo/coliseum_demo.dart
-@@ -17,7 +17,6 @@ class ColiseumDemo {
+@@ -1,9 +1,11 @@
+ import 'dart:convert';
++import 'dart:math' as math;
+
+ import 'package:flutter/services.dart';
+
+ import '../../core/models/models.dart';
+ import '../../core/routing/navigation_graph.dart';
++import '../../core/routing/route_engine.dart';
+ import '../../core/routing/route_result.dart';
+
+ class ColiseumDemo {
+@@ -13,11 +15,11 @@ class ColiseumDemo {
+     this.chartSHA256,
+     this._positions,
+     this._paths,
++    this._seatCirculation,
+   );
 
    static const id = 'coliseum-model-demo';
    static const _floorLabels = {
@@ -37,7 +342,7 @@ index 913140f..939bae1 100644
      'street': 'Street level',
      'rim': 'North rim',
      '100': '100 level',
-@@ -25,6 +24,7 @@ class ColiseumDemo {
+@@ -25,10 +27,124 @@ class ColiseumDemo {
      '300': '300 level',
    };
    static const coordinateFrame = 'coliseum-floor-datum-xyz-m';
@@ -45,7 +350,124 @@ index 913140f..939bae1 100644
    final NavigationGraph graph;
    final String modelVersion, chartSHA256;
    final Map<String, List<num>> _positions;
-@@ -40,6 +40,11 @@ class ColiseumDemo {
+   final Map<String, List<List<num>>> _paths;
++  final Map<String, dynamic> _seatCirculation;
++  final _ticketPaths = <String, List<List<num>>>{};
++  final _router = RouteEngine();
++
++  String? modeledSectionStart(String section) {
++    final entries = _seatCirculation[section] as List?;
++    return entries?.firstOrNull?['anchor'] as String?;
++  }
++
++  static const _modeledSeatPrefix = 'coliseum-modeled-seat:';
++  bool reachesModeledSeat(RouteResult route) =>
++      route.waypoints.lastOrNull?.id.startsWith(_modeledSeatPrefix) ?? false;
++
++  /// Uses the prechecked seat footway samples only when the entire path is
++  /// supported in the model. These are not surveyed step-free routes.
++  RouteResult routeToTicket({
++    required String start,
++    required String section,
++    required int? row,
++    required int? seat,
++    required int seatCount,
++    required String? fallbackAisle,
++    required RoutePreferences preferences,
++  }) {
++    RouteResult unavailable() => RouteResult(
++      waypoints: const [],
++      edges: const [],
++      totalDistanceMeters: double.infinity,
++      hasUnverifiedEdges: false,
++    );
++    if (preferences.stepFree) return unavailable();
++    if (seat == null && fallbackAisle != null) {
++      return _router.findShortestPath(graph, start, fallbackAisle, preferences);
++    }
++    final corridors = _seatCirculation[section] as List? ?? const [];
++    RouteResult? best;
++    List<List<num>>? bestSamples;
++    for (final corridor in corridors) {
++      final access = corridor['access'] as Map<String, dynamic>;
++      final rowNumber =
++          row ?? (access.keys.map(int.parse).toList()..sort()).firstOrNull;
++      final entry = access['$rowNumber'];
++      if (entry == null) continue;
++      final base = _router.findShortestPath(
++        graph,
++        start,
++        corridor['anchor'] as String,
++        preferences,
++      );
++      if (!base.totalDistanceMeters.isFinite) continue;
++      final footway = entry['seatPoints'] as List;
++      final seatIndex = seat == null
++          ? null
++          : corridor['side'] == 'start'
++          ? seat - 1
++          : seatCount - seat;
++      if (seatIndex != null && (seatIndex < 0 || seatIndex >= footway.length))
++        continue;
++      final samples = [
++        for (final sample in (corridor['path'] as List).take(
++          (entry['stopIndex'] as int) + 1,
++        ))
++          List<num>.from(sample as List),
++        if (seatIndex != null)
++          for (final sample in footway.take(seatIndex + 1))
++            List<num>.from(sample as List),
++      ];
++      var length = 0.0;
++      var hasSteps = false;
++      for (var i = 1; i < samples.length; i++) {
++        final a = samples[i - 1], b = samples[i];
++        final x = a[0] - b[0], y = a[1] - b[1], z = a[2] - b[2];
++        length += math.sqrt(x * x + y * y + z * z);
++        if (z.abs() > .2) hasSteps = true;
++      }
++      if (length + base.totalDistanceMeters >=
++          (best?.totalDistanceMeters ?? double.infinity))
++        continue;
++      final [x, y, z] = samples.last;
++      final stop = Waypoint(
++        id: '${seat == null ? 'coliseum-modeled-row:' : _modeledSeatPrefix}$section:$rowNumber:${seat ?? ''}',
++        venueId: id,
++        name:
++            'Section $section, Row $rowNumber${seat == null ? ' aisle' : ', Seat $seat'}',
++        position: SpatialCoordinate(
++          x: x.toDouble(),
++          y: y.toDouble(),
++          z: z.toDouble(),
++        ),
++        floorId: base.waypoints.last.floorId,
++        type: seat == null ? WaypointType.aisle : WaypointType.seat,
++      );
++      final edge = NavigationEdge(
++        id: '${base.waypoints.last.id}--${stop.id}:${corridor['side']}',
++        venueId: id,
++        fromWaypointId: base.waypoints.last.id,
++        toWaypointId: stop.id,
++        distanceMeters: length,
++        type: hasSteps ? EdgeType.stairs : EdgeType.walkway,
++      );
++      best = RouteResult(
++        waypoints: [...base.waypoints, stop],
++        edges: [...base.edges, edge],
++        totalDistanceMeters: base.totalDistanceMeters + length,
++        hasUnverifiedEdges: true,
++      );
++      bestSamples = samples;
++    }
++    if (best == null) return unavailable();
++    _ticketPaths[best.edges.last.id] = bestSamples!;
++    if (_ticketPaths.length > 32) _ticketPaths.remove(_ticketPaths.keys.first);
++    return best;
++  }
+
+   static Future<ColiseumDemo> load() async {
+     final source = await rootBundle.loadString(
+@@ -40,6 +156,11 @@ class ColiseumDemo {
          'Unrecognized Coliseum route coordinate frame',
        );
      }
@@ -57,7 +479,45 @@ index 913140f..939bae1 100644
      final waypoints = <String, Waypoint>{};
      final positions = <String, List<num>>{};
      for (final node in data['nodes'] as List<dynamic>) {
-@@ -158,6 +163,7 @@ class ColiseumDemo {
+@@ -89,6 +210,12 @@ class ColiseumDemo {
+           name: waypoints[key]!.name,
+         ),
+     };
++    final seatCirculation = jsonDecode(
++      await rootBundle.loadString('assets/coliseum-seat-circulation.json'),
++    ) as Map<String, dynamic>;
++    if (seatCirculation['routePolicy'] != routePolicy) {
++      throw const FormatException('Seat paths must use mapped circulation.');
++    }
+     return ColiseumDemo._(
+       NavigationGraph(
+         venue: Venue(
+@@ -104,12 +231,13 @@ class ColiseumDemo {
+       data['chartSHA256'] as String,
+       positions,
+       paths,
++      seatCirculation['sections'] as Map<String, dynamic>,
+     );
+   }
+
+   Iterable<List<num>> _samplesForStep(RouteResult route, int index) {
+     final edge = route.edges[index];
+-    final samples = _paths[edge.id]!;
++    final samples = _paths[edge.id] ?? _ticketPaths[edge.id]!;
+     return route.waypoints[index].id == edge.fromWaypointId
+         ? samples
+         : samples.reversed;
+@@ -148,7 +276,8 @@ class ColiseumDemo {
+       start = from.name;
+       destination = route.waypoints.last.name;
+       destinationId = route.waypoints.last.id;
+-      points.add(_positions[from.id]!);
++      final p = from.position;
++      points.add(_positions[from.id] ?? [p.x, p.y, p.z]);
+       for (var i = waypointIndex; i < route.edges.length; i++) {
+         points.addAll(_samplesForStep(route, i).skip(1));
+       }
+@@ -158,10 +287,13 @@ class ColiseumDemo {
        fragment: jsonEncode({
          'modelVersion': modelVersion,
          'frame': coordinateFrame,
@@ -65,21 +525,813 @@ index 913140f..939bae1 100644
          'points': points,
          'start': start,
          'destination': destination,
+         'destinationId': ?destinationId,
++        'reachesModeledSeat':
++            destinationId?.startsWith(_modeledSeatPrefix) ?? false,
+         'section': ?section,
+         'row': ?row,
+         'seat': ?seat,
+diff --git a/lib/data/demo/coliseum_plan.dart b/lib/data/demo/coliseum_plan.dart
+index 50b058c..e22079a 100644
+--- a/lib/data/demo/coliseum_plan.dart
++++ b/lib/data/demo/coliseum_plan.dart
+@@ -35,6 +35,13 @@ class ColiseumSection {
+   }
+ }
+
++class ColiseumAccessibleArea {
++  const ColiseumAccessibleArea(this.section, this.chartPosition);
++
++  final String section;
++  final Offset chartPosition;
++}
++
+ class ColiseumPlan {
+   const ColiseumPlan._(
+     this.demo,
+@@ -43,6 +50,7 @@ class ColiseumPlan {
+     this.fieldSize,
+     this.chart,
+     this._seatCounts,
++    this.accessibleAreas,
+   );
+
+   final ColiseumDemo demo;
+@@ -50,6 +58,7 @@ class ColiseumPlan {
+   final Map<String, ColiseumSection> sections;
+   final Size bowlSize, fieldSize;
+   final Map<String, Map<int, int>> _seatCounts;
++  final List<ColiseumAccessibleArea> accessibleAreas;
+
+   int seatCount(String section, int? row) => _seatCounts[section]?[row] ?? 0;
+
+@@ -102,13 +111,37 @@ class ColiseumPlan {
+             int.parse(row.key): row.value as int,
+         },
+     };
++    final accessData = jsonDecode(
++      await rootBundle.loadString('assets/coliseum-accessible-areas.json'),
++    ) as Map<String, dynamic>;
++    if (accessData['chartSHA256'] != demo.chartSHA256) {
++      throw const FormatException(
++        'Accessible areas do not match this venue chart',
++      );
++    }
++    final areas = <ColiseumAccessibleArea>[];
++    final seen = <String>{};
++    for (final entry in accessData['areas'] as List<dynamic>) {
++      final section = entry['section'] as String;
++      if (!sections.containsKey(section) || !seen.add(section)) {
++        throw FormatException('Unknown or duplicate accessible area: $section');
++      }
++      areas.add(
++        ColiseumAccessibleArea(section, points([entry['position']]).single),
++      );
++    }
+     return ColiseumPlan._(
+       demo,
+       Map.unmodifiable(sections),
+       size(data['bowlSize'] as List<dynamic>),
+       size(data['fieldSize'] as List<dynamic>),
+-      await ColiseumChart.load(demo, sections.keys),
++      await ColiseumChart.load(
++        demo,
++        sections.keys,
++        size(data['bowlSize'] as List<dynamic>),
++      ),
+       seatCounts,
++      List.unmodifiable(areas),
+     );
+   }
+ }
+diff --git a/lib/features/mapper/deployment_screen.dart b/lib/features/mapper/deployment_screen.dart
+index 1228449..6fecb14 100644
+--- a/lib/features/mapper/deployment_screen.dart
++++ b/lib/features/mapper/deployment_screen.dart
+@@ -2,6 +2,10 @@ import 'package:material_ui/material_ui.dart';
+
+ import '../../core/routing/navigation_graph.dart';
+ import '../../data/demo/cob140a_demo.dart';
++import '../../data/demo/coliseum_demo.dart';
++import '../../data/demo/coliseum_plan.dart';
++import '../navigation/coliseum_journey.dart';
++import '../navigation/coliseum_viewer.dart';
+ import '../navigation/navigation_controller.dart';
+ import '../navigation/navigation_screen.dart';
+ import '../navigation/guidance_screen.dart';
+@@ -18,10 +22,11 @@ class DeploymentScreen extends StatefulWidget {
+     required this.initialGraph,
+     this.repository,
+     this.openClassroomDemo = false,
++    this.includeColiseum = false,
+   });
+   final NavigationGraph initialGraph;
+   final VenueRepository? repository;
+-  final bool openClassroomDemo;
++  final bool openClassroomDemo, includeColiseum;
+   @override
+   State<DeploymentScreen> createState() => _DeploymentScreenState();
+ }
+@@ -40,6 +45,8 @@ class _DeploymentScreenState extends State<DeploymentScreen> {
+   String? error;
+   bool loading = true;
+   bool inStudio = false;
++  late bool showColiseum = widget.includeColiseum && !widget.openClassroomDemo;
++  late final Future<ColiseumPlan> coliseumPlan = ColiseumPlan.load();
+   @override
+   void initState() {
+     super.initState();
+@@ -59,6 +66,8 @@ class _DeploymentScreenState extends State<DeploymentScreen> {
+       } else if (selected != null) {
+         mapper.load(selected);
+         activateVenue(selected);
++      } else if (id != null && id != ColiseumDemo.id) {
++        setState(() => showColiseum = false);
+       }
+     } catch (e) {
+       if (mounted) {
+@@ -81,6 +90,7 @@ class _DeploymentScreenState extends State<DeploymentScreen> {
+           if (entry.value['generatedSeatingSection'] is String) entry.key,
+     };
+     setState(() {
++      showColiseum = false;
+       active = package;
+       navigation = NavigationController(
+         graph,
+@@ -185,6 +195,54 @@ class _DeploymentScreenState extends State<DeploymentScreen> {
+   Widget build(BuildContext context) =>
+       inStudio ? buildStudio() : buildSpectator();
+
++  Future<void> openDemoMode() async {
++    final demo = await showModalBottomSheet<String>(
++      context: context,
++      showDragHandle: true,
++      useSafeArea: true,
++      builder: (context) => Column(
++        mainAxisSize: MainAxisSize.min,
++        children: [
++          const ListTile(
++            title: Text('Demo Mode'),
++            subtitle: Text('Illustrative venue models and navigation.'),
++          ),
++          ListTile(
++            title: const Text('Coliseum 3D Explorer'),
++            onTap: () => Navigator.pop(context, 'coliseum'),
++          ),
++          ListTile(
++            title: const Text('Original RapidWay 3D & navigation'),
++            onTap: () => Navigator.pop(context, 'classroom'),
++          ),
++        ],
++      ),
++    );
++    if (!mounted) return;
++    if (demo == 'classroom') {
++      await Navigator.of(context).push<void>(
++        MaterialPageRoute(
++          builder: (_) => DeploymentScreen(
++            initialGraph: widget.initialGraph,
++            repository: repository,
++            openClassroomDemo: true,
++          ),
++        ),
++      );
++    } else if (demo == 'coliseum') {
++      try {
++        final plan = await coliseumPlan;
++        if (!mounted) return;
++        await Navigator.of(context).push<void>(
++          MaterialPageRoute(builder: (_) => ColiseumViewer(demo: plan.demo)),
++        );
++      } catch (_) {
++        if (mounted)
++          setState(() => error = 'The Coliseum model is unavailable.');
++      }
++    }
++  }
++
+   Widget buildSpectator() => LayoutBuilder(
+     builder: (context, size) {
+       final wide = size.maxWidth >= 900;
+@@ -204,13 +262,26 @@ class _DeploymentScreenState extends State<DeploymentScreen> {
+                   ),
+                 ),
+               ),
++            if (widget.includeColiseum)
++              TextButton(
++                onPressed: openDemoMode,
++                child: const Text('Demo Mode'),
++              ),
+             PopupMenuButton<String>(
+               tooltip: 'Select venue',
+               icon: const Icon(Icons.swap_horiz),
+               enabled: !loading,
+               onSelected: (id) async {
+                 try {
+-                  if (id == '__demo') {
++                  if (id == ColiseumDemo.id) {
++                    await repository.setActive(id);
++                    if (mounted)
++                      setState(() {
++                        showColiseum = true;
++                        active = null;
++                        tab = 0;
++                      });
++                  } else if (id == '__demo') {
+                     await repository.setActive('');
+                     if (!mounted) return;
+                     activateGraph(widget.initialGraph);
+@@ -233,6 +304,11 @@ class _DeploymentScreenState extends State<DeploymentScreen> {
+                 }
+               },
+               itemBuilder: (_) => [
++                if (widget.includeColiseum)
++                  const PopupMenuItem(
++                    value: ColiseumDemo.id,
++                    child: Text('LA Memorial Coliseum'),
++                  ),
+                 const PopupMenuItem(
+                   value: '__demo',
+                   child: Text('Illustrative demo'),
+@@ -298,29 +374,40 @@ class _DeploymentScreenState extends State<DeploymentScreen> {
+                       ],
+                     ),
+                   Expanded(
+-                    child: switch (tab) {
+-                      2
+-                          when navigation.destination == null ||
+-                              navigation.route?.totalDistanceMeters.isFinite ==
+-                                  true =>
+-                        GuidanceScreen(
+-                          key: ObjectKey(navigation),
+-                          controller: navigation,
+-                          localSurvey:
+-                              active != null && !navigation.hasSpatialPreview,
+-                          onExit: () => setState(() => tab = 0),
+-                        ),
+-                      _ => NavigationScreen(
+-                        key: ObjectKey(navigation),
+-                        graph: navigation.graph,
+-                        controller: navigation,
+-                        embedded: true,
+-                        searchOnly: tab == 1,
+-                        synthetic: active == null,
+-                        onNavigate: () => setState(() => tab = 2),
+-                        onPreview: () => setState(() => tab = 0),
+-                      ),
+-                    },
++                    child: showColiseum
++                        ? ColiseumJourney(
++                            embedded: true,
++                            planFuture: coliseumPlan,
++                            tab: tab,
++                            onSelectTab: (index) => setState(() => tab = index),
++                          )
++                        : switch (tab) {
++                            2
++                                when navigation.destination == null ||
++                                    navigation
++                                            .route
++                                            ?.totalDistanceMeters
++                                            .isFinite ==
++                                        true =>
++                              GuidanceScreen(
++                                key: ObjectKey(navigation),
++                                controller: navigation,
++                                localSurvey:
++                                    active != null &&
++                                    !navigation.hasSpatialPreview,
++                                onExit: () => setState(() => tab = 0),
++                              ),
++                            _ => NavigationScreen(
++                              key: ObjectKey(navigation),
++                              graph: navigation.graph,
++                              controller: navigation,
++                              embedded: true,
++                              searchOnly: tab == 1,
++                              synthetic: active == null,
++                              onNavigate: () => setState(() => tab = 2),
++                              onPreview: () => setState(() => tab = 0),
++                            ),
++                          },
+                   ),
+                 ],
+               ),
 diff --git a/lib/features/navigation/coliseum_journey.dart b/lib/features/navigation/coliseum_journey.dart
-index 24f3da1..dfa01fa 100644
+index 24f3da1..81f7047 100644
 --- a/lib/features/navigation/coliseum_journey.dart
 +++ b/lib/features/navigation/coliseum_journey.dart
-@@ -489,7 +489,8 @@ class _VisitorFlowState extends State<_VisitorFlow> {
+@@ -2,9 +2,9 @@ import 'package:flutter/services.dart';
+ import 'package:material_ui/material_ui.dart';
+
+ import '../../core/models/models.dart';
+-import '../../core/routing/route_engine.dart';
+ import '../../core/routing/route_result.dart';
+ import '../../data/demo/coliseum_plan.dart';
++import '../../design/rapidway_design.dart';
+ import 'coliseum_map_2d.dart';
+ import 'coliseum_row_picker.dart';
+ import 'coliseum_viewer.dart';
+@@ -19,18 +19,33 @@ class ColiseumJourney extends StatefulWidget {
+     this.openTools,
+     this.openOriginalDemo,
+     this.plan,
++    this.planFuture,
++    this.embedded = false,
++    this.tab = 0,
++    this.onSelectTab,
+   });
+
+   final VoidCallback? openTools;
+   final VoidCallback? openOriginalDemo;
+   final ColiseumPlan? plan;
++  final Future<ColiseumPlan>? planFuture;
++  final bool embedded;
++  final int tab;
++  final ValueChanged<int>? onSelectTab;
+
+   @override
+   State<ColiseumJourney> createState() => _ColiseumJourneyState();
+ }
+
+ class _ColiseumJourneyState extends State<ColiseumJourney> {
+-  late Future<ColiseumPlan> _load = ColiseumPlan.load();
++  late Future<ColiseumPlan> _load = widget.planFuture ?? ColiseumPlan.load();
++
++  Widget _flow(ColiseumPlan plan) => _VisitorFlow(
++    plan: plan,
++    embedded: widget.embedded,
++    tab: widget.tab,
++    onSelectTab: widget.onSelectTab,
++  );
+
+   Future<void> _chooseDemo() async {
+     final demo = await showModalBottomSheet<String>(
+@@ -88,62 +103,74 @@ class _ColiseumJourneyState extends State<ColiseumJourney> {
+   }
+
+   @override
+-  Widget build(BuildContext context) => Scaffold(
+-    appBar: AppBar(
+-      title: const Text('RapidWay'),
+-      actions: [
+-        TextButton(onPressed: _chooseDemo, child: const Text('Demo Mode')),
+-        if (widget.openTools != null)
+-          IconButton(
+-            tooltip: 'Other RapidWay tools',
+-            onPressed: widget.openTools,
+-            icon: const Icon(Icons.apps),
+-          ),
+-      ],
+-    ),
+-    body: SafeArea(
+-      child: widget.plan != null
+-          ? _VisitorFlow(plan: widget.plan!)
+-          : FutureBuilder<ColiseumPlan>(
+-              future: _load,
+-              builder: (context, snapshot) {
+-                final plan = snapshot.data;
+-                if (plan != null) return _VisitorFlow(plan: plan);
+-                if (snapshot.hasError) {
+-                  return Center(
+-                    child: Padding(
+-                      padding: const EdgeInsets.all(24),
+-                      child: Column(
+-                        mainAxisSize: MainAxisSize.min,
+-                        children: [
+-                          const Text('The Coliseum map couldn’t load.'),
+-                          TextButton(
+-                            onPressed: () =>
+-                                setState(() => _load = ColiseumPlan.load()),
+-                            child: const Text('Try again'),
+-                          ),
+-                        ],
++  Widget build(BuildContext context) {
++    final body = SafeArea(child: _content());
++    if (widget.embedded) return body;
++    return Scaffold(
++      appBar: AppBar(
++        title: const Text('RapidWay'),
++        actions: [
++          TextButton(onPressed: _chooseDemo, child: const Text('Demo Mode')),
++          if (widget.openTools != null)
++            IconButton(
++              tooltip: 'Other RapidWay tools',
++              onPressed: widget.openTools,
++              icon: const Icon(Icons.apps),
++            ),
++        ],
++      ),
++      body: body,
++    );
++  }
++
++  Widget _content() => widget.plan != null
++      ? _flow(widget.plan!)
++      : FutureBuilder<ColiseumPlan>(
++          future: _load,
++          builder: (context, snapshot) {
++            final plan = snapshot.data;
++            if (plan != null) return _flow(plan);
++            if (snapshot.hasError) {
++              return Center(
++                child: Padding(
++                  padding: const EdgeInsets.all(24),
++                  child: Column(
++                    mainAxisSize: MainAxisSize.min,
++                    children: [
++                      const Text('The Coliseum map couldn’t load.'),
++                      TextButton(
++                        onPressed: () =>
++                            setState(() => _load = ColiseumPlan.load()),
++                        child: const Text('Try again'),
+                       ),
+-                    ),
+-                  );
+-                }
+-                return const Center(
+-                  child: CircularProgressIndicator(
+-                    semanticsLabel: 'Loading Coliseum map',
++                    ],
+                   ),
+-                );
+-              },
+-            ),
+-    ),
+-  );
++                ),
++              );
++            }
++            return const Center(
++              child: CircularProgressIndicator(
++                semanticsLabel: 'Loading Coliseum map',
++              ),
++            );
++          },
++        );
+ }
+
+ enum _Phase { ticket, preview, directions }
+
+ class _VisitorFlow extends StatefulWidget {
+-  const _VisitorFlow({required this.plan});
++  const _VisitorFlow({
++    required this.plan,
++    this.embedded = false,
++    this.tab = 0,
++    this.onSelectTab,
++  });
+
+   final ColiseumPlan plan;
++  final bool embedded;
++  final int tab;
++  final ValueChanged<int>? onSelectTab;
+
+   @override
+   State<_VisitorFlow> createState() => _VisitorFlowState();
+@@ -155,13 +182,15 @@ class _VisitorFlowState extends State<_VisitorFlow> {
+   final _rowField = TextEditingController();
+   final _seatField = TextEditingController();
+   final _scroll = ScrollController();
+-  final _engine = RouteEngine();
+   _Phase _phase = _Phase.ticket;
+   ColiseumSection? _section;
+   int? _row;
+   int? _seat;
+   String? _inputError, _startId;
+-  bool _avoidStairs = false, _focusSelected = false, _touchingMap = false;
++  bool _avoidStairs = false,
++      _focusSelected = false,
++      _touchingMap = false,
++      _show3D = false;
+   RouteResult? _route;
+   ManualGuidance? _guidance;
+
+@@ -242,6 +271,7 @@ class _VisitorFlowState extends State<_VisitorFlow> {
+     _startId = startId;
+     _calculate();
+     _show(_Phase.preview);
++    if (widget.embedded && widget.tab != 0) widget.onSelectTab?.call(0);
+   }
+
+   void _selectSection(ColiseumSection section) =>
+@@ -299,6 +329,7 @@ class _VisitorFlowState extends State<_VisitorFlow> {
+   void _beginDirections(RouteResult route) {
+     _guidance = ManualGuidance(route);
+     _show(_Phase.directions);
++    if (widget.embedded) widget.onSelectTab?.call(2);
+   }
+
+   void _touching(bool active) => setState(() => _touchingMap = active);
+@@ -444,14 +475,17 @@ class _VisitorFlowState extends State<_VisitorFlow> {
+
+   void _calculate() {
+     final start = _startId;
+-    final end = _section?.aisleId;
+-    _route = start == null || end == null
++    final section = _section;
++    _route = start == null || section == null
+         ? null
+-        : _engine.findShortestPath(
+-            widget.plan.demo.graph,
+-            start,
+-            end,
+-            RoutePreferences(stepFree: _avoidStairs),
++        : widget.plan.demo.routeToTicket(
++            start: start,
++            section: section.id,
++            row: _row,
++            seat: _seat,
++            seatCount: widget.plan.seatCount(section.id, _row),
++            fallbackAisle: section.aisleId,
++            preferences: RoutePreferences(stepFree: _avoidStairs),
+           );
+     _guidance = null;
+   }
+@@ -466,9 +500,24 @@ class _VisitorFlowState extends State<_VisitorFlow> {
+   Future<void> _chooseStart() async {
+     final section = _section!;
+     final graph = widget.plan.demo.graph;
+-    final aisle = graph.waypoints[section.aisleId];
++    final aisleId =
++        widget.plan.demo.modeledSectionStart(section.id) ?? section.aisleId;
++    final aisle = graph.waypoints[aisleId];
+     if (aisle == null) return;
+-    final controller = NavigationController(graph, requireExplicitStart: true);
++    final controller = NavigationController(
++      graph,
++      requireExplicitStart: true,
++      resolveRoute: (start, destination, preferences) =>
++          widget.plan.demo.routeToTicket(
++            start: start,
++            section: section.id,
++            row: _row,
++            seat: _seat,
++            seatCount: widget.plan.seatCount(section.id, _row),
++            fallbackAisle: section.aisleId,
++            preferences: preferences,
++          ),
++    );
+     controller
+       ..setStepFree(_avoidStairs)
+       ..selectDestination(
+@@ -489,7 +538,7 @@ class _VisitorFlowState extends State<_VisitorFlow> {
          builder: (_) => RoutePlanSheet(
            controller: controller,
            chooseStartOnOpen: _startId != null,
 -          destinationHint: 'Mapped directions end at ${aisle.name}.',
-+          destinationHint:
-+              'Start at North approach. Mapped directions end at ${aisle.name}; no shortcuts across grass.',
++          destinationHint: 'Uses mapped circulation and aisle footways. Grass and unsupported interiors stay closed.',
          ),
        );
        if (!mounted) return;
-@@ -580,7 +581,7 @@ class _VisitorFlowState extends State<_VisitorFlow> {
+@@ -526,33 +575,218 @@ class _VisitorFlowState extends State<_VisitorFlow> {
+         : 'Continue toward ${to.name}.';
+   }
+
+-  @override
+-  Widget build(BuildContext context) => SingleChildScrollView(
+-    controller: _scroll,
+-    physics: _touchingMap ? const NeverScrollableScrollPhysics() : null,
+-    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
+-    child: Center(
+-      child: ConstrainedBox(
+-        constraints: const BoxConstraints(maxWidth: 600),
+-        child: Column(
+-          crossAxisAlignment: CrossAxisAlignment.stretch,
++  void _pickArea(ColiseumAccessibleArea area) =>
++      _openSection(widget.plan.sections[area.section]!, null, focus: true);
++
++  Future<void> _openAccessibleAreas() async {
++    final selected = await showModalBottomSheet<ColiseumAccessibleArea>(
++      context: context,
++      showDragHandle: true,
++      isScrollControlled: true,
++      useSafeArea: true,
++      builder: (context) => FractionallySizedBox(
++        heightFactor: .8,
++        child: ListView(
++          padding: const EdgeInsets.all(16),
+           children: [
+-            Text(
+-              'LOS ANGELES MEMORIAL COLISEUM',
+-              style: Theme.of(context).textTheme.labelLarge,
++            _heading('Accessible Seating'),
++            const Text(
++              'Areas marked on the venue’s 2024 chart. The symbols do not designate a seat number or prove a step-free route.',
+             ),
+-            const SizedBox(height: 8),
+-            ...switch (_phase) {
+-              _Phase.ticket => _ticket(),
+-              _Phase.preview => _preview(),
+-              _Phase.directions => _directions(),
+-            },
++            for (final area in widget.plan.accessibleAreas)
++              ListTile(
++                leading: const Icon(
++                  Icons.accessible_forward,
++                  color: Color(0xff174b9d),
++                ),
++                title: Text('Near Section ${area.section}'),
++                subtitle: const Text('Published chart marker'),
++                onTap: () => Navigator.pop(context, area),
++              ),
+           ],
+         ),
+       ),
++    );
++    if (mounted && selected != null) _pickArea(selected);
++  }
++
++  Widget _accessibleShortcut() => Align(
++    alignment: AlignmentDirectional.centerStart,
++    child: FilledButton.icon(
++      key: const Key('coliseum-accessible-seating'),
++      onPressed: _openAccessibleAreas,
++      icon: const Icon(Icons.accessible_forward),
++      label: const Text('Accessible Seating'),
+     ),
+   );
+
++  Widget _embedded() {
++    if (widget.tab == 1) {
++      return ListView(
++        key: const Key('coliseum-search-tab'),
++        padding: const EdgeInsets.all(16),
++        children: [
++          _accessibleShortcut(),
++          const SizedBox(height: 12),
++          ..._ticket(includeMap: false),
++        ],
++      );
++    }
++    final route = _route;
++    final following = widget.tab == 2 ? _guidance : null;
++    final canStart =
++        route != null &&
++        route.totalDistanceMeters.isFinite &&
++        route.edges.isNotEmpty;
++    return LayoutBuilder(
++      builder: (context, box) => Column(
++        crossAxisAlignment: CrossAxisAlignment.stretch,
++        children: [
++          Padding(
++            padding: const EdgeInsets.all(12),
++            child: Row(
++              children: [
++                const Icon(Icons.layers_outlined, size: 20),
++                const SizedBox(width: 8),
++                const Expanded(
++                  child: Text('LA Memorial Coliseum', maxLines: 2),
++                ),
++                SegmentedButton<bool>(
++                  key: const Key('coliseum-view-selector'),
++                  showSelectedIcon: false,
++                  segments: const [
++                    ButtonSegment(value: false, label: Text('2D')),
++                    ButtonSegment(value: true, label: Text('3D')),
++                  ],
++                  selected: {_show3D},
++                  onSelectionChanged: (value) =>
++                      setState(() => _show3D = value.single),
++                ),
++              ],
++            ),
++          ),
++          Padding(
++            padding: const EdgeInsets.fromLTRB(12, 0, 12, 8),
++            child: _accessibleShortcut(),
++          ),
++          Expanded(
++            child: _show3D
++                ? ColiseumViewer(
++                    embedded: true,
++                    demo: widget.plan.demo,
++                    route: route,
++                    waypointIndex: following?.index ?? 0,
++                    section: _section?.id,
++                    row: _row,
++                    seat: _seat,
++                  )
++                : ColiseumMap2D(
++                    key: const Key('coliseum-spectator-map'),
++                    plan: widget.plan,
++                    section: _section,
++                    row: _row,
++                    segments: _segments(route),
++                    currentStep: following?.index,
++                    fullScreen: true,
++                    showAccessibleAreas: true,
++                    onAccessibleAreaTap: following == null ? _pickArea : null,
++                    onSectionTap: following == null ? _selectSection : null,
++                    onRowTap: following == null ? _selectRow : null,
++                  ),
++          ),
++          ConstrainedBox(
++            constraints: BoxConstraints(maxHeight: box.maxHeight * .36),
++            child: SingleChildScrollView(
++              padding: const EdgeInsets.all(12),
++              child: ProductCard(
++                child: Column(
++                  crossAxisAlignment: CrossAxisAlignment.stretch,
++                  children: [
++                    Text(
++                      _section == null
++                          ? 'Find your seat. Enjoy the moment.'
++                          : _ticketLabel,
++                      style: Theme.of(context).textTheme.titleMedium,
++                    ),
++                    const SizedBox(height: 6),
++                    Text(
++                      following != null
++                          ? _guidanceInstruction(following)
++                          : canStart
++                          ? 'Candidate route · ${route.totalDistanceMeters.round()} m · Not field-verified'
++                          : _section == null
++                          ? 'Search by section, row and modeled seat.'
++                          : 'Choose a mapped entrance, or this seat has no model-supported circulation path.',
++                    ),
++                    const SizedBox(height: 10),
++                    if (following != null && !following.complete)
++                      FilledButton(
++                        onPressed: () => setState(following.next),
++                        child: const Text('Confirm next landmark'),
++                      )
++                    else if (canStart && following == null)
++                      FilledButton.icon(
++                        onPressed: () => _beginDirections(route),
++                        icon: const Icon(Icons.navigation_outlined),
++                        label: const Text('Start Navigation'),
++                      )
++                    else
++                      FilledButton.icon(
++                        onPressed: _section != null
++                            ? _chooseStart
++                            : () => widget.onSelectTab?.call(1),
++                        icon: const Icon(Icons.search),
++                        label: const Text('Plan route'),
++                      ),
++                    if (_section != null)
++                      TextButton(
++                        onPressed: () => widget.onSelectTab?.call(1),
++                        child: const Text('Search another seat'),
++                      ),
++                    if (_startId != null && _section != null)
++                      TextButton(
++                        onPressed: _chooseStart,
++                        child: const Text('Change entrance'),
++                      ),
++                  ],
++                ),
++              ),
++            ),
++          ),
++        ],
++      ),
++    );
++  }
++
++  @override
++  Widget build(BuildContext context) => widget.embedded
++      ? _embedded()
++      : SingleChildScrollView(
++          controller: _scroll,
++          physics: _touchingMap ? const NeverScrollableScrollPhysics() : null,
++          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
++          child: Center(
++            child: ConstrainedBox(
++              constraints: const BoxConstraints(maxWidth: 600),
++              child: Column(
++                crossAxisAlignment: CrossAxisAlignment.stretch,
++                children: [
++                  Text(
++                    'LOS ANGELES MEMORIAL COLISEUM',
++                    style: Theme.of(context).textTheme.labelLarge,
++                  ),
++                  const SizedBox(height: 8),
++                  ...switch (_phase) {
++                    _Phase.ticket => _ticket(),
++                    _Phase.preview => _preview(),
++                    _Phase.directions => _directions(),
++                  },
++                ],
++              ),
++            ),
++          ),
++        );
++
+   Widget _heading(String text, {bool live = false}) => Semantics(
+     header: true,
+     liveRegion: live,
+@@ -564,7 +798,7 @@ class _VisitorFlowState extends State<_VisitorFlow> {
+     child: Semantics(liveRegion: true, child: Text(text)),
+   );
+
+-  List<Widget> _ticket() => [
++  List<Widget> _ticket({bool includeMap = true}) => [
+     _heading('Find your section and row'),
+     const SizedBox(height: 8),
+     const Text(
+@@ -580,18 +814,20 @@ class _VisitorFlowState extends State<_VisitorFlow> {
            24,
            focus: false,
            seat: 8,
@@ -88,86 +1340,434 @@ index 24f3da1..dfa01fa 100644
          ),
          icon: const Icon(Icons.directions_outlined),
          label: const Text('Try Coliseum navigation'),
-@@ -726,7 +727,7 @@ class _VisitorFlowState extends State<_VisitorFlow> {
-       else ...[
-         _heading('Preview a route'),
-         _notice(
--          'Mapped directions end at ${aisle.name}. The 3D walkthrough can show an illustrative approach to your selected seat.',
-+          'Mapped directions use the North approach and aisle, not grass. They end at ${aisle.name}. The seat highlight is not a walking path.',
+       ),
+-    _view2D(),
+-    const SizedBox(height: 8),
+-    ColiseumMap2D(
+-      plan: widget.plan,
+-      onSectionTap: _selectSection,
+-      onTouchingMap: _touching,
+-    ),
++    if (includeMap) ...[
++      _view2D(),
++      const SizedBox(height: 8),
++      ColiseumMap2D(
++        plan: widget.plan,
++        onSectionTap: _selectSection,
++        onTouchingMap: _touching,
++      ),
++    ],
+     const SizedBox(height: 20),
+     TextField(
+       key: const Key('ticket-section'),
+@@ -719,60 +955,56 @@ class _VisitorFlowState extends State<_VisitorFlow> {
+           label: Text(_seat == null ? 'Choose a seat' : 'Change seat'),
          ),
-         SwitchListTile(
-           contentPadding: EdgeInsets.zero,
-@@ -744,7 +745,7 @@ class _VisitorFlowState extends State<_VisitorFlow> {
-           _notice(
-             _avoidStairs
-                 ? 'No verified step-free route is available in this pilot. Ask venue staff for directions.'
+       const SizedBox(height: 16),
+-      if (aisle == null)
+-        _notice(
+-          'Directions aren’t mapped for this section. Use the map to locate it, then follow venue signs or ask staff.',
+-        )
+-      else ...[
+-        _heading('Preview a route'),
+-        _notice(
+-          'Mapped directions end at ${aisle.name}. The 3D walkthrough can show an illustrative approach to your selected seat.',
++      _heading('Preview a route'),
++      _notice(
++        aisle == null
++            ? 'This preview follows model-supported aisles only. Grass, railings and unsupported interiors are not routes.'
++            : 'Mapped directions use circulation, not grass. They end at ${aisle.name} unless a modeled seat path is available.',
++      ),
++      SwitchListTile(
++        contentPadding: EdgeInsets.zero,
++        title: const Text('Avoid stairs'),
++        subtitle: const Text(
++          'Only show a route with recorded step-free connections.',
+         ),
+-        SwitchListTile(
+-          contentPadding: EdgeInsets.zero,
+-          title: const Text('Avoid stairs'),
+-          subtitle: const Text(
+-            'Only show a route with recorded step-free connections.',
+-          ),
+-          value: _avoidStairs,
+-          onChanged: (value) => setState(() {
+-            _avoidStairs = value;
+-            _calculate();
+-          }),
++        value: _avoidStairs,
++        onChanged: (value) => setState(() {
++          _avoidStairs = value;
++          _calculate();
++        }),
++      ),
++      if (route != null && !route.totalDistanceMeters.isFinite) ...[
++        _notice(
++          _avoidStairs
++              ? 'No verified step-free route is available in this pilot. Ask venue staff for directions.'
++              : 'No mapped circulation route from that landmark. Try North approach or ask venue staff.',
+         ),
+-        if (route != null && !route.totalDistanceMeters.isFinite) ...[
+-          _notice(
+-            _avoidStairs
+-                ? 'No verified step-free route is available in this pilot. Ask venue staff for directions.'
 -                : 'No route is mapped from that landmark. Try another landmark or ask venue staff.',
-+                : 'No mapped circulation route from that landmark. Try North approach or ask venue staff.',
+-          ),
+-          if (_avoidStairs)
+-            Align(
+-              alignment: AlignmentDirectional.centerStart,
+-              child: TextButton.icon(
+-                icon: const Icon(Icons.copy),
+-                label: const Text('Copy venue accessibility link'),
+-                onPressed: () async {
+-                  await Clipboard.setData(const ClipboardData(text: _adaUrl));
+-                  if (mounted) {
+-                    ScaffoldMessenger.of(context).showSnackBar(
+-                      const SnackBar(
+-                        content: Text('Venue accessibility link copied.'),
+-                      ),
+-                    );
+-                  }
+-                },
+-              ),
++        if (_avoidStairs)
++          Align(
++            alignment: AlignmentDirectional.centerStart,
++            child: TextButton.icon(
++              icon: const Icon(Icons.copy),
++              label: const Text('Copy venue accessibility link'),
++              onPressed: () async {
++                await Clipboard.setData(const ClipboardData(text: _adaUrl));
++                if (mounted) {
++                  ScaffoldMessenger.of(context).showSnackBar(
++                    const SnackBar(
++                      content: Text('Venue accessibility link copied.'),
++                    ),
++                  );
++                }
++              },
+             ),
+-        ],
+-        if (canFollow) ...[
+-          _notice(
+-            'About ${route.totalDistanceMeters.round()} m${route.edges.any((edge) => edge.type == EdgeType.stairs) ? ' · Includes stairs' : ''} · Not field-verified',
            ),
-           if (_avoidStairs)
-             Align(
-diff --git a/test/features/coliseum_demo_test.dart b/test/features/coliseum_demo_test.dart
-index 7088f05..c2ab0b1 100644
---- a/test/features/coliseum_demo_test.dart
-+++ b/test/features/coliseum_demo_test.dart
-@@ -21,14 +21,14 @@ void main() {
-       final engine = RouteEngine();
-       final route = engine.findShortestPath(
-         graph,
--        'east-plaza',
-         'north-grounds',
-+        'north-100',
-         RoutePreferences(),
+-          _steps(route),
+-        ] else if (route != null && route.totalDistanceMeters.isFinite)
+-          _notice('Your selected landmark is already at the mapped aisle.'),
+       ],
++      if (canFollow) ...[
++        _notice(
++          'About ${route.totalDistanceMeters.round()} m${route.edges.any((edge) => edge.type == EdgeType.stairs) ? ' · Includes stairs' : ''} · Not field-verified',
++        ),
++        _steps(route),
++      ] else if (route != null && route.totalDistanceMeters.isFinite)
++        _notice('Your selected landmark is already at the mapped aisle.'),
+       const SizedBox(height: 10),
+       const Text(
+         'Dashed RapidWay routes are model previews. Follow current venue signs and staff directions.',
+diff --git a/lib/features/navigation/coliseum_map_2d.dart b/lib/features/navigation/coliseum_map_2d.dart
+index f1c2b50..5ec6e20 100644
+--- a/lib/features/navigation/coliseum_map_2d.dart
++++ b/lib/features/navigation/coliseum_map_2d.dart
+@@ -22,6 +22,8 @@ class ColiseumMap2D extends StatefulWidget {
+     this.focusSelected = false,
+     this.fullScreen = false,
+     this.onTouchingMap,
++    this.showAccessibleAreas = false,
++    this.onAccessibleAreaTap,
+   });
+
+   final ColiseumPlan plan;
+@@ -34,6 +36,8 @@ class ColiseumMap2D extends StatefulWidget {
+   final bool focusSelected;
+   final bool fullScreen;
+   final ValueChanged<bool>? onTouchingMap;
++  final bool showAccessibleAreas;
++  final ValueChanged<ColiseumAccessibleArea>? onAccessibleAreaTap;
+
+   @override
+   State<ColiseumMap2D> createState() => _ColiseumMap2DState();
+@@ -86,7 +90,23 @@ class _ColiseumMap2DState extends State<ColiseumMap2D> {
+       ..scaleByDouble(scale, scale, 1, 1);
+   }
+
+-  void _takeTap(Offset point, ColiseumRowLayout? rows) {
++  void _takeTap(Offset point, ColiseumRowLayout? rows, double scale) {
++    if (widget.showAccessibleAreas && widget.onAccessibleAreaTap != null) {
++      final hitRadius = 15 / (scale * _transform.value.getMaxScaleOnAxis());
++      ColiseumAccessibleArea? nearest;
++      var distance = hitRadius;
++      for (final area in widget.plan.accessibleAreas) {
++        final delta = (area.chartPosition - point).distance;
++        if (delta < distance) {
++          distance = delta;
++          nearest = area;
++        }
++      }
++      if (nearest != null) {
++        widget.onAccessibleAreaTap!(nearest);
++        return;
++      }
++    }
+     final id = widget.plan.chart.sectionAt(point);
+     if (id == null) return;
+     if (id == widget.section?.id) {
+@@ -160,7 +180,10 @@ class _ColiseumMap2DState extends State<ColiseumMap2D> {
+             first: selected.firstRow!,
+             last: selected.lastRow!,
+           );
+-    final canSelect = widget.onSectionTap != null || widget.onRowTap != null;
++    final canSelect =
++        widget.onSectionTap != null ||
++        widget.onRowTap != null ||
++        widget.onAccessibleAreaTap != null;
+     final hasRow =
+         rows != null && row != null && row >= rows.first && row <= rows.last;
+     final paths = widget.segments.map(chart.pathForStep).toList();
+@@ -248,6 +271,7 @@ class _ColiseumMap2DState extends State<ColiseumMap2D> {
+                         ? (tap) => _takeTap(
+                             (tap.localPosition - frame.topLeft) / fit,
+                             rows,
++                            fit,
+                           )
+                         : null,
+                     child: AnimatedBuilder(
+@@ -273,6 +297,9 @@ class _ColiseumMap2DState extends State<ColiseumMap2D> {
+                             selectedRow: hasRow ? row : null,
+                             paths: paths,
+                             currentStep: widget.currentStep,
++                            accessibleAreas: widget.showAccessibleAreas
++                                ? widget.plan.accessibleAreas
++                                : const [],
+                           ),
+                         );
+                       },
+diff --git a/lib/features/navigation/coliseum_map_painter.dart b/lib/features/navigation/coliseum_map_painter.dart
+index 7dc6dda..86181d6 100644
+--- a/lib/features/navigation/coliseum_map_painter.dart
++++ b/lib/features/navigation/coliseum_map_painter.dart
+@@ -3,6 +3,8 @@ import 'dart:math' as math;
+ import 'package:material_ui/material_ui.dart';
+
+ import '../../data/demo/coliseum_chart.dart';
++import '../../data/demo/coliseum_plan.dart';
++import 'accessible_seat_marker.dart';
+ import '../../data/demo/coliseum_rows.dart';
+
+ /// Original Flutter drawing. Coordinates follow traced section polygons; the
+@@ -19,6 +21,7 @@ class ColiseumMapPainter extends CustomPainter {
+     required this.selectedRow,
+     required this.paths,
+     required this.currentStep,
++    this.accessibleAreas = const [],
+   });
+
+   static const lower = Color(0xff812733);
+@@ -34,6 +37,7 @@ class ColiseumMapPainter extends CustomPainter {
+   final ColiseumRowLayout? rows;
+   final int? selectedRow, currentStep;
+   final List<List<Offset>> paths;
++  final List<ColiseumAccessibleArea> accessibleAreas;
+
+   @override
+   void paint(Canvas canvas, Size size) {
+@@ -346,6 +350,30 @@ class ColiseumMapPainter extends CustomPainter {
        );
-       final reverse = engine.findShortestPath(
-         graph,
-+        'north-100',
-         'north-grounds',
--        'east-plaza',
-         RoutePreferences(),
-       );
-       final points = overlayPoints(demo.viewerUri(route));
-@@ -36,9 +36,24 @@ void main() {
-       expect(graph.waypoints['north-grounds']!.position.y, 175);
-       expect(route.hasUnverifiedEdges, isTrue);
-       expect(route.edges.any((edge) => edge.type == EdgeType.stairs), isTrue);
--      expect(points.first[0], 205);
--      expect(points.last[1], 175);
--      expect(graph.waypoints['field']!.position.z, lessThan(0));
-+      expect(points.first[1], 175);
-+      expect(points.last[1], graph.waypoints['north-100']!.position.y);
-+      expect(graph.waypoints.keys.where((id) => id.contains('field')), isEmpty);
-+      expect(
-+        overlay(demo.viewerUri(route))['routePolicy'],
-+        ColiseumDemo.routePolicy,
+       canvas.drawCircle(end, 4.5 / screenScale, ink..color = routeColor);
+     }
++    final occupied = <Offset>[];
++    for (final area in accessibleAreas) {
++      final point = area.chartPosition;
++      if (!labelBounds.contains(point) ||
++          occupied.any(
++            (previous) => (previous - point).distance * screenScale < 16,
++          )) {
++        continue;
++      }
++      occupied.add(point);
++      canvas.drawCircle(
++        point,
++        8 / screenScale,
++        ink
++          ..style = PaintingStyle.fill
++          ..color = markedSeatColor,
 +      );
-+      expect(
-+        engine
-+            .findShortestPath(
-+              graph,
-+              'east-plaza',
-+              'north-100',
-+              RoutePreferences(),
-+            )
-+            .totalDistanceMeters,
-+        double.infinity,
-+      );
-       expect(graph.waypoints['north-rim']!.position.z, greaterThan(0));
-       expect(graph.waypoints['east-terrace']!.position.z, 0);
-       expect(overlay(demo.viewerUri(route))['modelVersion'], '0.4.7');
-@@ -81,8 +96,8 @@ void main() {
-     final demo = await ColiseumDemo.load();
-     final route = RouteEngine().findShortestPath(
-       demo.graph,
--      'east-plaza',
--      'field',
-+      'north-grounds',
-+      'north-100',
-       RoutePreferences(stepFree: true),
-     );
-     expect(route.totalDistanceMeters, double.infinity);
++      final glyph = TextPainter(
++        text: accessibleSeatGlyph(size: 11 / screenScale),
++        textDirection: TextDirection.ltr,
++      )..layout();
++      glyph.paint(canvas, point - Offset(glyph.width / 2, glyph.height / 2));
++      glyph.dispose();
++    }
+     canvas.restore();
+   }
+
+@@ -375,5 +403,6 @@ class ColiseumMapPainter extends CustomPainter {
+       rows != old.rows ||
+       selectedRow != old.selectedRow ||
+       paths != old.paths ||
++      accessibleAreas != old.accessibleAreas ||
+       currentStep != old.currentStep;
+ }
+diff --git a/lib/features/navigation/coliseum_viewer.dart b/lib/features/navigation/coliseum_viewer.dart
+index eacd4c7..2863191 100644
+--- a/lib/features/navigation/coliseum_viewer.dart
++++ b/lib/features/navigation/coliseum_viewer.dart
+@@ -18,6 +18,7 @@ class ColiseumViewer extends StatelessWidget {
+     this.onGetDirections,
+     this.instruction,
+     this.onConfirmLandmark,
++    this.embedded = false,
+   });
+
+   final ColiseumDemo demo;
+@@ -29,6 +30,7 @@ class ColiseumViewer extends StatelessWidget {
+   final VoidCallback? onGetDirections;
+   final String? instruction;
+   final VoidCallback? onConfirmLandmark;
++  final bool embedded;
+
+   @override
+   Widget build(BuildContext context) {
+@@ -55,6 +57,16 @@ class ColiseumViewer extends StatelessWidget {
+           '${meters.toStringAsFixed(1)} m · '
+           '${stairs ? 'Includes stairs · ' : ''}Schematic route.';
+     }
++    final scene = buildColiseumViewer(
++      demo.viewerUri(
++        plan,
++        waypointIndex: waypointIndex,
++        section: section,
++        row: row,
++        seat: seat,
++      ),
++    );
++    if (embedded) return scene;
+     return Scaffold(
+       appBar: AppBar(
+         title: FittedBox(
+@@ -86,17 +98,7 @@ class ColiseumViewer extends StatelessWidget {
+                 padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+                 child: Semantics(liveRegion: true, child: Text(text)),
+               ),
+-            Expanded(
+-              child: buildColiseumViewer(
+-                demo.viewerUri(
+-                  plan,
+-                  waypointIndex: waypointIndex,
+-                  section: section,
+-                  row: row,
+-                  seat: seat,
+-                ),
+-              ),
+-            ),
++            Expanded(child: scene),
+             if (onConfirmLandmark case final confirm?)
+               Padding(
+                 padding: const EdgeInsets.all(8),
+diff --git a/lib/features/navigation/navigation_controller.dart b/lib/features/navigation/navigation_controller.dart
+index 49b6869..e5b13e4 100644
+--- a/lib/features/navigation/navigation_controller.dart
++++ b/lib/features/navigation/navigation_controller.dart
+@@ -13,6 +13,7 @@ class NavigationController extends ChangeNotifier {
+     Set<String> generatedSeatingWaypoints = const {},
+     bool requireExplicitStart = false,
+     this.hasSpatialPreview = false,
++    this.resolveRoute,
+   }) : _accessibleSeatingAreas = Map.unmodifiable(accessibleSeatingAreas),
+        _generatedSeatingWaypoints = Set.unmodifiable(
+          generatedSeatingWaypoints,
+@@ -20,6 +21,12 @@ class NavigationController extends ChangeNotifier {
+     if (!requireExplicitStart) _startId = entrances.firstOrNull?.id;
+   }
+   final NavigationGraph graph;
++  final RouteResult Function(
++    String start,
++    Destination destination,
++    RoutePreferences preferences,
++  )?
++  resolveRoute;
+   final Map<String, String> _accessibleSeatingAreas;
+   final Set<String> _generatedSeatingWaypoints;
+   final RouteEngine _engine = RouteEngine();
+@@ -168,6 +175,12 @@ class NavigationController extends ChangeNotifier {
+   void _recalculate() {
+     route = startId == null || destination == null
+         ? null
++        : resolveRoute != null
++        ? resolveRoute!(
++            startId!,
++            destination!,
++            RoutePreferences(stepFree: stepFree),
++          )
+         : _engine.findShortestPath(
+             stepFree && hasSpatialPreview
+                 ? _verifiedGraph
+diff --git a/lib/main.dart b/lib/main.dart
+index 33f5816..5c3295f 100644
+--- a/lib/main.dart
++++ b/lib/main.dart
+@@ -5,7 +5,6 @@ import 'data/demo/auditorium_demo.dart';
+ import 'design/rapidway_design.dart';
+ import 'features/mapper/deployment_screen.dart';
+ import 'features/mapper/venue_repository.dart';
+-import 'features/navigation/coliseum_journey.dart';
+
+ void main() => runApp(const RapidWayApp(startInColiseum: true));
+
+@@ -20,32 +19,15 @@ class RapidWayApp extends StatelessWidget {
+   final VenueRepository? repository;
+   final bool startInColiseum;
+
+-  Widget _tools(BuildContext context, {bool openClassroomDemo = false}) =>
+-      DeploymentScreen(
+-        initialGraph: graph ?? createAuditoriumDemo(),
+-        repository: repository,
+-        openClassroomDemo: openClassroomDemo,
+-      );
+-
+   @override
+   Widget build(BuildContext context) => MaterialApp(
+     title: 'RapidWay',
+     debugShowCheckedModeBanner: false,
+     theme: RapidWayDesign.theme,
+-    home: Builder(
+-      builder: (context) => startInColiseum
+-          ? ColiseumJourney(
+-              openTools: () =>
+-                  Navigator.of(context)
+-                      .push(MaterialPageRoute<void>(builder: _tools)),
+-              openOriginalDemo: () => Navigator.of(context).push(
+-                MaterialPageRoute<void>(
+-                  builder: (context) =>
+-                      _tools(context, openClassroomDemo: true),
+-                ),
+-              ),
+-            )
+-          : _tools(context),
++    home: DeploymentScreen(
++      initialGraph: graph ?? createAuditoriumDemo(),
++      repository: repository,
++      includeColiseum: startInColiseum,
+     ),
+   );
+ }
+diff --git a/pubspec.yaml b/pubspec.yaml
+index 3cf32d2..f9738c4 100644
+--- a/pubspec.yaml
++++ b/pubspec.yaml
+@@ -64,6 +64,8 @@ flutter:
+     - assets/coliseum-route-data.json
+     - assets/coliseum-map-data.json
+     - assets/coliseum-chart-data.json
++    - assets/coliseum-accessible-areas.json
++    - assets/coliseum-seat-circulation.json
+     - assets/coliseum-seating-rows.json
+     - assets/coliseum-seat-counts.json
+     - web/coliseum/
 diff --git a/test/features/coliseum_journey_test.dart b/test/features/coliseum_journey_test.dart
-index a5a2212..92db36f 100644
+index a5a2212..44cd33c 100644
 --- a/test/features/coliseum_journey_test.dart
 +++ b/test/features/coliseum_journey_test.dart
 @@ -10,6 +10,7 @@ import 'package:rapidway/features/navigation/coliseum_journey.dart';
@@ -202,11 +1802,39 @@ index a5a2212..92db36f 100644
      expect(find.text('Section 123A · Row 24 · Seat 8'), findsOneWidget);
    });
 
+@@ -494,8 +500,10 @@ void main() {
+       await tester.testTextInput.receiveAction(TextInputAction.search);
+       await tester.pumpAndSettle();
+       expect(find.text('Row 20 · estimated'), findsOneWidget);
+-      expect(find.textContaining('Directions aren’t mapped'), findsOneWidget);
+-      expect(find.byKey(const Key('choose-start')), findsNothing);
++      expect(
++        find.textContaining('model-supported aisles only'),
++        findsOneWidget,
++      );
+       expect(tester.takeException(), isNull);
+     },
+   );
 diff --git a/tool/build_coliseum.mjs b/tool/build_coliseum.mjs
-index c8f9972..b7c744d 100644
+index c8f9972..750287d 100644
 --- a/tool/build_coliseum.mjs
 +++ b/tool/build_coliseum.mjs
-@@ -27,6 +27,9 @@ const {findSurface,moveAgent}=await import(new URL('navigation.js',source));
+@@ -3,6 +3,7 @@ import {createHash} from 'node:crypto';
+ import {mkdir,readFile,writeFile} from 'node:fs/promises';
+ import {resolve} from 'node:path';
+ import {pathToFileURL} from 'node:url';
++import {compileSeatCirculation} from './coliseum-seat-circulation.mjs';
+
+ const source=process.env.COLISEUM_DIST
+   ?pathToFileURL(resolve(process.env.COLISEUM_DIST)+'/')
+@@ -21,12 +22,15 @@ const rowBytes=await readFile(new URL('data/seating-rows.json',source));
+ const rowIndex=JSON.parse(rowBytes);
+ assert.equal(rowIndex.modelVersion,spec.viewerVersion);
+ assert.equal(rowIndex.chartSHA256,chartHash);
+-const {Vector3}=await import(new URL('vendor/three.module.js',source));
++const {Vector3,Matrix4}=await import(new URL('vendor/three.module.js',source));
+ const {buildVenue}=await import(new URL('model.js',source));
+ const {findSurface,moveAgent}=await import(new URL('navigation.js',source));
  const {toProjectXYZ}=await import(new URL('datum.js',source));
  const {boundaryAngle,prepareSeating}=await import(new URL('seating.js',source));
  const model=buildVenue(spec,{mode:'reference'});
@@ -216,7 +1844,7 @@ index c8f9972..b7c744d 100644
  assert.deepEqual(rowIndex.sections,model.seatingRows,'Regenerate the 3D row export before bundling it');
  const p=spec.parameters,{streetHeight,rimHeight}=p;
  const datumY=model.datum.viewerOrigin[1],rows=spec.rowConstruction.rows;
-@@ -47,18 +50,15 @@ const aisles=[
+@@ -47,18 +51,15 @@ const aisles=[
  });
 
  const anchors=[
@@ -236,7 +1864,7 @@ index c8f9972..b7c744d 100644
    assert(y!==null&&Math.abs(y-nearY)<.15,`Invalid anchor: ${id}`);
    const pos=new Vector3(x,y,z);
    positions.set(id,pos);
-@@ -82,7 +82,7 @@ function traverse(from,to,{north}){
+@@ -82,7 +83,7 @@ function traverse(from,to,{north}){
    const samples=[point(pos)];
    for(let step=1;step<=steps;step++){
      const oldY=pos.y;
@@ -245,7 +1873,7 @@ index c8f9972..b7c744d 100644
      assert(Math.hypot(pos.x-(from.x+dx*step),pos.z-(from.z+dz*step))<.001,
        `Model blocked traversal at ${pos.toArray()} heading to ${to.toArray()}`);
      if(north)assertNorthAisle(pos);
-@@ -93,12 +93,10 @@ function traverse(from,to,{north}){
+@@ -93,12 +94,10 @@ function traverse(from,to,{north}){
    return samples;
  }
 
@@ -260,7 +1888,7 @@ index c8f9972..b7c744d 100644
    ...north.slice(1).map((id,i)=>[north[i],id,true,true]),
  ];
  const edges=links.map(([from,to,stairs,north])=>{
-@@ -107,11 +105,12 @@ const edges=links.map(([from,to,stairs,north])=>{
+@@ -107,11 +106,12 @@ const edges=links.map(([from,to,stairs,north])=>{
    const length=points.slice(1).reduce((sum,p,i)=>sum+Math.hypot(...p.map((value,j)=>value-points[i][j])),0);
    return {id:`${from}--${to}`,from,to,length:round(length),stairs,points};
  });
@@ -274,8 +1902,121 @@ index c8f9972..b7c744d 100644
    "nodes": [
      ${nodes.map(node=>JSON.stringify(node)).join(',\n    ')}
    ],
+@@ -193,6 +193,20 @@ await writeOrCheck(new URL('package.json',viewer),'{"type":"module"}\n');
+ const {buildVenue:buildEmbeddedVenue}=await import(new URL('model.js',viewer));
+ const embedded=buildEmbeddedVenue(spec,{mode:'reference'});
+ assert.equal(embedded.seatCount,model.seatCount);
++const seatCirculation=compileSeatCirculation({model:embedded,routingModel,spec,bands,radiiAtRow,positions,point,findSurface,moveAgent,boundaryAngle,Vector3,Matrix4});
++assert(seatCirculation.counts.sections>6&&seatCirculation.counts.seats>1000,'No broad model-supported seat routing');
++await writeOrCheck(new URL('../assets/coliseum-seat-circulation.json',import.meta.url), JSON.stringify(seatCirculation)+'\n');
++console.log(`Modeled circulation reaches ${seatCirculation.counts.seats} seats across ${seatCirculation.counts.sections} sections. Unmapped seats are not assigned a route.`);
++const accessibility=JSON.parse(await readFile(new URL('../assets/coliseum-accessible-areas.json',import.meta.url)));
++assert.equal(accessibility.chartSHA256,JSON.parse(chartBytes).sourceSha256);
++const accessibilityMarkers=accessibility.areas.map(({section})=>{
++  const row=embedded.seatingRows[section]?.at(-1);
++  assert(row?.runs.length,`No modeled seating near chart marker ${section}`);
++  const [start,end]=row.runs.at(-1);
++  const angle=(start+end)/2;
++  return {section,position:[row.radii[0]*Math.cos(angle),row.y+1.8,row.radii[1]*Math.sin(angle)].map(round)};
++});
++await writeOrCheck(new URL('data/accessible-areas.json',viewer), JSON.stringify({markers:accessibilityMarkers})+'\n');
+ const seatCounts=Object.fromEntries(Object.entries(embedded.seatingRows).map(([section,entries])=>[
+   section,Object.fromEntries(entries.map(entry=>{
+     assert(entry.seatCount>0&&entry.firstSeatIndex+entry.seatCount<=embedded.seatCount);
+diff --git a/tool/coliseum-seat-circulation.mjs b/tool/coliseum-seat-circulation.mjs
+new file mode 100644
+index 0000000..6e7935c
+--- /dev/null
++++ b/tool/coliseum-seat-circulation.mjs
+@@ -0,0 +1,86 @@
++// Candidate seat paths only on geometry that the walk-surface sampler supports.
++// No inferred routes over the field or through unsupported club interiors.
++export function compileSeatCirculation({model, routingModel, spec, bands, radiiAtRow, positions, point, findSurface, moveAgent, boundaryAngle, Vector3, Matrix4}) {
++  const p = spec.parameters;
++  const rise = p.rimHeight / spec.rowConstruction.rows;
++  const outer = [p.bowlLength / 2, p.bowlWidth / 2];
++  const northAngle = 1.5 * Math.PI;
++  const mesh = model.components.seats.getObjectByName('instanced-seat-backs');
++  const matrix = new Matrix4(), chair = new Vector3();
++  const sections = {};
++  const counts = {sections: 0, seats: 0};
++  const polar = (r, a, y) => new Vector3(r[0] * Math.cos(a), y, r[1] * Math.sin(a));
++
++  // Sample every movement step, not merely the endpoints. A missing walking
++  // surface, a modeled collision or an invalid aisle ends this candidate.
++  function advance(state, target, samples) {
++    const start = state.clone();
++    const count = Math.max(1, Math.ceil(Math.hypot(target.x - start.x, target.z - start.z) / .15));
++    const dx = (target.x - start.x) / count, dz = (target.z - start.z) / count;
++    for (let i = 1; i <= count; i++) {
++      moveAgent(routingModel, state, dx, dz);
++      if (Math.hypot(state.x - (start.x + dx * i), state.z - (start.z + dz * i)) > .001) return false;
++      if (i % 6 === 0 || i === count) samples?.push(point(state));
++    }
++    return true;
++  }
++
++  for (const [i, band] of bands.entries()) {
++    const [first, last] = band.rows;
++    const anchor = ['north-200', 'north-300', 'north-rim'][i];
++    const top = i === 2 ? outer.map(r => r - .65) : radiiAtRow(last + .5);
++    const y = i === 2 ? p.rimHeight : (last + 1) * rise;
++    const north = polar(top, northAngle, y);
++    north.y = findSurface(routingModel, north.x, north.z, y);
++    const approaches = new Map();
++
++    function entry(edge) {
++      if (approaches.has(edge)) return approaches.get(edge);
++      const pos = positions.get(anchor).clone(), samples = [point(pos)];
++      const a = boundaryAngle(edge, top), n = Math.max(1, Math.ceil(top[0] * Math.abs(a - northAngle) / .9));
++      let ok = advance(pos, north, samples);
++      for (let j = 1; ok && j <= n; j++) ok = advance(pos, polar(top, northAngle + (a - northAngle) * j / n, y), samples);
++      const result = ok ? {pos, samples} : null;
++      approaches.set(edge, result);
++      return result;
++    }
++
++    for (const block of band.blocks) {
++      const rows = new Map(model.seatingRows[block.id]?.map(row => [row.row, row]));
++      const candidates = [];
++      const covered = new Set();
++      for (const side of ['start', 'end']) {
++        const mouth = entry(block[side]);
++        if (!mouth) continue;
++        const path = mouth.samples.slice(), pos = mouth.pos.clone(), access = {};
++        for (let absolute = last; absolute > first; absolute--) {
++          const radius = radiiAtRow(absolute - .8);
++          const expectedY = absolute * rise;
++          if (!advance(pos, polar(radius, boundaryAngle(block[side], radius), expectedY), path) || Math.abs(pos.y - expectedY) > .18) break;
++          const row = rows.get(absolute - first);
++          if (!row) continue;
++          const rowStart = pos.clone(), seatPoints = [];
++          const stopIndex = path.length - 1;
++          for (let j = 0; j < row.seatCount; j++) {
++            const seatOffset = side === 'start' ? j : row.seatCount - 1 - j;
++            mesh.getMatrixAt(row.firstSeatIndex + seatOffset, matrix);
++            chair.setFromMatrixPosition(matrix);
++            const angle = (Math.atan2(chair.z / row.radii[1], chair.x / row.radii[0]) + 2 * Math.PI) % (2 * Math.PI);
++            const destination = polar(radius, angle, expectedY);
++            if (!advance(rowStart, destination) || Math.abs(rowStart.y - expectedY) > .18) break;
++            seatPoints.push(point(rowStart));
++            covered.add(`${row.row}:${seatOffset + 1}`);
++          }
++          if (seatPoints.length) access[row.row] = {stopIndex, seatPoints};
++        }
++        if (Object.keys(access).length) candidates.push({side, anchor, path, access});
++      }
++      if (candidates.length) {
++        sections[block.id] = candidates;
++        counts.sections++;
++        counts.seats += covered.size;
++      }
++    }
++  }
++  return {routePolicy: 'circulation-only-v1', scope: 'Model-checked pavement, stairs, aisle lanes and row footways. Not surveyed or approved for real travel.', counts, sections};
++}
 diff --git a/tool/coliseum-viewer/app.js b/tool/coliseum-viewer/app.js
-index 998a39d..e1ffa74 100644
+index 998a39d..2a34349 100644
 --- a/tool/coliseum-viewer/app.js
 +++ b/tool/coliseum-viewer/app.js
 @@ -1,7 +1,7 @@
@@ -287,7 +2028,39 @@ index 998a39d..e1ffa74 100644
 
  const $ = id => document.getElementById(id);
 
-@@ -39,33 +39,49 @@ async function main() {
+@@ -17,6 +17,31 @@ async function main() {
+   const sun = new THREE.DirectionalLight('#fff0d7', 2.1);
+   sun.position.set(-160, 230, -130);
+   scene.add(sun);
++  // Published chart symbols denote areas, never surveyed seats or routes.
++  const markerData = await fetch('./data/accessible-areas.json');
++  if (markerData.ok) {
++    const {markers} = await markerData.json();
++    const canvas = document.createElement('canvas');
++    canvas.width = canvas.height = 64;
++    const ink = canvas.getContext('2d');
++    ink.fillStyle = '#174b9d';
++    ink.beginPath();
++    ink.roundRect(2, 2, 60, 60, 13);
++    ink.fill();
++    ink.fillStyle = '#fff';
++    ink.font = 'bold 45px sans-serif';
++    ink.textAlign = 'center';
++    ink.textBaseline = 'middle';
++    ink.fillText('♿︎', 32, 35);
++    const material = new THREE.SpriteMaterial({map: new THREE.CanvasTexture(canvas), depthTest: true, toneMapped: false});
++    for (const {section, position} of markers) {
++      const sprite = new THREE.Sprite(material);
++      sprite.name = `accessible-area-${section}`;
++      sprite.position.set(...position);
++      sprite.scale.set(3.7, 3.7, 1);
++      scene.add(sprite);
++    }
++  }
+
+   const viewport = $('viewport');
+   const renderer = new THREE.WebGLRenderer({antialias: true});
+@@ -39,33 +64,49 @@ async function main() {
    controls.minDistance = 2.5;
    controls.maxDistance = 2100;
    const focus = ticketFocus(model, preview, scene);
@@ -348,7 +2121,7 @@ index 998a39d..e1ffa74 100644
    }
 
    function overview() {
-@@ -99,10 +115,8 @@ async function main() {
+@@ -99,10 +140,9 @@ async function main() {
      $('restart').disabled = progress === 0;
      slider.value = Math.round(progress * 1000);
      const next = progress === 1
@@ -356,12 +2129,13 @@ index 998a39d..e1ffa74 100644
 -      : approach.length && progress * track.length >= stadiumTrack.length
 -        ? 'Illustrative approach to the seat'
 -        : playing ? 'Following the modeled route' : progress > 0 ? 'Walkthrough paused' : 'Simulated walkthrough';
-+      ? 'Arrived at the mapped aisle. Follow row signs or ask staff for the seat.'
++      ? preview.reachesModeledSeat ? 'Arrived at the modeled seat. Route not field-verified.'
++        : 'Arrived at the mapped aisle. Follow row signs or ask staff for the seat.'
 +      : playing ? 'Following the modeled route' : progress > 0 ? 'Walkthrough paused' : 'Simulated walkthrough';
      if (status.textContent !== next) status.textContent = next;
    }
 
-@@ -120,8 +134,8 @@ async function main() {
+@@ -120,8 +160,8 @@ async function main() {
      const foot = track.at(distance);
      const ahead = track.at(Math.min(distance + 2, track.length));
      eye.position.copy(foot).add(new THREE.Vector3(0, 1.6, 0));
@@ -372,7 +2146,7 @@ index 998a39d..e1ffa74 100644
      } else {
        if (ahead.distanceToSquared(foot) < .02) {
          ahead.sub(track.at(Math.max(0, distance - 1))).add(foot);
-@@ -186,7 +200,9 @@ async function main() {
+@@ -186,7 +226,9 @@ async function main() {
      }
      if (view !== 'walk' && controls.update()) dirty = true;
      if (dirty && time - lastRender >= 40) {
@@ -383,18 +2157,6 @@ index 998a39d..e1ffa74 100644
        dirty = false;
        lastRender = time;
      }
-diff --git a/tool/coliseum-viewer/index.html b/tool/coliseum-viewer/index.html
-index 28bd0ab..57b7285 100644
---- a/tool/coliseum-viewer/index.html
-+++ b/tool/coliseum-viewer/index.html
-@@ -15,6 +15,7 @@
-       <button id="ticket-view" type="button" aria-pressed="false" hidden>Seat</button>
-     </div>
-     <p id="loading" role="status">Loading Coliseum model…</p>
-+    <div id="ticket-label" hidden></div>
-     <section id="walkthrough" aria-label="Simulated walkthrough" hidden>
-       <p id="status" role="status"></p>
-       <div class="playback">
 diff --git a/tool/coliseum-viewer/route-overlay.js b/tool/coliseum-viewer/route-overlay.js
 index 9fa1700..b476953 100644
 --- a/tool/coliseum-viewer/route-overlay.js
@@ -480,15 +2242,3 @@ index 9fa1700..b476953 100644
  }
 
  function copyChairs(model, rows, highlightMaterial) {
-diff --git a/tool/coliseum-viewer/style.css b/tool/coliseum-viewer/style.css
-index be65e01..9a37b9e 100644
---- a/tool/coliseum-viewer/style.css
-+++ b/tool/coliseum-viewer/style.css
-@@ -12,6 +12,7 @@ button:focus-visible, input:focus-visible { outline: 3px solid #0a7762; outline-
- #loading { position: absolute; z-index: 1; inset: 45% 12px auto; margin: 0; padding: 12px; text-align: center; background: #ffffffed; border-radius: 10px; }
- #walkthrough { position: absolute; bottom: 12px; left: 12px; right: 12px; z-index: 1; width: min(500px, calc(100% - 24px)); margin-inline: auto; padding: 12px; background: #fffffff5; box-shadow: 0 2px 12px #15273724; border-radius: 12px; }
- #status { margin: 0 0 8px; min-height: 1.3em; }
-+#ticket-label { position: absolute; z-index: 1; transform: translate(-50%, -100%); pointer-events: none; max-width: calc(100% - 24px); padding: 6px 10px; border-radius: 8px; border: 1px solid #ffc13f; background: #172820ed; color: white; font-weight: 650; text-align: center; box-shadow: 0 2px 8px #0005; }
- .playback { display: flex; gap: 8px; margin-bottom: 8px; }
- label { display: block; font-size: .85rem; }
- input { display: block; width: 100%; margin: 0; min-height: 30px; accent-color: #08634f; }
