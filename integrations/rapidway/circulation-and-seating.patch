@@ -1,3 +1,30 @@
+diff --git a/lib/data/demo/coliseum_chart.dart b/lib/data/demo/coliseum_chart.dart
+index 7ed0962..5df26e8 100644
+--- a/lib/data/demo/coliseum_chart.dart
++++ b/lib/data/demo/coliseum_chart.dart
+@@ -63,9 +63,13 @@ class ColiseumChart {
+     Offset point(List values) =>
+         Offset((values[0] as num).toDouble(), (values[1] as num).toDouble());
+     final dimensions = point(data['size'] as List);
++    final waypoints = demo.graph.waypoints;
++    // The registered chart can still depict field landmarks. Only active
++    // routing waypoints receive route-overlay coordinates.
+     final anchors = <String, Offset>{
+       for (final entry in (data['anchors'] as Map<String, dynamic>).entries)
+-        entry.key: point(entry.value as List),
++        if (waypoints.containsKey(entry.key))
++          entry.key: point(entry.value as List),
+     };
+     final sections = <String, List<Offset>>{
+       for (final entry in (data['sections'] as Map<String, dynamic>).entries)
+@@ -73,7 +77,6 @@ class ColiseumChart {
+           for (final vertex in entry.value as List) point(vertex as List),
+         ]),
+     };
+-    final waypoints = demo.graph.waypoints;
+     final ids = sectionIds.toSet();
+     if (sections.length != ids.length ||
+         !sections.keys.every(ids.contains) ||
 diff --git a/lib/data/demo/coliseum_demo.dart b/lib/data/demo/coliseum_demo.dart
 index 913140f..939bae1 100644
 --- a/lib/data/demo/coliseum_demo.dart
