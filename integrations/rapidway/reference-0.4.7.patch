@@ -1,0 +1,908 @@
+diff --git a/apps/coliseum-mvp/dist/data/venue.json b/apps/coliseum-mvp/dist/data/venue.json
+index ac5e1e7..31cf849 100644
+--- a/apps/coliseum-mvp/dist/data/venue.json
++++ b/apps/coliseum-mvp/dist/data/venue.json
+@@ -127,7 +127,7 @@
+       "configuration": "operational-reference",
+       "originalMeasurement": "250 ft",
+       "sourceUrl": "https://lacoliseum.com/wp-content/uploads/2024/12/Coliseum_Technical_Guide_Draft2024.pdf#page=21",
+-      "notes": "Source presents 250 ft \u2013 222 ft; station locations are not supplied.",
++      "notes": "Source presents 250 ft – 222 ft; station locations are not supplied.",
+       "datumOrScope": ""
+     },
+     "footballLength": {
+@@ -421,7 +421,7 @@
+       "components": [
+         "tower"
+       ],
+-      "description": "Tower footprint, fa\u00e7ade, balcony depths and individual floor heights are estimates. Seven level identities come from the official layouts. Overall top uses the guide height with an ambiguous top endpoint."
++      "description": "Tower footprint, façade, balcony depths and individual floor heights are estimates. Seven level identities come from the official layouts. Overall top uses the guide height with an ambiguous top endpoint."
+     },
+     {
+       "id": "A005",
+@@ -501,7 +501,7 @@
+     "hybridFitFile": "hybrid-fit.json",
+     "hybridScope": "Uniform inferred concrete rows and photo-guided entrance; fitted field plane and observed exterior ground."
+   },
+-  "viewerVersion": "0.4.6",
++  "viewerVersion": "0.4.7",
+   "rowConstruction": {
+     "policy": "uniform level elliptical terraces with straight plan-section edges and exact cut endpoints",
+     "rows": 95,
+@@ -580,111 +580,426 @@
+     },
+     "rowSourceUrl": "https://stadiumseatingcharts.com/la-memorial-coliseum/sections/",
+     "sectionRows": {
+-      "101": [15, 43],
+-      "102": [15, 43],
+-      "103A": [1, 40],
+-      "103B": [1, 40],
+-      "104A": [1, 40],
+-      "104B": [1, 39],
+-      "105A": [1, 39],
+-      "105B": [1, 39],
+-      "106A": [1, 39],
+-      "106B": [1, 39],
+-      "107A": [1, 39],
+-      "107B": [1, 39],
+-      "108A": [1, 39],
+-      "108B": [1, 39],
+-      "109A": [1, 39],
+-      "109B": [1, 40],
+-      "110A": [1, 40],
+-      "110B": [1, 40],
+-      "111": [24, 43],
+-      "112": [1, 43],
+-      "113": [1, 43],
+-      "114": [10, 43],
+-      "115": [1, 43],
+-      "116": [1, 43],
+-      "117": [1, 43],
+-      "118A": [1, 39],
+-      "118B": [1, 39],
+-      "119A": [1, 39],
+-      "119B": [1, 39],
+-      "120A": [1, 39],
+-      "120B": [1, 39],
+-      "121A": [1, 39],
+-      "121B": [1, 39],
+-      "122A": [1, 39],
+-      "122B": [1, 39],
+-      "123A": [1, 39],
+-      "123B": [1, 39],
+-      "124A": [1, 39],
+-      "124B": [1, 39],
+-      "125A": [1, 43],
+-      "125B": [1, 43],
+-      "126": [15, 43],
+-      "127": [15, 43],
+-      "203A": [1, 21],
+-      "203B": [1, 21],
+-      "204A": [1, 18],
+-      "209B": [1, 18],
+-      "210A": [1, 21],
+-      "210B": [1, 21],
+-      "218A": [1, 21],
+-      "218B": [1, 21],
+-      "219A": [1, 21],
+-      "219B": [1, 21],
+-      "220A": [1, 21],
+-      "220B": [1, 21],
+-      "221A": [1, 21],
+-      "221B": [1, 21],
+-      "222A": [1, 21],
+-      "222B": [1, 21],
+-      "223A": [1, 21],
+-      "223B": [1, 21],
+-      "224A": [1, 21],
+-      "224B": [1, 21],
+-      "225A": [1, 25],
+-      "225B": [1, 25],
+-      "200": [1, 25],
+-      "201": [1, 25],
+-      "202": [3, 25],
+-      "211": [1, 25],
+-      "212": [1, 25],
+-      "213": [1, 25],
+-      "214": [1, 25],
+-      "215": [1, 25],
+-      "216": [1, 25],
+-      "217": [1, 25],
+-      "226": [3, 25],
+-      "227": [1, 25],
+-      "228": [1, 25],
+-      "300A": [1, 14],
+-      "300B": [1, 25],
+-      "301": [1, 25],
+-      "302": [1, 25],
+-      "303A": [1, 25],
+-      "303B": [1, 14],
+-      "310A": [1, 25],
+-      "310B": [1, 25],
+-      "311": [1, 25],
+-      "312": [1, 25],
+-      "313": [1, 25],
+-      "314": [1, 25],
+-      "315": [1, 25],
+-      "316": [1, 25],
+-      "317": [1, 25],
+-      "318": [1, 25],
+-      "319": [1, 25],
+-      "320": [1, 25],
+-      "321": [1, 25],
+-      "322": [1, 25],
+-      "323": [1, 25],
+-      "324": [1, 25],
+-      "325": [1, 25],
+-      "326": [1, 25],
+-      "327": [1, 25],
+-      "328A": [1, 25],
+-      "328B": [1, 14]
++      "101": [
++        15,
++        43
++      ],
++      "102": [
++        15,
++        43
++      ],
++      "111": [
++        24,
++        43
++      ],
++      "112": [
++        1,
++        43
++      ],
++      "113": [
++        1,
++        43
++      ],
++      "114": [
++        10,
++        43
++      ],
++      "115": [
++        1,
++        43
++      ],
++      "116": [
++        1,
++        43
++      ],
++      "117": [
++        1,
++        43
++      ],
++      "126": [
++        15,
++        43
++      ],
++      "127": [
++        15,
++        43
++      ],
++      "200": [
++        1,
++        25
++      ],
++      "201": [
++        1,
++        25
++      ],
++      "202": [
++        3,
++        25
++      ],
++      "211": [
++        1,
++        25
++      ],
++      "212": [
++        1,
++        25
++      ],
++      "213": [
++        1,
++        25
++      ],
++      "214": [
++        1,
++        25
++      ],
++      "215": [
++        1,
++        25
++      ],
++      "216": [
++        1,
++        25
++      ],
++      "217": [
++        1,
++        25
++      ],
++      "226": [
++        3,
++        25
++      ],
++      "227": [
++        1,
++        25
++      ],
++      "228": [
++        1,
++        25
++      ],
++      "301": [
++        1,
++        25
++      ],
++      "302": [
++        1,
++        25
++      ],
++      "311": [
++        1,
++        25
++      ],
++      "312": [
++        1,
++        25
++      ],
++      "313": [
++        1,
++        25
++      ],
++      "314": [
++        1,
++        25
++      ],
++      "315": [
++        1,
++        25
++      ],
++      "316": [
++        1,
++        25
++      ],
++      "317": [
++        1,
++        25
++      ],
++      "318": [
++        1,
++        25
++      ],
++      "319": [
++        1,
++        25
++      ],
++      "320": [
++        1,
++        25
++      ],
++      "321": [
++        1,
++        25
++      ],
++      "322": [
++        1,
++        25
++      ],
++      "323": [
++        1,
++        25
++      ],
++      "324": [
++        1,
++        25
++      ],
++      "325": [
++        1,
++        25
++      ],
++      "326": [
++        1,
++        25
++      ],
++      "327": [
++        1,
++        25
++      ],
++      "103A": [
++        1,
++        40
++      ],
++      "103B": [
++        1,
++        40
++      ],
++      "104A": [
++        1,
++        40
++      ],
++      "104B": [
++        1,
++        39
++      ],
++      "105A": [
++        1,
++        39
++      ],
++      "105B": [
++        1,
++        39
++      ],
++      "106A": [
++        1,
++        39
++      ],
++      "106B": [
++        1,
++        39
++      ],
++      "107A": [
++        1,
++        39
++      ],
++      "107B": [
++        1,
++        39
++      ],
++      "108A": [
++        1,
++        39
++      ],
++      "108B": [
++        1,
++        39
++      ],
++      "109A": [
++        1,
++        39
++      ],
++      "109B": [
++        1,
++        40
++      ],
++      "110A": [
++        1,
++        40
++      ],
++      "110B": [
++        1,
++        40
++      ],
++      "118A": [
++        1,
++        39
++      ],
++      "118B": [
++        1,
++        39
++      ],
++      "119A": [
++        1,
++        39
++      ],
++      "119B": [
++        1,
++        39
++      ],
++      "120A": [
++        1,
++        39
++      ],
++      "120B": [
++        1,
++        39
++      ],
++      "121A": [
++        1,
++        39
++      ],
++      "121B": [
++        1,
++        39
++      ],
++      "122A": [
++        1,
++        39
++      ],
++      "122B": [
++        1,
++        39
++      ],
++      "123A": [
++        1,
++        39
++      ],
++      "123B": [
++        1,
++        39
++      ],
++      "124A": [
++        1,
++        39
++      ],
++      "124B": [
++        1,
++        39
++      ],
++      "125A": [
++        1,
++        43
++      ],
++      "125B": [
++        1,
++        43
++      ],
++      "203A": [
++        1,
++        21
++      ],
++      "203B": [
++        1,
++        21
++      ],
++      "204A": [
++        1,
++        18
++      ],
++      "209B": [
++        1,
++        18
++      ],
++      "210A": [
++        1,
++        21
++      ],
++      "210B": [
++        1,
++        21
++      ],
++      "218A": [
++        1,
++        21
++      ],
++      "218B": [
++        1,
++        21
++      ],
++      "219A": [
++        1,
++        21
++      ],
++      "219B": [
++        1,
++        21
++      ],
++      "220A": [
++        1,
++        21
++      ],
++      "220B": [
++        1,
++        21
++      ],
++      "221A": [
++        1,
++        21
++      ],
++      "221B": [
++        1,
++        21
++      ],
++      "222A": [
++        1,
++        21
++      ],
++      "222B": [
++        1,
++        21
++      ],
++      "223A": [
++        1,
++        21
++      ],
++      "223B": [
++        1,
++        21
++      ],
++      "224A": [
++        1,
++        21
++      ],
++      "224B": [
++        1,
++        21
++      ],
++      "225A": [
++        1,
++        25
++      ],
++      "225B": [
++        1,
++        25
++      ],
++      "300A": [
++        1,
++        14
++      ],
++      "300B": [
++        1,
++        25
++      ],
++      "303A": [
++        1,
++        25
++      ],
++      "303B": [
++        1,
++        14
++      ],
++      "310A": [
++        1,
++        25
++      ],
++      "310B": [
++        1,
++        25
++      ],
++      "328A": [
++        1,
++        25
++      ],
++      "328B": [
++        1,
++        14
++      ]
+     },
+     "bowlBands": [
+       {
+@@ -696,47 +1011,47 @@
+         "publishedSeats": 28460,
+         "blocks": [
+           ["101", 33.2, 41.4, 40.4, 50.3],
+-          ["102", 41.4, 45.1, 50.3, 59.7],
+-          ["103A", 45.1, 51.4, 59.7, 64.6],
+-          ["103B", 51.4, 58.2, 64.6, 69.6],
+-          ["104A", 58.2, 65.5, 69.6, 74.6],
+-          ["104B", 65.5, 73.2, 74.6, 79.6],
+-          ["105A", 73.2, 81.5, 79.6, 84.8],
+-          ["105B", 81.5, 89.9, 84.8, 89.9],
+-          ["106A", 89.9, 98.4, 89.9, 95.1],
+-          ["106B", 98.4, 106.5, 95.1, 100.2],
+-          ["107A", 106.5, 114.4, 100.2, 105.3],
+-          ["107B", 114.4, 121.5, 105.3, 110.3],
+-          ["108A", 121.5, 128.5, 110.3, 115.3],
+-          ["108B", 128.5, 134.7, 115.3, 120.2],
+-          ["109A", 134.7, 139.8, 120.2, 124.9],
+-          ["109B", 139.8, 144.6, 124.9, 129.6],
+-          ["110A", 144.6, 148.1, 129.6, 134.5],
+-          ["110B", 148.1, 151.5, 134.5, 139.5],
+-          ["111", 151.5, 161.4, 139.5, 150.4],
+-          ["112", 161.4, 167.5, 150.4, 161.9],
+-          ["113", 167.5, 176.2, 161.9, 174.2],
+-          ["114", 176.2, 184.9, 174.2, 186.6],
+-          ["115", 184.9, 193.6, 186.6, 198.8],
+-          ["116", 193.6, 201.6, 198.8, 210.1],
+-          ["117", 201.6, 209.2, 210.1, 220.8],
+-          ["118A", 209.2, 212.5, 220.8, 225.8],
+-          ["118B", 212.5, 215.8, 225.8, 230.5],
+-          ["119A", 215.8, 220.6, 230.5, 235.1],
+-          ["119B", 220.6, 225.6, 235.1, 239.8],
+-          ["120A", 225.6, 231.9, 239.8, 244.7],
+-          ["120B", 231.9, 238.8, 244.7, 249.7],
+-          ["121A", 238.8, 245.9, 249.7, 254.7],
+-          ["121B", 245.9, 253.7, 254.7, 259.8],
+-          ["122A", 253.7, 261.8, 259.8, 264.9],
+-          ["122B", 261.8, 270.2, 264.9, 270.2],
+-          ["123A", 270.2, 278.5, 270.2, 275.2],
+-          ["123B", 278.5, 286.6, 275.2, 280.4],
+-          ["124A", 286.6, 294.3, 280.4, 285.4],
+-          ["124B", 294.3, 301.5, 285.4, 290.4],
+-          ["125A", 301.5, 308.2, 290.4, 295.4],
+-          ["125B", 308.2, 313.2, 295.4, 300.3],
+-          ["126", 313.2, 318.3, 300.3, 309.7],
++          ["102", 41.4, 46.75, 50.3, 58.735],
++          ["103A", 46.75, 53.05, 58.735, 63.454],
++          ["103B", 53.05, 59.85, 63.454, 68.674],
++          ["104A", 59.85, 67.15, 68.674, 73.874],
++          ["104B", 67.15, 74.85, 73.874, 79.196],
++          ["105A", 74.85, 82.702, 79.196, 84.678],
++          ["105B", 82.702, 90.102, 84.678, 90.068],
++          ["106A", 90.102, 97.775, 90.068, 95.612],
++          ["106B", 97.775, 105.042, 95.612, 101.02],
++          ["107A", 105.042, 112.75, 101.02, 106.416],
++          ["107B", 112.75, 119.85, 106.416, 111.538],
++          ["108A", 119.85, 126.85, 111.538, 116.95],
++          ["108B", 126.85, 133.05, 116.95, 121.85],
++          ["109A", 133.05, 138.15, 121.85, 126.55],
++          ["109B", 138.15, 142.95, 126.55, 131.25],
++          ["110A", 142.95, 146.45, 131.25, 136.066],
++          ["110B", 146.45, 149.85, 136.066, 140.615],
++          ["111", 149.85, 159.75, 140.615, 151.294],
++          ["112", 159.75, 166.191, 151.294, 162.608],
++          ["113", 166.191, 175.705, 162.608, 174.459],
++          ["114", 175.705, 185.31, 174.459, 186.318],
++          ["115", 185.31, 194.601, 186.318, 198.013],
++          ["116", 194.601, 203.25, 198.013, 208.866],
++          ["117", 203.25, 210.85, 208.866, 219.263],
++          ["118A", 210.85, 214.15, 219.263, 224.15],
++          ["118B", 214.15, 217.45, 224.15, 228.85],
++          ["119A", 217.45, 222.25, 228.85, 233.45],
++          ["119B", 222.25, 227.25, 233.45, 238.15],
++          ["120A", 227.25, 233.55, 238.15, 243.103],
++          ["120B", 233.55, 240.45, 243.103, 248.401],
++          ["121A", 240.45, 247.55, 248.401, 253.565],
++          ["121B", 247.55, 255.005, 253.565, 258.99],
++          ["122A", 255.005, 262.335, 258.99, 264.358],
++          ["122B", 262.335, 270, 264.358, 270],
++          ["123A", 270, 277.31, 270, 275.354],
++          ["123B", 277.31, 284.95, 275.354, 280.79],
++          ["124A", 284.95, 292.65, 280.79, 286.15],
++          ["124B", 292.65, 299.85, 286.15, 291.401],
++          ["125A", 299.85, 306.55, 291.401, 296.628],
++          ["125B", 306.55, 311.55, 296.628, 301.357],
++          ["126", 311.55, 318.3, 301.357, 309.7],
+           ["127", 318.3, 326.2, 309.7, 319.3]
+         ]
+       },
+@@ -749,40 +1064,40 @@
+         "publishedSeats": 20325,
+         "blocks": [
+           ["200", 29.8, 40.4, 32.8, 44.6],
+-          ["201", 40.4, 50.3, 44.6, 55.3],
+-          ["202", 50.3, 59.7, 55.3, 64.2],
+-          ["203A", 59.7, 64.6, 64.2, 68.5],
+-          ["203B", 64.6, 69.6, 68.5, 72.8],
+-          ["204A", 69.6, 74.6, 72.8, 77.1],
+-          ["209B", 124.9, 129.6, 120.2, 124.6],
+-          ["210A", 129.6, 134.5, 124.6, 129.9],
+-          ["210B", 134.5, 139.5, 129.9, 135.4],
+-          ["211", 139.5, 150.4, 135.4, 147.3],
+-          ["212", 150.4, 161.9, 147.3, 159.8],
+-          ["213", 161.9, 174.2, 159.8, 173.5],
+-          ["214", 174.2, 186.6, 173.5, 187.3],
+-          ["215", 186.6, 198.8, 187.3, 200.8],
+-          ["216", 198.8, 210.1, 200.8, 213.2],
+-          ["217", 210.1, 220.8, 213.2, 224.9],
+-          ["218A", 220.8, 225.8, 224.9, 230.4],
+-          ["218B", 225.8, 230.5, 230.4, 235.4],
+-          ["219A", 230.5, 235.1, 235.4, 239.8],
+-          ["219B", 235.1, 239.8, 239.8, 244.3],
+-          ["220A", 239.8, 244.7, 244.3, 248.5],
+-          ["220B", 244.7, 249.7, 248.5, 252.9],
+-          ["221A", 249.7, 254.7, 252.9, 257.1],
+-          ["221B", 254.7, 259.8, 257.1, 261.5],
+-          ["222A", 259.8, 264.9, 261.5, 265.7],
+-          ["222B", 264.9, 270.2, 265.7, 270.1],
+-          ["223A", 270.2, 275.2, 270.1, 274.4],
+-          ["223B", 275.2, 280.4, 274.4, 278.7],
+-          ["224A", 280.4, 285.4, 278.7, 282.9],
+-          ["224B", 285.4, 290.4, 282.9, 287.2],
+-          ["225A", 290.4, 295.4, 287.2, 291.5],
+-          ["225B", 295.4, 300.3, 291.5, 295.8],
+-          ["226", 300.3, 309.7, 295.8, 304.7],
+-          ["227", 309.7, 319.3, 304.7, 315.2],
+-          ["228", 319.3, 330.0, 315.2, 327.0]
++          ["201", 40.4, 51.554, 44.6, 54.745],
++          ["202", 51.554, 60.811, 54.745, 63.785],
++          ["203A", 60.811, 65.5, 63.785, 68.127],
++          ["203B", 65.5, 70.393, 68.127, 72.494],
++          ["204A", 70.393, 75.121, 72.494, 75.45],
++          ["209B", 124.249, 128.636, 121.85, 125.45],
++          ["210A", 128.636, 133.76, 125.45, 130.628],
++          ["210B", 133.76, 138.798, 130.628, 136.082],
++          ["211", 138.798, 149.907, 136.082, 147.788],
++          ["212", 149.907, 161.481, 147.788, 160.104],
++          ["213", 161.481, 174.009, 160.104, 173.548],
++          ["214", 174.009, 186.695, 173.548, 187.123],
++          ["215", 186.695, 199.066, 187.123, 200.437],
++          ["216", 199.066, 210.513, 200.437, 212.587],
++          ["217", 210.513, 221.39, 212.587, 224.11],
++          ["218A", 221.39, 226.486, 224.11, 229.656],
++          ["218B", 226.486, 231.209, 229.656, 234.594],
++          ["219A", 231.209, 235.791, 234.594, 239.042],
++          ["219B", 235.791, 240.434, 239.042, 243.545],
++          ["220A", 240.434, 245.224, 243.545, 247.856],
++          ["220B", 245.224, 250.157, 247.856, 252.325],
++          ["221A", 250.157, 254.949, 252.325, 256.596],
++          ["221B", 254.949, 259.94, 256.596, 261.067],
++          ["222A", 259.94, 264.879, 261.067, 265.434],
++          ["222B", 264.879, 270, 265.434, 270],
++          ["223A", 270, 274.886, 270, 274.383],
++          ["223B", 274.886, 279.845, 274.383, 278.771],
++          ["224A", 279.845, 284.772, 278.771, 283.145],
++          ["224B", 284.772, 289.656, 283.145, 287.511],
++          ["225A", 289.656, 294.54, 287.511, 291.852],
++          ["225B", 294.54, 299.37, 291.852, 296.232],
++          ["226", 299.37, 308.47, 296.232, 305.285],
++          ["227", 308.47, 319.3, 305.285, 315.2],
++          ["228", 319.3, 330, 315.2, 327]
+         ]
+       },
+       {
+@@ -793,33 +1108,33 @@
+         ],
+         "publishedSeats": 25065,
+         "blocks": [
+-          ["300A", 39.8, 44.1, 44.0, 48.0],
+-          ["300B", 44.1, 50.0, 48.0, 53.3],
+-          ["301", 50.0, 58.5, 53.3, 61.5],
+-          ["302", 58.5, 65.8, 61.5, 68.4],
+-          ["303A", 65.8, 68.5, 68.4, 70.9],
+-          ["303B", 68.5, 72.8, 70.9, 74.7],
+-          ["310A", 120.2, 124.6, 121.4, 129.8],
+-          ["310B", 124.6, 135.4, 129.8, 132.6],
+-          ["311", 135.4, 147.3, 132.6, 145.1],
+-          ["312", 147.3, 159.8, 145.1, 158.4],
+-          ["313", 159.8, 173.5, 158.4, 172.9],
+-          ["314", 173.5, 187.3, 172.9, 187.7],
+-          ["315", 187.3, 200.8, 187.7, 202.2],
+-          ["316", 200.8, 213.2, 202.2, 215.3],
+-          ["317", 213.2, 224.9, 215.3, 227.7],
+-          ["318", 224.9, 235.4, 227.7, 238.7],
+-          ["319", 235.4, 244.3, 238.7, 247.2],
+-          ["320", 244.3, 252.9, 247.2, 254.9],
+-          ["321", 252.9, 261.5, 254.9, 262.5],
+-          ["322", 261.5, 270.1, 262.5, 270.1],
+-          ["323", 270.1, 278.7, 270.1, 277.6],
+-          ["324", 278.7, 287.2, 277.6, 285.2],
+-          ["325", 287.2, 295.8, 285.2, 292.9],
+-          ["326", 295.8, 302.7, 292.9, 299.9],
+-          ["327", 302.7, 310.2, 299.9, 308.4],
+-          ["328A", 310.2, 315.8, 308.4, 312.0],
+-          ["328B", 315.8, 320.2, 312.0, 316.0]
++          ["300A", 39.8, 44.1, 44, 48],
++          ["300B", 44.1, 48.35, 48, 51.65],
++          ["301", 48.35, 56.932, 51.65, 59.85],
++          ["302", 56.932, 65.382, 59.85, 67.001],
++          ["303A", 65.382, 69.064, 67.001, 70.653],
++          ["303B", 69.064, 73.21, 70.653, 74.434],
++          ["310A", 121.85, 126.25, 122.105, 128.266],
++          ["310B", 126.25, 134.944, 128.266, 133.236],
++          ["311", 134.944, 147.198, 133.236, 145.54],
++          ["312", 147.198, 159.926, 145.54, 158.645],
++          ["313", 159.926, 173.375, 158.645, 172.806],
++          ["314", 173.375, 187.269, 172.806, 187.587],
++          ["315", 187.269, 200.665, 187.587, 201.87],
++          ["316", 200.665, 213.279, 201.87, 214.858],
++          ["317", 213.279, 225.417, 214.858, 227],
++          ["318", 225.417, 236.017, 227, 237.983],
++          ["319", 236.017, 244.857, 237.983, 246.598],
++          ["320", 244.857, 253.243, 246.598, 254.477],
++          ["321", 253.243, 261.494, 254.477, 262.201],
++          ["322", 261.494, 270, 262.201, 270],
++          ["323", 270, 278.367, 270, 277.653],
++          ["324", 278.367, 286.641, 277.653, 285.386],
++          ["325", 286.641, 294.991, 285.386, 293.277],
++          ["326", 294.991, 303.355, 293.277, 301.539],
++          ["327", 303.355, 311.85, 301.539, 310.05],
++          ["328A", 311.85, 315.8, 310.05, 312],
++          ["328B", 315.8, 320.2, 312, 316]
+         ]
+       }
+     ],
+@@ -834,6 +1149,7 @@
+       "estimatedRows": 7
+     },
+     "rowRanges": "Zero-based start inclusive, end exclusive. Treads 44 and 70 in one-based viewer numbering are the two cross aisles.",
+-    "blockCoordinates": "Section ID followed by start and end angles at the inner edge, then start and end angles at the outer edge. Degrees clockwise from schematic east in the ellipse frame. Each endpoint pair defines a straight line in plan; the treads intersect that line."
++    "blockCoordinates": "Section ID followed by start and end angles at the inner edge, then start and end angles at the outer edge. Degrees clockwise from schematic east in the ellipse frame. Each endpoint pair defines a straight line in plan; the treads intersect that line.",
++    "chartSHA256": "a7125052c16a30136da8384c624434bbd5b38451cfc1a647f9a1c26c2d32c3e2"
+   }
+ }
+diff --git a/apps/coliseum-mvp/dist/model.js b/apps/coliseum-mvp/dist/model.js
+index 4c5df93..477e52b 100644
+--- a/apps/coliseum-mvp/dist/model.js
++++ b/apps/coliseum-mvp/dist/model.js
+@@ -3,12 +3,12 @@ import {mergeGeometries} from './vendor/BufferGeometryUtils.js';
+ import {buildObservedVenue,checkObservedVenue} from './native-surface.js?v=0.4.5';
+ import {buildHybridVenue,checkHybridVenue} from './hybrid-model.js?v=0.4.6';
+ import {arcadeX,buildEntranceDetails,entranceLayout,terraceX,wingSeatLimit} from './entrance.js?v=0.4.3';
+-import {addBowlAisles,addBowlRowSeats,occupiedArcs,prepareSeating,summarizeBowlSeating} from './seating.js?v=0.4.6';
++import {addBowlAisles,addBowlRowSeats,occupiedArcs,prepareSeating,summarizeBowlSeating} from './seating.js?v=0.4.7';
+ import {createSurfaceIndex} from './surface-index.js?v=0.4.6';
+ import {attachDatum} from './datum.js?v=0.4.6';
+ 
+-export const GENERATOR_VERSION = '0.4.6';
+-export const REFERENCE_GENERATOR_VERSION = '0.4.6';
++export const GENERATOR_VERSION = '0.4.7';
++export const REFERENCE_GENERATOR_VERSION = '0.4.7';
+ const TAU = Math.PI * 2;
+ const lerp = THREE.MathUtils.lerp;
+ const radial = (rx, rz, a, y) => [rx * Math.cos(a), y, rz * Math.sin(a)];
+@@ -249,10 +249,10 @@ function buildReferenceVenue(spec) {
+   const maxCutChange=.012; // radians per tread, model clearance, not survey evidence
+   for(let i=1;i<rowCuts.length;i++)rowCuts[i]=Math.max(rowCuts[i],rowCuts[i-1]-maxCutChange);
+   for(let i=rowCuts.length-2;i>=0;i--)rowCuts[i]=Math.max(rowCuts[i],rowCuts[i+1]-maxCutChange);
+-  const aisleVertices=[];
++  const aisleVertices=[],mountFraction=.72;
+   const seatTransforms=[];const dummy=new THREE.Object3D();
+   for(let row=0;row<terraceCount;row++) {
+-    const r0=radiiAtRow(row),r1=radiiAtRow(row+1),rs=radiiAtRow(row+.72);
++    const r0=radiiAtRow(row),r1=radiiAtRow(row+1),rs=radiiAtRow(row+mountFraction);
+     const y=(row+1)*step;
+     const band=seatingBands.find(({rows})=>row>=rows[0]&&row<rows[1]);
+     const cut0=rowCuts[row],cut1=rowCuts[row+1];
+@@ -261,7 +261,7 @@ function buildReferenceVenue(spec) {
+     ring(bowl,`terrace-${String(row+1).padStart(3,'0')}`,r0,r1,y,step,concrete,{segments,arcs,walk:true});
+     if(band){
+       const clearance=Math.max(cut0,cut1);
+-      addBowlRowSeats(seatTransforms,band,row-band.rows[0]+1,rs,y,occupiedArcs(band,rs,clearance));
++      addBowlRowSeats(seatTransforms,band,row-band.rows[0]+1,rs,y,occupiedArcs(band,rs,clearance),mountFraction);
+       addBowlAisles(aisleVertices,band,r0,r1,y+.006,arcs0,arcs1);
+     }else{
+       ring(circulation,`bowl-cross-aisle-${row+1}`,r0,r1,y+.006,0,slab,{segments,arcs});
+@@ -300,7 +300,8 @@ function buildReferenceVenue(spec) {
+     club:{publishedSeats:clubSeats.publishedClubSeats,renderedSeats:seatTransforms.length-bowlSeatCount,sections:clubSections},
+     renderedSeats:seatTransforms.length,evidence:spec.seatingPlan.evidence
+   };
+-  seats.userData={...seats.userData,seatingSummary};
++  const seatingRows=Object.fromEntries(seatingBands.flatMap(band=>band.blocks.map(block=>[block.id,block.modelRows])));
++  seats.userData={...seats.userData,seatingSummary,rowLayoutFile:'data/seating-rows.json',chartSHA256:spec.seatingPlan.chartSHA256};
+   const backs=new THREE.InstancedMesh(new THREE.BoxGeometry(.45,.52,.075),seatMat,seatTransforms.length);
+   const panGeometry=mergeGeometries([
+     new THREE.BoxGeometry(.45,.075,.38),
+@@ -430,7 +431,7 @@ function buildReferenceVenue(spec) {
+     {name:'Scholarship Club Tower',position:[0,top+3,tz]},
+     {name:'The field',position:[0,2,0]}
+   ];
+-  return {root,components,walkables,navigationSurfaces,navigationWalkables:walkables,colliders,anchors,landmarks,seatCount:seatTransforms.length,seatingSummary,spec};
++  return {root,components,walkables,navigationSurfaces,navigationWalkables:walkables,colliders,anchors,landmarks,seatCount:seatTransforms.length,seatingSummary,seatingRows,spec};
+ }
+ 
+ export function checkModel(model) {
+diff --git a/apps/coliseum-mvp/dist/seating.js b/apps/coliseum-mvp/dist/seating.js
+index 2e12513..0b1a6db 100644
+--- a/apps/coliseum-mvp/dist/seating.js
++++ b/apps/coliseum-mvp/dist/seating.js
+@@ -20,7 +20,7 @@ export function prepareSeating(plan,radiiAtRow) {
+     const blocks=band.blocks.map(([id,a,b,c,d])=>{
+       const number=Number.parseInt(id,10);
+       const width=(wide.some(([first,last])=>number>=first&&number<=last)?20:19)*.0254;
+-      return {id,width,rowRange:plan.sectionRows[id],start:edge(a,c),end:edge(b,d),count:0,renderedRows:0,positionSum:[0,0,0]};
++      return {id,width,rowRange:plan.sectionRows[id],start:edge(a,c),end:edge(b,d),count:0,renderedRows:0,positionSum:[0,0,0],modelRows:[]};
+     });
+     const breaks=blocks.slice(1).flatMap((block,i)=>{
+       const end=blocks[i].end;
+@@ -54,12 +54,12 @@ export function occupiedArcs(band,radii,northOrSouthCut){
+ 
+ const angleRate=([rx,rz],angle)=>Math.hypot(rx*Math.sin(angle),rz*Math.cos(angle));
+ 
+-export function addBowlRowSeats(transforms,band,row,radii,y,arcs) {
++export function addBowlRowSeats(transforms,band,row,radii,y,arcs,mountFraction) {
+   for(const block of band.blocks){
+     if(row<block.rowRange[0]||row>block.rowRange[1])continue;
+     const a=boundaryAngle(block.start,radii,aisleHalfWidth),b=boundaryAngle(block.end,radii,-aisleHalfWidth);
+     const pitch=block.width+.035;
+-    const first=transforms.length;
++    const first=transforms.length,runs=[];
+     for(const [lo,hi] of arcs){
+       const start=Math.max(a,lo),end=Math.min(b,hi);
+       if(end<=start)continue;
+@@ -69,6 +69,8 @@ export function addBowlRowSeats(transforms,band,row,radii,y,arcs) {
+       const da=(end-start)/segments,samples=[0];
+       for(let i=1;i<=segments;i++)samples.push(samples[i-1]+angleRate(radii,start+(i-.5)*da)*da);
+       const arcLength=samples.at(-1),count=Math.floor(arcLength/pitch);
++      if(count<1)continue;
++      runs.push([start,end]);
+       let segment=1;
+       for(let i=0;i<count;i++){
+         const distance=(arcLength-(count-1)*pitch)/2+i*pitch;
+@@ -82,7 +84,11 @@ export function addBowlRowSeats(transforms,band,row,radii,y,arcs) {
+         block.positionSum[2]+=z;
+       }
+     }
+-    if(transforms.length>first)block.renderedRows++;
++    if(transforms.length>first){
++      block.renderedRows++;
++      const j=row-block.rowRange[0],n=block.rowRange[1]-block.rowRange[0]+1;
++      block.modelRows.push({row,depth:[j/n,(j+mountFraction)/n,(j+1)/n],radii,y,runs});
++    }
+   }
+ }
+ 
