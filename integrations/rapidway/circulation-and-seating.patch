@@ -1,0 +1,452 @@
+diff --git a/lib/data/demo/coliseum_demo.dart b/lib/data/demo/coliseum_demo.dart
+index 913140f..939bae1 100644
+--- a/lib/data/demo/coliseum_demo.dart
++++ b/lib/data/demo/coliseum_demo.dart
+@@ -17,7 +17,6 @@ class ColiseumDemo {
+
+   static const id = 'coliseum-model-demo';
+   static const _floorLabels = {
+-    'field': 'Field level',
+     'street': 'Street level',
+     'rim': 'North rim',
+     '100': '100 level',
+@@ -25,6 +24,7 @@ class ColiseumDemo {
+     '300': '300 level',
+   };
+   static const coordinateFrame = 'coliseum-floor-datum-xyz-m';
++  static const routePolicy = 'circulation-only-v1';
+   final NavigationGraph graph;
+   final String modelVersion, chartSHA256;
+   final Map<String, List<num>> _positions;
+@@ -40,6 +40,11 @@ class ColiseumDemo {
+         'Unrecognized Coliseum route coordinate frame',
+       );
+     }
++    if (data['routePolicy'] != routePolicy) {
++      throw const FormatException(
++        'Coliseum routes must use mapped circulation.',
++      );
++    }
+     final waypoints = <String, Waypoint>{};
+     final positions = <String, List<num>>{};
+     for (final node in data['nodes'] as List<dynamic>) {
+@@ -158,6 +163,7 @@ class ColiseumDemo {
+       fragment: jsonEncode({
+         'modelVersion': modelVersion,
+         'frame': coordinateFrame,
++        'routePolicy': routePolicy,
+         'points': points,
+         'start': start,
+         'destination': destination,
+diff --git a/lib/features/navigation/coliseum_journey.dart b/lib/features/navigation/coliseum_journey.dart
+index 24f3da1..dfa01fa 100644
+--- a/lib/features/navigation/coliseum_journey.dart
++++ b/lib/features/navigation/coliseum_journey.dart
+@@ -489,7 +489,8 @@ class _VisitorFlowState extends State<_VisitorFlow> {
+         builder: (_) => RoutePlanSheet(
+           controller: controller,
+           chooseStartOnOpen: _startId != null,
+-          destinationHint: 'Mapped directions end at ${aisle.name}.',
++          destinationHint:
++              'Start at North approach. Mapped directions end at ${aisle.name}; no shortcuts across grass.',
+         ),
+       );
+       if (!mounted) return;
+@@ -580,7 +581,7 @@ class _VisitorFlowState extends State<_VisitorFlow> {
+           24,
+           focus: false,
+           seat: 8,
+-          startId: 'east-plaza',
++          startId: 'north-grounds',
+         ),
+         icon: const Icon(Icons.directions_outlined),
+         label: const Text('Try Coliseum navigation'),
+@@ -726,7 +727,7 @@ class _VisitorFlowState extends State<_VisitorFlow> {
+       else ...[
+         _heading('Preview a route'),
+         _notice(
+-          'Mapped directions end at ${aisle.name}. The 3D walkthrough can show an illustrative approach to your selected seat.',
++          'Mapped directions use the North approach and aisle, not grass. They end at ${aisle.name}. The seat highlight is not a walking path.',
+         ),
+         SwitchListTile(
+           contentPadding: EdgeInsets.zero,
+@@ -744,7 +745,7 @@ class _VisitorFlowState extends State<_VisitorFlow> {
+           _notice(
+             _avoidStairs
+                 ? 'No verified step-free route is available in this pilot. Ask venue staff for directions.'
+-                : 'No route is mapped from that landmark. Try another landmark or ask venue staff.',
++                : 'No mapped circulation route from that landmark. Try North approach or ask venue staff.',
+           ),
+           if (_avoidStairs)
+             Align(
+diff --git a/test/features/coliseum_demo_test.dart b/test/features/coliseum_demo_test.dart
+index 7088f05..c2ab0b1 100644
+--- a/test/features/coliseum_demo_test.dart
++++ b/test/features/coliseum_demo_test.dart
+@@ -21,14 +21,14 @@ void main() {
+       final engine = RouteEngine();
+       final route = engine.findShortestPath(
+         graph,
+-        'east-plaza',
+         'north-grounds',
++        'north-100',
+         RoutePreferences(),
+       );
+       final reverse = engine.findShortestPath(
+         graph,
++        'north-100',
+         'north-grounds',
+-        'east-plaza',
+         RoutePreferences(),
+       );
+       final points = overlayPoints(demo.viewerUri(route));
+@@ -36,9 +36,24 @@ void main() {
+       expect(graph.waypoints['north-grounds']!.position.y, 175);
+       expect(route.hasUnverifiedEdges, isTrue);
+       expect(route.edges.any((edge) => edge.type == EdgeType.stairs), isTrue);
+-      expect(points.first[0], 205);
+-      expect(points.last[1], 175);
+-      expect(graph.waypoints['field']!.position.z, lessThan(0));
++      expect(points.first[1], 175);
++      expect(points.last[1], graph.waypoints['north-100']!.position.y);
++      expect(graph.waypoints.keys.where((id) => id.contains('field')), isEmpty);
++      expect(
++        overlay(demo.viewerUri(route))['routePolicy'],
++        ColiseumDemo.routePolicy,
++      );
++      expect(
++        engine
++            .findShortestPath(
++              graph,
++              'east-plaza',
++              'north-100',
++              RoutePreferences(),
++            )
++            .totalDistanceMeters,
++        double.infinity,
++      );
+       expect(graph.waypoints['north-rim']!.position.z, greaterThan(0));
+       expect(graph.waypoints['east-terrace']!.position.z, 0);
+       expect(overlay(demo.viewerUri(route))['modelVersion'], '0.4.7');
+@@ -81,8 +96,8 @@ void main() {
+     final demo = await ColiseumDemo.load();
+     final route = RouteEngine().findShortestPath(
+       demo.graph,
+-      'east-plaza',
+-      'field',
++      'north-grounds',
++      'north-100',
+       RoutePreferences(stepFree: true),
+     );
+     expect(route.totalDistanceMeters, double.infinity);
+diff --git a/test/features/coliseum_journey_test.dart b/test/features/coliseum_journey_test.dart
+index a5a2212..1242848 100644
+--- a/test/features/coliseum_journey_test.dart
++++ b/test/features/coliseum_journey_test.dart
+@@ -104,7 +104,7 @@ void main() {
+   ) async {
+     await launch(tester);
+     await tap(tester, find.byKey(const Key('try-coliseum-route')));
+-    expect(find.text('Starting at: East approach plaza'), findsOneWidget);
++    expect(find.text('Starting at: North approach'), findsOneWidget);
+     await tap(tester, find.text('Start directions'));
+     await tap(tester, find.text('Open 2D directions'));
+     expect(
+@@ -223,8 +223,12 @@ void main() {
+     expect(find.byKey(const Key('plan-start-north-grounds')), findsOneWidget);
+     await tap(tester, find.byKey(const Key('plan-start-east-plaza')));
+     expect(find.text('From: East approach plaza'), findsOneWidget);
++    expect(find.byKey(const Key('plan-unreachable')), findsOneWidget);
++    expect(find.byKey(const Key('plan-start-navigation')), findsNothing);
++    await tapPlanAction(tester, find.text('Change start'));
++    await tap(tester, find.byKey(const Key('plan-start-north-grounds')));
+     await tapPlanAction(tester, find.byKey(const Key('plan-start-navigation')));
+-    expect(find.text('Last confirmed: East approach plaza'), findsOneWidget);
++    expect(find.text('Last confirmed: North approach'), findsOneWidget);
+     expect(find.text('Section 123A · Row 24 · Seat 8'), findsOneWidget);
+   });
+
+diff --git a/tool/build_coliseum.mjs b/tool/build_coliseum.mjs
+index c8f9972..b7c744d 100644
+--- a/tool/build_coliseum.mjs
++++ b/tool/build_coliseum.mjs
+@@ -27,6 +27,9 @@ const {findSurface,moveAgent}=await import(new URL('navigation.js',source));
+ const {toProjectXYZ}=await import(new URL('datum.js',source));
+ const {boundaryAngle,prepareSeating}=await import(new URL('seating.js',source));
+ const model=buildVenue(spec,{mode:'reference'});
++// Grass and pitch meshes remain visible but must never support a spectator route.
++const routingModel={...model,navigationSurfaces:model.navigationSurfaces.filter(({mesh})=>
++  mesh.parent!==model.components.field&&mesh.name!=='park-ground')};
+ assert.deepEqual(rowIndex.sections,model.seatingRows,'Regenerate the 3D row export before bundling it');
+ const p=spec.parameters,{streetHeight,rimHeight}=p;
+ const datumY=model.datum.viewerOrigin[1],rows=spec.rowConstruction.rows;
+@@ -47,18 +50,15 @@ const aisles=[
+ });
+
+ const anchors=[
+-  ['field','Field level','field',0,.055,-8],
+-  ['east-field','East field apron','field',80,.03,0],
+   ['east-terrace','Peristyle terrace','street',150,streetHeight,0],
+   ['east-plaza','East approach plaza','street',205,streetHeight,0],
+-  ['north-field','North field apron','field',0,0,-35],
+   ...aisles.map(({id,row,name,band})=>[id,name,`${band.level}`,0,row*rise,-radiiAtRow(row-.5)[1]]),
+   ['north-rim','North rim','rim',0,rimHeight,-112],
+   ['north-grounds','North approach','street',0,streetHeight,-175],
+ ];
+ const positions=new Map();
+ const nodes=anchors.map(([id,name,floor,x,nearY,z])=>{
+-  const y=findSurface(model,x,z,nearY);
++  const y=findSurface(routingModel,x,z,nearY);
+   assert(y!==null&&Math.abs(y-nearY)<.15,`Invalid anchor: ${id}`);
+   const pos=new Vector3(x,y,z);
+   positions.set(id,pos);
+@@ -82,7 +82,7 @@ function traverse(from,to,{north}){
+   const samples=[point(pos)];
+   for(let step=1;step<=steps;step++){
+     const oldY=pos.y;
+-    moveAgent(model,pos,dx,dz);
++    moveAgent(routingModel,pos,dx,dz);
+     assert(Math.hypot(pos.x-(from.x+dx*step),pos.z-(from.z+dz*step))<.001,
+       `Model blocked traversal at ${pos.toArray()} heading to ${to.toArray()}`);
+     if(north)assertNorthAisle(pos);
+@@ -93,12 +93,10 @@ function traverse(from,to,{north}){
+   return samples;
+ }
+
+-const north=['north-field',...aisles.map(aisle=>aisle.id),'north-rim','north-grounds'];
++const north=[...aisles.map(aisle=>aisle.id),'north-rim','north-grounds'];
++// No modeled circulation connection links the east plaza to the north seats.
+ const links=[
+-  ['field','east-field',false,false],
+-  ['east-field','east-terrace',true,false],
+   ['east-terrace','east-plaza',false,false],
+-  ['field','north-field',false,false],
+   ...north.slice(1).map((id,i)=>[north[i],id,true,true]),
+ ];
+ const edges=links.map(([from,to,stairs,north])=>{
+@@ -107,11 +105,12 @@ const edges=links.map(([from,to,stairs,north])=>{
+   const length=points.slice(1).reduce((sum,p,i)=>sum+Math.hypot(...p.map((value,j)=>value-points[i][j])),0);
+   return {id:`${from}--${to}`,from,to,length:round(length),stairs,points};
+ });
+-const destinations=['east-plaza','field','east-terrace',...aisles.map(aisle=>aisle.id),'north-rim','north-grounds'];
++const destinations=['east-plaza','east-terrace',...aisles.map(aisle=>aisle.id),'north-rim','north-grounds'];
+ const serialized=`{
+   "modelVersion": ${JSON.stringify(spec.viewerVersion)},
+   "chartSHA256": ${JSON.stringify(chartHash)},
+   "frame": ${JSON.stringify(frame)},
++  "routePolicy": "circulation-only-v1",
+   "nodes": [
+     ${nodes.map(node=>JSON.stringify(node)).join(',\n    ')}
+   ],
+diff --git a/tool/coliseum-viewer/app.js b/tool/coliseum-viewer/app.js
+index 998a39d..9c9debc 100644
+--- a/tool/coliseum-viewer/app.js
++++ b/tool/coliseum-viewer/app.js
+@@ -1,7 +1,7 @@
+ import * as THREE from './vendor/three.module.js';
+ import {OrbitControls} from './vendor/OrbitControls.js';
+ import {buildVenue} from './model.js';
+-import {buildSeatApproach, createTrack, drawPath, nearbySeating, readPreview, ticketFocus} from './route-overlay.js';
++import {applySeatEmphasis, createTrack, drawPath, readPreview, ticketFocus} from './route-overlay.js';
+
+ const $ = id => document.getElementById(id);
+
+@@ -39,16 +39,32 @@ async function main() {
+   controls.minDistance = 2.5;
+   controls.maxDistance = 2100;
+   const focus = ticketFocus(model, preview, scene);
++  applySeatEmphasis(model, preview.section);
++  const ticketLabel = $('ticket-label');
++  const labelAnchor = focus?.target.clone().add(new THREE.Vector3(0, focus.entry ? 1.55 : 2.8, 0));
++  const projected = new THREE.Vector3();
++  if (focus) {
++    ticketLabel.textContent = `Section ${preview.section}` +
++      (focus.entry ? ` · Row ${preview.row}` : '') + (focus.seat ? ` · Seat ${preview.seat}` : '');
++  }
++  function placeTicketLabel(camera) {
++    if (!labelAnchor) return;
++    projected.copy(labelAnchor).project(camera);
++    const visible = Math.abs(projected.x) < .92 && Math.abs(projected.y) < .94 &&
++      projected.z > -1 && projected.z < 1;
++    ticketLabel.hidden = !visible;
++    if (visible) {
++      ticketLabel.style.left = `${(projected.x + 1) * 50}%`;
++      ticketLabel.style.top = `${(1 - projected.y) * 50}%`;
++    }
++  }
+   const street = model.datum.viewerOrigin[1];
+   const points = (preview.points ?? []).map(([east, north, up]) =>
+     new THREE.Vector3(east, up + street, -north));
+-  const approach = buildSeatApproach(model, preview, focus, points.at(-1));
+-  const stadiumTrack = createTrack(points);
+-  const track = createTrack([...points, ...approach.slice(1)]);
++  // Playback stops at the last mapped aisle landmark. The seat is highlighted
++  // visually, but no unverified aisle-to-chair path is drawn or traversed.
++  const track = createTrack(points);
+   const routeLine = drawPath(scene, points, {color: '#08bca4', radius: .68});
+-  const rowLine = drawPath(scene, approach, {color: '#ffc149', radius: .17, dashed: true});
+-  const closeSeats = nearbySeating(model, preview);
+-  scene.add(closeSeats);
+   const duration = Math.max(10, Math.min(30, track.length / 5));
+   let view, playing = false, progress = 0, previous = null, dirty = true;
+   let lastRender = -Infinity;
+@@ -58,14 +74,10 @@ async function main() {
+     if (view === next) return;
+     view = next;
+     controls.enabled = next !== 'walk';
+-    // Render only the nearby model chairs in first person so long routes
+-    // do not redraw the entire seating inventory on every playback frame.
+-    model.components.seats.visible = next !== 'walk';
+-    closeSeats.visible = next === 'walk';
++    // The same dimmed seat inventory remains visible in orbit and walkthrough.
+     $('overview').setAttribute('aria-pressed', String(next === 'overview'));
+     $('ticket-view').setAttribute('aria-pressed', String(next === 'ticket'));
+     if (routeLine) routeLine.visible = next !== 'ticket';
+-    if (rowLine) rowLine.visible = next !== 'ticket';
+   }
+
+   function overview() {
+@@ -99,10 +111,8 @@ async function main() {
+     $('restart').disabled = progress === 0;
+     slider.value = Math.round(progress * 1000);
+     const next = progress === 1
+-      ? approach.length ? 'Arrived at the modeled seat' : 'Arrived at the mapped aisle'
+-      : approach.length && progress * track.length >= stadiumTrack.length
+-        ? 'Illustrative approach to the seat'
+-        : playing ? 'Following the modeled route' : progress > 0 ? 'Walkthrough paused' : 'Simulated walkthrough';
++      ? 'Arrived at the mapped aisle. Follow row signs or ask staff for the seat.'
++      : playing ? 'Following the modeled route' : progress > 0 ? 'Walkthrough paused' : 'Simulated walkthrough';
+     if (status.textContent !== next) status.textContent = next;
+   }
+
+@@ -120,8 +130,8 @@ async function main() {
+     const foot = track.at(distance);
+     const ahead = track.at(Math.min(distance + 2, track.length));
+     eye.position.copy(foot).add(new THREE.Vector3(0, 1.6, 0));
+-    if (distance >= track.length - .35 && approach.length) {
+-      eye.lookAt(focus.seat);
++    if (distance >= track.length - .35 && focus) {
++      eye.lookAt(focus.target);
+     } else {
+       if (ahead.distanceToSquared(foot) < .02) {
+         ahead.sub(track.at(Math.max(0, distance - 1))).add(foot);
+@@ -186,7 +196,9 @@ async function main() {
+     }
+     if (view !== 'walk' && controls.update()) dirty = true;
+     if (dirty && time - lastRender >= 40) {
+-      renderer.render(scene, view === 'walk' ? eye : orbit);
++      const camera = view === 'walk' ? eye : orbit;
++      renderer.render(scene, camera);
++      placeTicketLabel(camera);
+       dirty = false;
+       lastRender = time;
+     }
+diff --git a/tool/coliseum-viewer/index.html b/tool/coliseum-viewer/index.html
+index 28bd0ab..57b7285 100644
+--- a/tool/coliseum-viewer/index.html
++++ b/tool/coliseum-viewer/index.html
+@@ -15,6 +15,7 @@
+       <button id="ticket-view" type="button" aria-pressed="false" hidden>Seat</button>
+     </div>
+     <p id="loading" role="status">Loading Coliseum model…</p>
++    <div id="ticket-label" hidden></div>
+     <section id="walkthrough" aria-label="Simulated walkthrough" hidden>
+       <p id="status" role="status"></p>
+       <div class="playback">
+diff --git a/tool/coliseum-viewer/route-overlay.js b/tool/coliseum-viewer/route-overlay.js
+index 9fa1700..b476953 100644
+--- a/tool/coliseum-viewer/route-overlay.js
++++ b/tool/coliseum-viewer/route-overlay.js
+@@ -1,5 +1,4 @@
+ import * as THREE from './vendor/three.module.js';
+-import {findSurface} from './navigation.js';
+
+ export function readPreview(hash, modelVersion) {
+   if (!hash) return {};
+@@ -7,6 +6,7 @@ export function readPreview(hash, modelVersion) {
+   if (preview?.modelVersion !== modelVersion ||
+       preview.frame !== 'coliseum-floor-datum-xyz-m' ||
+       !Array.isArray(preview.points) || preview.points.length > 2500 ||
++      (preview.points.length && preview.routePolicy !== 'circulation-only-v1') ||
+       !preview.points.every(p => Array.isArray(p) && p.length === 3 && p.every(Number.isFinite))) {
+     throw new Error('This preview does not match the bundled Coliseum model.');
+   }
+@@ -39,43 +39,33 @@ export function ticketFocus(model, {section, row, seat}, scene) {
+   return focus;
+ }
+
+-function rowPoint(row, angle, inward) {
+-  return new THREE.Vector3((row.radii[0] - inward) * Math.cos(angle), row.y,
+-    (row.radii[1] - inward) * Math.sin(angle));
++export function sectionSeatRanges(model, section) {
++  if (!section) return [];
++  const rows = model.seatingRows?.[section];
++  if (rows?.length) return rows;
++  // Club seats follow all bowl seats, in the same order as the summary.
++  let firstSeatIndex = model.seatCount;
++  for (const club of [...model.seatingSummary.club.sections].reverse()) {
++    firstSeatIndex -= club.renderedSeats;
++    if (club.id === section) return [{firstSeatIndex, seatCount: club.renderedSeats}];
++  }
++  return [];
+ }
+
+-export function buildSeatApproach(model, preview, focus, lastPoint) {
+-  // Only the six mapped north sections have an aisle connection. The last
+-  // piece follows the modeled row in front of its chairs as an illustration.
+-  if (!focus?.seat || !lastPoint || Math.abs(lastPoint.x) > .1 ||
+-      !/^north-(100|200|300)$/.test(preview.destinationId ?? '')) return [];
+-  const row = focus.entry;
+-  const north = 1.5 * Math.PI;
+-  const entry = rowPoint(row, north, .3);
+-  const steps = Math.max(1, Math.ceil(Math.abs(entry.z - lastPoint.z) / .35));
+-  const points = [lastPoint.clone()];
+-  let height = lastPoint.y;
+-  for (let i = 1; i < steps; i++) {
+-    const fraction = i / steps;
+-    const z = THREE.MathUtils.lerp(lastPoint.z, entry.z, fraction);
+-    const expectedHeight = THREE.MathUtils.lerp(lastPoint.y, entry.y, fraction);
+-    const y = findSurface(model, 0, z, expectedHeight);
+-    if (y == null || Math.abs(y - height) > .8) return [];
+-    points.push(new THREE.Vector3(0, y, z));
+-    height = y;
++export function applySeatEmphasis(model, section) {
++  const ranges = sectionSeatRanges(model, section);
++  if (!ranges.length) return;
++  const colors = new Float32Array(model.seatCount * 3).fill(.27);
++  for (const {firstSeatIndex, seatCount} of ranges) {
++    colors.fill(1, firstSeatIndex * 3, (firstSeatIndex + seatCount) * 3);
+   }
+-  if (Math.abs(entry.y - height) > .8) return [];
+-  const angle = Math.atan2(focus.seat.z / row.radii[1], focus.seat.x / row.radii[0]) + 2 * Math.PI;
+-  const intervals = Math.max(2, Math.ceil(Math.abs(angle - north) * row.radii[0] / .35));
+-  for (let i = 0; i <= intervals; i++) {
+-    points.push(rowPoint(row, THREE.MathUtils.lerp(north, angle, i / intervals), .3));
++  // Keep all instanced seats and their positions. Both parts of each seat use
++  // the same color mask, without spawning a separate mesh for every chair.
++  for (const seats of model.components.seats.children) {
++    if (seats.isInstancedMesh && seats.count === model.seatCount) {
++      seats.instanceColor = new THREE.InstancedBufferAttribute(colors, 3);
++    }
+   }
+-  return points;
+-}
+-
+-export function nearbySeating(model, {section, row}) {
+-  const rows = model.seatingRows?.[section]?.filter(entry => Math.abs(entry.row - row) <= 2) ?? [];
+-  return copyChairs(model, rows);
+ }
+
+ function copyChairs(model, rows, highlightMaterial) {
+diff --git a/tool/coliseum-viewer/style.css b/tool/coliseum-viewer/style.css
+index be65e01..9a37b9e 100644
+--- a/tool/coliseum-viewer/style.css
++++ b/tool/coliseum-viewer/style.css
+@@ -12,6 +12,7 @@ button:focus-visible, input:focus-visible { outline: 3px solid #0a7762; outline-
+ #loading { position: absolute; z-index: 1; inset: 45% 12px auto; margin: 0; padding: 12px; text-align: center; background: #ffffffed; border-radius: 10px; }
+ #walkthrough { position: absolute; bottom: 12px; left: 12px; right: 12px; z-index: 1; width: min(500px, calc(100% - 24px)); margin-inline: auto; padding: 12px; background: #fffffff5; box-shadow: 0 2px 12px #15273724; border-radius: 12px; }
+ #status { margin: 0 0 8px; min-height: 1.3em; }
++#ticket-label { position: absolute; z-index: 1; transform: translate(-50%, -100%); pointer-events: none; max-width: calc(100% - 24px); padding: 6px 10px; border-radius: 8px; border: 1px solid #ffc13f; background: #172820ed; color: white; font-weight: 650; text-align: center; box-shadow: 0 2px 8px #0005; }
+ .playback { display: flex; gap: 8px; margin-bottom: 8px; }
+ label { display: block; font-size: .85rem; }
+ input { display: block; width: 100%; margin: 0; min-height: 30px; accent-color: #08634f; }

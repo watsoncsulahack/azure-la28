@@ -38,28 +38,30 @@ mkdir -p "$model_tmp/$app/scripts"
 cp "$kit_dir/export-seating-rows.mjs" "$model_tmp/$app/scripts/"
 node "$model_tmp/$app/scripts/export-seating-rows.mjs"
 
-patch="$kit_dir/rapidway-a4a041c5.patch"
-pilot_patch="$kit_dir/reusable-venue-pilot.patch"
-navigation_patch="$kit_dir/navigation-demo.patch"
-# Higher layers edit files added or modified by earlier layers.
-if ! git -C "$rapidway" apply --reverse --check "$navigation_patch" 2>/dev/null; then
-  if ! git -C "$rapidway" apply --reverse --check "$pilot_patch" 2>/dev/null; then
-    if ! git -C "$rapidway" apply --unidiff-zero --reverse --check "$patch" 2>/dev/null; then
-      if ! git -C "$rapidway" apply --unidiff-zero "$patch"; then
-        printf 'The RapidWay patch needs the a4a041c5 capstone source snapshot.\n' >&2
-        exit 1
-      fi
-    fi
-    if ! git -C "$rapidway" apply "$pilot_patch"; then
-      printf 'The reusable venue pilot patch conflicts with the RapidWay checkout.\n' >&2
-      exit 1
-    fi
+patches=(rapidway-a4a041c5.patch reusable-venue-pilot.patch navigation-demo.patch circulation-and-seating.patch)
+apply_layer() {
+  local i=$1
+  shift
+  local -a options=()
+  if (( i == 0 )); then options+=(--unidiff-zero); fi
+  git -C "$rapidway" apply "${options[@]}" "$@" "$kit_dir/${patches[i]}"
+}
+
+# Higher layers edit files added or modified by earlier layers. Find the
+# most recent applied layer before trying to add the remaining patches.
+start=0
+for ((i=${#patches[@]}-1; i>=0; i--)); do
+  if apply_layer "$i" --reverse --check 2>/dev/null; then
+    start=$((i+1))
+    break
   fi
-  if ! git -C "$rapidway" apply "$navigation_patch"; then
-    printf 'The navigation/demo patch conflicts with the RapidWay checkout.\n' >&2
+done
+for ((i=start; i<${#patches[@]}; i++)); do
+  if ! apply_layer "$i"; then
+    printf 'Could not apply %s. Use a clean a4a041c5 capstone checkout.\n' "${patches[i]}" >&2
     exit 1
   fi
-fi
+done
 
 COLISEUM_DIST="$model_tmp/$app/dist" node "$rapidway/tool/build_coliseum.mjs" --write
 COLISEUM_DIST="$model_tmp/$app/dist" node "$rapidway/tool/build_coliseum.mjs"

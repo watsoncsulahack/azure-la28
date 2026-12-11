@@ -6,6 +6,7 @@ assert(source && output, 'Usage: node export-street-preview.mjs ROUTE_DATA OUTPU
 const routeData = JSON.parse(await readFile(source, 'utf8'));
 assert.equal(routeData.modelVersion, '0.4.7');
 assert.equal(routeData.frame, 'coliseum-floor-datum-xyz-m');
+assert.equal(routeData.routePolicy, 'circulation-only-v1');
 
 // Only export the curated, same-floor East Plaza → Peristyle segment.
 // The generic preview intentionally does not adopt the seating inventory or
