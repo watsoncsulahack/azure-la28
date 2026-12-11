@@ -167,10 +167,18 @@ index 7088f05..c2ab0b1 100644
      );
      expect(route.totalDistanceMeters, double.infinity);
 diff --git a/test/features/coliseum_journey_test.dart b/test/features/coliseum_journey_test.dart
-index a5a2212..1242848 100644
+index a5a2212..92db36f 100644
 --- a/test/features/coliseum_journey_test.dart
 +++ b/test/features/coliseum_journey_test.dart
-@@ -104,7 +104,7 @@ void main() {
+@@ -10,6 +10,7 @@ import 'package:rapidway/features/navigation/coliseum_journey.dart';
+ import 'package:rapidway/features/navigation/coliseum_map_2d.dart';
+ import 'package:rapidway/features/navigation/coliseum_map_painter.dart';
+ import 'package:rapidway/features/navigation/coliseum_viewer.dart';
++import 'package:rapidway/features/navigation/route_plan_sheet.dart';
+ import 'package:rapidway/features/navigation/cob140a_3d_view.dart';
+ import 'package:rapidway/features/mapper/venue_repository.dart';
+ import 'package:rapidway/main.dart';
+@@ -104,7 +105,7 @@ void main() {
    ) async {
      await launch(tester);
      await tap(tester, find.byKey(const Key('try-coliseum-route')));
@@ -179,13 +187,14 @@ index a5a2212..1242848 100644
      await tap(tester, find.text('Start directions'));
      await tap(tester, find.text('Open 2D directions'));
      expect(
-@@ -223,8 +223,12 @@ void main() {
+@@ -223,8 +224,13 @@ void main() {
      expect(find.byKey(const Key('plan-start-north-grounds')), findsOneWidget);
      await tap(tester, find.byKey(const Key('plan-start-east-plaza')));
      expect(find.text('From: East approach plaza'), findsOneWidget);
-+    expect(find.byKey(const Key('plan-unreachable')), findsOneWidget);
++    final planner = tester.widget<RoutePlanSheet>(find.byType(RoutePlanSheet));
++    expect(planner.controller.route!.totalDistanceMeters, double.infinity);
 +    expect(find.byKey(const Key('plan-start-navigation')), findsNothing);
-+    await tapPlanAction(tester, find.text('Change start'));
++    await tap(tester, find.text('Change start'));
 +    await tap(tester, find.byKey(const Key('plan-start-north-grounds')));
      await tapPlanAction(tester, find.byKey(const Key('plan-start-navigation')));
 -    expect(find.text('Last confirmed: East approach plaza'), findsOneWidget);
