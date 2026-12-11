@@ -275,7 +275,7 @@ index c8f9972..b7c744d 100644
      ${nodes.map(node=>JSON.stringify(node)).join(',\n    ')}
    ],
 diff --git a/tool/coliseum-viewer/app.js b/tool/coliseum-viewer/app.js
-index 998a39d..9c9debc 100644
+index 998a39d..e1ffa74 100644
 --- a/tool/coliseum-viewer/app.js
 +++ b/tool/coliseum-viewer/app.js
 @@ -1,7 +1,7 @@
@@ -287,7 +287,7 @@ index 998a39d..9c9debc 100644
 
  const $ = id => document.getElementById(id);
 
-@@ -39,16 +39,32 @@ async function main() {
+@@ -39,33 +39,49 @@ async function main() {
    controls.minDistance = 2.5;
    controls.maxDistance = 2100;
    const focus = ticketFocus(model, preview, scene);
@@ -326,7 +326,13 @@ index 998a39d..9c9debc 100644
    const duration = Math.max(10, Math.min(30, track.length / 5));
    let view, playing = false, progress = 0, previous = null, dirty = true;
    let lastRender = -Infinity;
-@@ -58,14 +74,10 @@ async function main() {
++  // OrbitControls can consume a pinch update in its pointer handler before
++  // the render loop runs. Invalidate on the actual camera change, not just
++  // on subsequent damping updates.
++  controls.addEventListener('change', () => { dirty = true; });
+
+   function setView(next) {
+     dirty = true;
      if (view === next) return;
      view = next;
      controls.enabled = next !== 'walk';
@@ -342,7 +348,7 @@ index 998a39d..9c9debc 100644
    }
 
    function overview() {
-@@ -99,10 +111,8 @@ async function main() {
+@@ -99,10 +115,8 @@ async function main() {
      $('restart').disabled = progress === 0;
      slider.value = Math.round(progress * 1000);
      const next = progress === 1
@@ -355,7 +361,7 @@ index 998a39d..9c9debc 100644
      if (status.textContent !== next) status.textContent = next;
    }
 
-@@ -120,8 +130,8 @@ async function main() {
+@@ -120,8 +134,8 @@ async function main() {
      const foot = track.at(distance);
      const ahead = track.at(Math.min(distance + 2, track.length));
      eye.position.copy(foot).add(new THREE.Vector3(0, 1.6, 0));
@@ -366,7 +372,7 @@ index 998a39d..9c9debc 100644
      } else {
        if (ahead.distanceToSquared(foot) < .02) {
          ahead.sub(track.at(Math.max(0, distance - 1))).add(foot);
-@@ -186,7 +196,9 @@ async function main() {
+@@ -186,7 +200,9 @@ async function main() {
      }
      if (view !== 'walk' && controls.update()) dirty = true;
      if (dirty && time - lastRender >= 40) {
