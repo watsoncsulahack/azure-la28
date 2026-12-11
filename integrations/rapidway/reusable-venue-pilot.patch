@@ -538,10 +538,10 @@ index 663800b..7f2fd58 100644
          key: const Key('venue-paint'),
 diff --git a/test/features/reusable_venue_pilot_test.dart b/test/features/reusable_venue_pilot_test.dart
 new file mode 100644
-index 0000000..52d3b9c
+index 0000000..a4ff496
 --- /dev/null
 +++ b/test/features/reusable_venue_pilot_test.dart
-@@ -0,0 +1,143 @@
+@@ -0,0 +1,146 @@
 +import 'dart:convert';
 +import 'dart:io';
 +
@@ -679,6 +679,9 @@ index 0000000..52d3b9c
 +    await _tap(tester, find.text('Step-free route'));
 +    expect(_key('plan-unreachable'), findsOneWidget);
 +    expect(_key('plan-start-navigation'), findsNothing);
++    if (find.text('Step-free route').evaluate().isEmpty) {
++      await _tap(tester, find.text('Route preferences'));
++    }
 +    await _tap(tester, find.text('Step-free route'));
 +    await _tap(tester, _key('plan-start-navigation'));
 +    expect(find.byType(GuidanceScreen), findsOneWidget);

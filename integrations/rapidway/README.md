@@ -37,3 +37,7 @@ flutter test --no-pub
 ```
 
 The pilot is single-floor and local only. It does not add arbitrary GLB import, surveyed alignment, verified stadium routes, or cloud publication.
+
+## Android CI export
+
+The Azure LA28 workflow on `build/rapidway-pilot` builds a debug APK with Flutter 3.50.3. It expects a temporary, authorized archive of the capstone snapshot as `RW_PILOT_SOURCE_0` through `RW_PILOT_SOURCE_6` (base64, 44,000-character chunks; the archive digest is pinned in the workflow). The public repository does not contain the capstone archive. CI uploads only a GPG-encrypted APK; the person provisioning the build supplies `RW_PILOT_APK_PASSPHRASE` and retains it for local decryption. Remove the temporary secrets after the build. Debug APKs are for sideloading and are not production-signed.
