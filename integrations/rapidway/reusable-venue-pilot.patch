@@ -1,0 +1,703 @@
+diff --git a/lib/core/models/coordinate.dart b/lib/core/models/coordinate.dart
+index cd51761..9785e2d 100644
+--- a/lib/core/models/coordinate.dart
++++ b/lib/core/models/coordinate.dart
+@@ -28,9 +28,9 @@ class SpatialCoordinate {
+   /// Creates a [SpatialCoordinate] from JSON.
+   factory SpatialCoordinate.fromJson(Map<String, dynamic> json) {
+     return SpatialCoordinate(
+-      x: json['x'] as double,
+-      y: json['y'] as double,
+-      z: json['z'] as double,
++      x: (json['x'] as num).toDouble(),
++      y: (json['y'] as num).toDouble(),
++      z: (json['z'] as num).toDouble(),
+     );
+   }
+
+diff --git a/lib/core/models/navigation_edge.dart b/lib/core/models/navigation_edge.dart
+index 4d42c8f..e6a1903 100644
+--- a/lib/core/models/navigation_edge.dart
++++ b/lib/core/models/navigation_edge.dart
+@@ -77,8 +77,8 @@ class NavigationEdge {
+       venueId: json['venueId'] as String,
+       fromWaypointId: json['fromWaypointId'] as String,
+       toWaypointId: json['toWaypointId'] as String,
+-      distanceMeters: json['distanceMeters'] as double,
+-      gradePercent: json['gradePercent'] as double?,
++      distanceMeters: (json['distanceMeters'] as num).toDouble(),
++      gradePercent: (json['gradePercent'] as num?)?.toDouble(),
+       type: EdgeType.values.byName(json['type'] as String),
+       isBidirectional: json['isBidirectional'] as bool,
+       isOpen: json['isOpen'] as bool,
+diff --git a/lib/features/mapper/deployment_screen.dart b/lib/features/mapper/deployment_screen.dart
+index c93ac5b..ec99b43 100644
+--- a/lib/features/mapper/deployment_screen.dart
++++ b/lib/features/mapper/deployment_screen.dart
+@@ -82,7 +82,10 @@ class _DeploymentScreenState extends State<DeploymentScreen> {
+       navigation = NavigationController(
+         graph,
+         requireExplicitStart:
+-            graph.venue.id == cob140aDemoId || generatedSeating.isNotEmpty,
++            graph.venue.id == cob140aDemoId ||
++            generatedSeating.isNotEmpty ||
++            (package?.hasSpatialPreview ?? false),
++        hasSpatialPreview: package?.hasSpatialPreview ?? false,
+         generatedSeatingWaypoints: generatedSeating,
+         accessibleSeatingAreas: {
+           if (package != null)
+@@ -168,7 +171,8 @@ class _DeploymentScreenState extends State<DeploymentScreen> {
+       },
+       onImport: (source) async {
+         final value = VenuePackage.importJson(source);
+-        await saveActivate(value);
++        // New preview packages stage a draft; preserve legacy v1 import behavior.
++        if (!value.hasSpatialPreview) await saveActivate(value);
+         if (mounted) mapper.load(value);
+       },
+     ),
+@@ -299,7 +303,8 @@ class _DeploymentScreenState extends State<DeploymentScreen> {
+                         GuidanceScreen(
+                           key: ObjectKey(navigation),
+                           controller: navigation,
+-                          localSurvey: active != null,
++                          localSurvey:
++                              active != null && !navigation.hasSpatialPreview,
+                           onExit: () => setState(() => tab = 0),
+                         ),
+                       _ => NavigationScreen(
+diff --git a/lib/features/mapper/mapper_screen.dart b/lib/features/mapper/mapper_screen.dart
+index 9ad5454..7e414a6 100644
+--- a/lib/features/mapper/mapper_screen.dart
++++ b/lib/features/mapper/mapper_screen.dart
+@@ -9,7 +9,6 @@ import 'package:flutter/services.dart';
+ import 'package:material_ui/material_ui.dart';
+
+ import '../../core/models/models.dart';
+-import '../../core/routing/route_engine.dart';
+ import '../../design/rapidway_design.dart';
+ import '../camera/camera_panel.dart';
+ import '../camera/camera_service.dart';
+@@ -961,27 +960,26 @@ class _MapperScreenState extends State<MapperScreen>
+       return;
+     }
+     final draft = mapper.draft!;
+-    final entrance = draft.graph.waypoints.values
+-        .where((w) => w.type == WaypointType.entrance)
+-        .firstOrNull;
+-    final active = draft.graph.destinations.values
+-        .where((d) => d.isActive)
+-        .toList();
+-    final reachable = entrance == null
+-        ? 0
+-        : active
+-              .where(
+-                (d) => RouteEngine()
+-                    .findShortestPath(
+-                      draft.graph,
+-                      entrance.id,
+-                      d.waypointId,
+-                      RoutePreferences(),
+-                    )
+-                    .totalDistanceMeters
+-                    .isFinite,
+-              )
+-              .length;
++    final entrances = draft.graph.waypoints.values
++        .where((w) => w.type == WaypointType.entrance);
++    final active = draft.graph.destinations.values.where((d) => d.isActive);
++    // Candidate reachability (not accessibility), respecting closures and
++    // edge direction. The preview reviews all entrances in one traversal.
++    final starts = draft.hasSpatialPreview ? entrances : entrances.take(1);
++    final reached = starts.map((w) => w.id).toSet();
++    final pending = reached.toList();
++    for (var i = 0; i < pending.length; i++) {
++      final id = pending[i];
++      for (final edge in draft.graph.getOutgoingEdges(id)) {
++        if (!edge.isOpen) continue;
++        final next = edge.fromWaypointId == id
++            ? edge.toWaypointId
++            : edge.fromWaypointId;
++        if (reached.add(next)) pending.add(next);
++      }
++    }
++    final unreachable = active.where((d) => !reached.contains(d.waypointId));
++    final reachable = active.length - unreachable.length;
+     await showModalBottomSheet<void>(
+       context: context,
+       isScrollControlled: true,
+@@ -1015,9 +1013,18 @@ class _MapperScreenState extends State<MapperScreen>
+             const Divider(height: 32),
+             const Text('Package schema and graph references: valid'),
+             Text(
+-              'From first entrance: $reachable / ${active.length} active destinations reachable',
++              '${draft.hasSpatialPreview ? 'From any entrance' : 'From first entrance'}: '
++              '$reachable / ${active.length} active destinations reachable',
+             ),
+-            if (entrance == null)
++            if (draft.hasSpatialPreview) ...[
++              if (unreachable.isNotEmpty)
++                Text('Unreachable: ${unreachable.take(10).map((d) => d.name).join(', ')}'
++                    '${unreachable.length > 10 ? ' …' : ''}'),
++              const Text(
++                'Schematic 3D graph only. Reachability does not establish accessibility.',
++              ),
++            ],
++            if (entrances.isEmpty)
+               const Text(
+                 'No entrance registered. Choose a starting waypoint manually.',
+               ),
+@@ -1028,6 +1035,9 @@ class _MapperScreenState extends State<MapperScreen>
+             const Text(
+               'Saves to this device/browser only. Export JSON for transfer or backup.',
+             ),
++            if (draft.hasSpatialPreview &&
++                widget.saved.any((v) => v.graph.venue.id == draft.graph.venue.id))
++              const Text('Deploying replaces the saved local package with this venue ID.'),
+             const SizedBox(height: 24),
+             FilledButton(
+               onPressed: () {
+@@ -1708,6 +1718,8 @@ class _MapperScreenState extends State<MapperScreen>
+       if (message != null)
+         Text(message!, style: const TextStyle(color: Colors.red)),
+       if (draft != null) ...[
++        if (draft.hasSpatialPreview)
++          const Text('Schematic graph preview · review changes before activating.'),
+         ExpansionTile(
+           title: const Text('Survey details & recorded metrics'),
+           children: [
+@@ -1741,8 +1753,14 @@ class _MapperScreenState extends State<MapperScreen>
+               child: const Text('Seating generator'),
+             ),
+             FilledButton(
+-              onPressed: busy ? null : () => run(deploy),
+-              child: const Text('Save and activate'),
++              onPressed: busy
++                  ? null
++                  : draft.hasSpatialPreview
++                  ? review
++                  : () => run(deploy),
++              child: Text(
++                draft.hasSpatialPreview ? 'Review before activation' : 'Save and activate',
++              ),
+             ),
+             OutlinedButton(
+               onPressed: busy ? null : export,
+diff --git a/lib/features/mapper/venue_package.dart b/lib/features/mapper/venue_package.dart
+index f8402bc..a3ac69e 100644
+--- a/lib/features/mapper/venue_package.dart
++++ b/lib/features/mapper/venue_package.dart
+@@ -26,6 +26,7 @@ class VenuePackage {
+     required this.createdAt,
+     required this.updatedAt,
+     this.firstRouteAt,
++    this.spatialPreviewFrame,
+     Map<String, Map<String, dynamic>> waypointMetadata = const {},
+   }) : waypointMetadata = Map.unmodifiable(
+          waypointMetadata.map(
+@@ -35,6 +36,13 @@ class VenuePackage {
+     requiredText(graph.venue.name);
+     requiredText(floorId);
+     requiredText(coordinateReference);
++    if (spatialPreviewFrame != null &&
++        (spatialPreviewFrame != localEnuMetres ||
++            graph.waypoints.values.any((w) => w.floorId != floorId))) {
++      throw ArgumentError(
++        'Graph preview requires local ENU metres and one floor.',
++      );
++    }
+     if (updatedAt.isBefore(createdAt) ||
+         (firstRouteAt?.isBefore(createdAt) ?? false)) {
+       throw ArgumentError('Invalid deployment timestamps.');
+@@ -69,6 +77,11 @@ class VenuePackage {
+       }
+     }
+   }
++  // Versioned opt-in to a graph-only preview, not a surveyed/georeferenced model.
++  static const localEnuMetres = 'local-enu-metres-v1';
++  final String? spatialPreviewFrame;
++  bool get hasSpatialPreview => spatialPreviewFrame != null;
++
+   static const maxPhotoBytes = 2 * 1024 * 1024;
+   static const maxPackageCharacters = 16 * 1024 * 1024;
+   final NavigationGraph graph;
+@@ -93,6 +106,7 @@ class VenuePackage {
+     createdAt: createdAt,
+     updatedAt: updatedAt ?? this.updatedAt,
+     firstRouteAt: firstRouteAt ?? this.firstRouteAt,
++    spatialPreviewFrame: spatialPreviewFrame,
+     waypointMetadata: waypointMetadata ?? this.waypointMetadata,
+   );
+
+@@ -102,6 +116,7 @@ class VenuePackage {
+     'venue': graph.venue.toJson(),
+     'floorId': floorId,
+     'coordinateReference': coordinateReference,
++    if (hasSpatialPreview) 'spatialPreviewFrame': spatialPreviewFrame,
+     'createdAt': createdAt.toUtc().toIso8601String(),
+     'updatedAt': updatedAt.toUtc().toIso8601String(),
+     'firstRouteAt': firstRouteAt?.toUtc().toIso8601String(),
+@@ -149,6 +164,7 @@ class VenuePackage {
+         ),
+         floorId: j['floorId'] as String,
+         coordinateReference: j['coordinateReference'] as String,
++        spatialPreviewFrame: j['spatialPreviewFrame'] as String?,
+         createdAt: DateTime.parse(j['createdAt'] as String),
+         updatedAt: DateTime.parse(j['updatedAt'] as String),
+         firstRouteAt: j['firstRouteAt'] == null
+diff --git a/lib/features/navigation/navigation_controller.dart b/lib/features/navigation/navigation_controller.dart
+index d8d404d..49b6869 100644
+--- a/lib/features/navigation/navigation_controller.dart
++++ b/lib/features/navigation/navigation_controller.dart
+@@ -12,6 +12,7 @@ class NavigationController extends ChangeNotifier {
+     Map<String, String> accessibleSeatingAreas = const {},
+     Set<String> generatedSeatingWaypoints = const {},
+     bool requireExplicitStart = false,
++    this.hasSpatialPreview = false,
+   }) : _accessibleSeatingAreas = Map.unmodifiable(accessibleSeatingAreas),
+        _generatedSeatingWaypoints = Set.unmodifiable(
+          generatedSeatingWaypoints,
+@@ -31,6 +32,8 @@ class NavigationController extends ChangeNotifier {
+   RouteResult? route;
+   String destinationCategory = 'All';
+   bool showClassroom3d = false;
++  final bool hasSpatialPreview;
++  bool showSpatialPreview = false;
+
+   bool get isCob140aDemo => graph.venue.id == cob140aDemoId;
+   bool get routeHasGeneratedSeating =>
+@@ -90,6 +93,17 @@ class NavigationController extends ChangeNotifier {
+     destinations: graph.destinations,
+   );
+
++  // Strict preview packages fail closed, without changing legacy demo routing.
++  late final _verifiedGraph = NavigationGraph(
++    venue: graph.venue,
++    waypoints: graph.waypoints,
++    edges: {
++      for (final edge in graph.edges.values)
++        if (edge.isVerified) edge.id: edge,
++    },
++    destinations: graph.destinations,
++  );
++
+   String routeLength(double distance) =>
+       '${distance.toStringAsFixed(1)} ${isCob140aDemo
+           ? 'schematic units'
+@@ -155,7 +169,11 @@ class NavigationController extends ChangeNotifier {
+     route = startId == null || destination == null
+         ? null
+         : _engine.findShortestPath(
+-            avoidModeledStairs ? _graphWithoutStairs : graph,
++            stepFree && hasSpatialPreview
++                ? _verifiedGraph
++                : avoidModeledStairs
++                ? _graphWithoutStairs
++                : graph,
+             startId!,
+             destination!.waypointId,
+             RoutePreferences(stepFree: stepFree),
+diff --git a/lib/features/navigation/navigation_screen.dart b/lib/features/navigation/navigation_screen.dart
+index e4cba18..4305578 100644
+--- a/lib/features/navigation/navigation_screen.dart
++++ b/lib/features/navigation/navigation_screen.dart
+@@ -178,8 +178,11 @@ class _NavigationScreenState extends State<NavigationScreen> {
+                 ),
+               );
+             }
+-            final classroom3d =
+-                controller.isCob140aDemo && controller.showClassroom3d;
++            final classroom = controller.isCob140aDemo;
++            final classroom3d = classroom && controller.showClassroom3d;
++            final spatialPreview =
++                controller.hasSpatialPreview && controller.showSpatialPreview;
++            final showing3d = classroom3d || spatialPreview;
+             final map = Column(
+               crossAxisAlignment: CrossAxisAlignment.stretch,
+               children: [
+@@ -195,26 +198,36 @@ class _NavigationScreenState extends State<NavigationScreen> {
+                           style: Theme.of(context).textTheme.titleMedium,
+                         ),
+                       ),
+-                      if (controller.isCob140aDemo)
++                      if (classroom || controller.hasSpatialPreview)
+                         SegmentedButton<bool>(
+-                          key: const Key('classroom-view-selector'),
++                          key: classroom
++                              ? const Key('classroom-view-selector')
++                              : const Key('venue-view-selector'),
+                           showSelectedIcon: false,
+-                          segments: const [
++                          segments: [
+                             ButtonSegment(
+                               value: false,
+-                              label: Text('2D'),
+-                              tooltip: 'Classroom 2D map',
++                              label: const Text('2D'),
++                              tooltip: classroom
++                                  ? 'Classroom 2D map'
++                                  : 'Venue 2D map',
+                             ),
+                             ButtonSegment(
+                               value: true,
+-                              label: Text('3D'),
+-                              tooltip: 'Illustrative classroom 3D',
++                              label: const Text('3D'),
++                              tooltip: classroom
++                                  ? 'Illustrative classroom 3D'
++                                  : 'Schematic 3D graph',
+                             ),
+                           ],
+-                          selected: {classroom3d},
+-                          onSelectionChanged: (value) => setState(
+-                            () => controller.showClassroom3d = value.single,
+-                          ),
++                          selected: {showing3d},
++                          onSelectionChanged: (value) => setState(() {
++                            if (classroom) {
++                              controller.showClassroom3d = value.single;
++                            } else {
++                              controller.showSpatialPreview = value.single;
++                            }
++                          }),
+                         )
+                       else
+                         const StatusPill('Schematic'),
+@@ -265,9 +278,10 @@ class _NavigationScreenState extends State<NavigationScreen> {
+                                 accessibleSeatingOnly: accessibleOnly,
+                                 developerMode: developerMode,
+                                 floorId: floor,
++                                spatialPreview: spatialPreview,
+                               ),
+                       ),
+-                      if (constraints.maxWidth < 850 && !classroom3d)
++                      if (constraints.maxWidth < 850 && !showing3d)
+                         Positioned(
+                           left: 16,
+                           top: 16,
+@@ -301,10 +315,14 @@ class _NavigationScreenState extends State<NavigationScreen> {
+                           bottom: 32,
+                           left: 16,
+                           child: StatusPill(
+-                            floor ??
+-                                (widget.synthetic
+-                                    ? 'Illustrative · unverified'
+-                                    : 'Local survey · unverified'),
++                            controller.hasSpatialPreview
++                                ? (spatialPreview
++                                      ? 'Schematic 3D graph'
++                                      : 'Schematic · local package')
++                                : floor ??
++                                    (widget.synthetic
++                                        ? 'Illustrative · unverified'
++                                        : 'Local survey · unverified'),
+                           ),
+                         ),
+                     ],
+@@ -691,7 +709,9 @@ class _NavigationScreenState extends State<NavigationScreen> {
+         visualDensity: compact ? VisualDensity.standard : null,
+         title: const Text('Step-free route'),
+         subtitle: Text(
+-          controller.isCob140aDemo
++          controller.hasSpatialPreview
++              ? 'Requires verified links and known walking grades; excludes stairs'
++              : controller.isCob140aDemo
+               ? 'Requires known grades and excludes stairs'
+               : 'Uses recorded stairs and grade data',
+         ),
+@@ -792,6 +812,9 @@ class _NavigationScreenState extends State<NavigationScreen> {
+   }
+
+   String get _unavailableRoute {
++    if (controller.hasSpatialPreview && controller.stepFree) {
++      return 'No route meets verified step-free requirements.';
++    }
+     if (controller.isCob140aDemo && controller.stepFree) {
+       return 'No step-free route. All classroom connection grades are unknown.';
+     }
+@@ -843,7 +866,9 @@ class _NavigationScreenState extends State<NavigationScreen> {
+         const Text('Choose a starting location.')
+       else if (!result.totalDistanceMeters.isFinite)
+         Text(
+-          controller.isCob140aDemo ? _unavailableRoute : 'No route available. Try another starting waypoint or preference.',
++          controller.isCob140aDemo || controller.hasSpatialPreview
++              ? _unavailableRoute
++              : 'No route available. Try another starting waypoint or preference.',
+           key: const Key('unreachable-route'),
+         )
+       else ...[
+@@ -892,6 +917,8 @@ class _NavigationScreenState extends State<NavigationScreen> {
+         ? 'candidate route'
+         : controller.routeHasGeneratedSeating
+         ? 'generated seating geometry'
++        : controller.hasSpatialPreview
++        ? 'schematic package distance'
+         : widget.synthetic
+         ? 'synthetic distance'
+         : 'recorded path distance'}',
+diff --git a/lib/features/navigation/route_plan_sheet.dart b/lib/features/navigation/route_plan_sheet.dart
+index cdc73a3..791758b 100644
+--- a/lib/features/navigation/route_plan_sheet.dart
++++ b/lib/features/navigation/route_plan_sheet.dart
+@@ -165,8 +165,10 @@ class _RoutePlanSheetState extends State<RoutePlanSheet> {
+                   SwitchListTile(
+                     contentPadding: EdgeInsets.zero,
+                     title: const Text('Step-free route'),
+-                    subtitle: const Text(
+-                      'Requires known grades and excludes stairs',
++                    subtitle: Text(
++                      c.hasSpatialPreview
++                          ? 'Requires verified links and known walking grades; excludes stairs'
++                          : 'Requires known grades and excludes stairs',
+                     ),
+                     value: c.stepFree,
+                     onChanged: c.setStepFree,
+diff --git a/lib/features/navigation/venue_map.dart b/lib/features/navigation/venue_map.dart
+index 663800b..7f2fd58 100644
+--- a/lib/features/navigation/venue_map.dart
++++ b/lib/features/navigation/venue_map.dart
+@@ -15,22 +15,27 @@ part 'cob140a_map.dart';
+
+ /// A uniform, centered projection; north is up. No venue shape is assumed.
+ class VenueProjection {
+-  VenueProjection(NavigationGraph graph, Size size, {double padding = 48}) {
++  VenueProjection(
++    NavigationGraph graph,
++    Size size, {
++    double padding = 48,
++    this.spatialPreview = false,
++  }) {
+     final points = [
+       for (final waypoint in graph.waypoints.values) waypoint.position,
+       if (graph.venue.id == cob140aDemoId) ...[
+         ...classroomFootprint,
+         for (final vestibule in classroomVestibules) ...vestibule,
+       ],
+-    ];
++    ].map(_plane).toList();
+     if (points.isEmpty) {
+       center = Offset.zero;
+       scale = 1;
+     } else {
+-      final minX = points.map((p) => p.x).reduce(math.min);
+-      final maxX = points.map((p) => p.x).reduce(math.max);
+-      final minY = points.map((p) => p.y).reduce(math.min);
+-      final maxY = points.map((p) => p.y).reduce(math.max);
++      final minX = points.map((p) => p.dx).reduce(math.min);
++      final maxX = points.map((p) => p.dx).reduce(math.max);
++      final minY = points.map((p) => p.dy).reduce(math.min);
++      final maxY = points.map((p) => p.dy).reduce(math.max);
+       center = Offset((minX + maxX) / 2, (minY + maxY) / 2);
+       final width = maxX - minX;
+       final height = maxY - minY;
+@@ -48,8 +53,19 @@ class VenueProjection {
+   late final Offset center;
+   late final Offset origin;
+   late double scale;
+-  Offset project(SpatialCoordinate p) =>
+-      origin + Offset((p.x - center.dx) * scale, -(p.y - center.dy) * scale);
++  final bool spatialPreview;
++
++  // Fixed oblique camera on local east/north/up coordinates. Paths and
++  // selectable markers use the same projection; no physical surfaces implied.
++  Offset _plane(SpatialCoordinate p) => spatialPreview
++      ? Offset(.8 * p.x - .6 * p.y, .3 * p.x + .4 * p.y + .866 * p.z)
++      : Offset(p.x, p.y);
++
++  Offset project(SpatialCoordinate p) {
++    final plane = _plane(p);
++    return origin +
++        Offset((plane.dx - center.dx) * scale, -(plane.dy - center.dy) * scale);
++  }
+ }
+
+ IconData waypointIcon(WaypointType type) => switch (type) {
+@@ -83,8 +99,10 @@ class VenueMap extends StatefulWidget {
+     this.showWaypointIds = true,
+     this.currentPosition,
+     this.accessibleSeatingOnly = false,
++    this.spatialPreview = false,
+   });
+   final NavigationGraph graph;
++  final bool spatialPreview;
+   final bool compact;
+   final bool showWaypointIds;
+   final RouteResult? route;
+@@ -159,7 +177,11 @@ class _VenueMapState extends State<VenueMap> {
+                 ),
+         );
+       }
+-      final projection = VenueProjection(widget.graph, size);
++      final projection = VenueProjection(
++        widget.graph,
++        size,
++        spatialPreview: widget.spatialPreview,
++      );
+       final classroom = widget.graph.venue.id == cob140aDemoId;
+       final painting = CustomPaint(
+         key: const Key('venue-paint'),
+diff --git a/test/features/reusable_venue_pilot_test.dart b/test/features/reusable_venue_pilot_test.dart
+new file mode 100644
+index 0000000..a4ff496
+--- /dev/null
++++ b/test/features/reusable_venue_pilot_test.dart
+@@ -0,0 +1,146 @@
++import 'dart:convert';
++import 'dart:io';
++
++import 'package:flutter_test/flutter_test.dart';
++import 'package:material_ui/material_ui.dart';
++import 'package:rapidway/features/mapper/venue_package.dart';
++import 'package:rapidway/features/mapper/venue_repository.dart';
++import 'package:rapidway/features/navigation/guidance_screen.dart';
++import 'package:rapidway/features/navigation/navigation_controller.dart';
++import 'package:rapidway/features/navigation/navigation_screen.dart';
++import 'package:rapidway/features/navigation/venue_map.dart';
++import 'package:rapidway/main.dart';
++
++import '../support/memory_preferences.dart';
++
++final _fixture = File('tool/fixtures/rapidway-preview-hall.json');
++Finder _key(String key) => find.byKey(Key(key));
++
++Future<void> _tap(WidgetTester tester, Finder finder) async {
++  await tester.ensureVisible(finder);
++  await tester.pumpAndSettle();
++  await tester.tap(finder.hitTestable());
++  await tester.pumpAndSettle();
++}
++
++void main() {
++  test('preview frame round-trips and invalid frames or floors are rejected', () {
++    final source = _fixture.readAsStringSync();
++    final package = VenuePackage.importJson(source);
++    final exported = VenuePackage.importJson(package.copyWith().exportJson());
++    expect(exported.spatialPreviewFrame, VenuePackage.localEnuMetres);
++    expect(exported.graph.destinations.keys, package.graph.destinations.keys);
++    expect(exported.graph.waypoints['hall-a1']!.position.z, .25);
++
++    final invalid = jsonDecode(source) as Map<String, dynamic>;
++    invalid['spatialPreviewFrame'] = 'unknown-frame';
++    expect(() => VenuePackage.importJson(jsonEncode(invalid)), throwsFormatException);
++    invalid['spatialPreviewFrame'] = VenuePackage.localEnuMetres;
++    (invalid['waypoints'] as List).first['floorId'] = 'other-floor';
++    expect(() => VenuePackage.importJson(jsonEncode(invalid)), throwsFormatException);
++    invalid.remove('spatialPreviewFrame');
++    expect(VenuePackage.importJson(jsonEncode(invalid)).hasSpatialPreview, isFalse);
++  });
++
++  test('generated Coliseum approach uses the same contract without claiming verification', () {
++    final source = File('tool/fixtures/coliseum-east-approach-preview.json')
++        .readAsStringSync();
++    final venue = VenuePackage.importJson(source);
++    final c = NavigationController(venue.graph, hasSpatialPreview: true);
++    addTearDown(c.dispose);
++    expect(venue.spatialPreviewFrame, VenuePackage.localEnuMetres);
++    expect(venue.graph.waypoints['east-plaza']!.position.x, 205);
++    c.selectDestination(venue.graph.destinations['peristyle-terrace']!);
++    expect(c.route!.totalDistanceMeters, closeTo(55, .1));
++    expect(c.route!.hasUnverifiedEdges, isTrue);
++    c.setStepFree(true);
++    expect(c.route!.totalDistanceMeters.isFinite, isFalse);
++  });
++
++  test('marked seat discovery is independent of strict route eligibility', () {
++    final venue = VenuePackage.importJson(_fixture.readAsStringSync());
++    final c = NavigationController(venue.graph, hasSpatialPreview: true);
++    addTearDown(c.dispose);
++    expect(c.accessibleSeating.values.expand((group) => group).single.id, 'seat-a2');
++    c.selectDestination(venue.graph.destinations['seat-a2']!);
++    for (final id in ['hall-west', 'hall-east']) {
++      c.selectStart(id);
++      c.setStepFree(false);
++      expect(c.route!.totalDistanceMeters, closeTo(18.48, .001));
++      expect(c.route!.hasUnverifiedEdges, isTrue);
++      expect(c.route!.edges.every((e) => e.gradePercent == 0), isTrue);
++      c.setStepFree(true);
++      expect(c.route!.totalDistanceMeters.isFinite, isFalse);
++      expect(c.destination!.id, 'seat-a2');
++    }
++    c.setStepFree(false);
++    c.selectDestination(venue.graph.destinations['seat-a3']!);
++    expect(c.route!.totalDistanceMeters.isFinite, isFalse);
++  });
++
++  testWidgets('import, review, activate and route the preview hall', (tester) async {
++    tester.view.devicePixelRatio = 1;
++    tester.view.physicalSize = const Size(430, 932);
++    addTearDown(tester.view.resetDevicePixelRatio);
++    addTearDown(tester.view.resetPhysicalSize);
++    final repository = LocalVenueRepository(preferences: MemoryPreferences());
++    await tester.pumpWidget(RapidWayApp(repository: repository));
++    await tester.pumpAndSettle();
++
++    await _tap(tester, find.text('Studio'));
++    await _tap(tester, find.text('Import JSON'));
++    final packageField = find.byWidgetPredicate(
++      (w) => w is TextField && w.decoration?.labelText == 'Package JSON',
++    );
++    await tester.ensureVisible(packageField);
++    await tester.enterText(packageField, _fixture.readAsStringSync());
++    await _tap(tester, find.text('Confirm'));
++    expect(await repository.loadAll(), isEmpty);
++    await _tap(tester, find.text('Review and Deploy'));
++    expect(find.text('From any entrance: 2 / 3 active destinations reachable'), findsOneWidget);
++    expect(find.text('Unreachable: Seat A3'), findsOneWidget);
++    await _tap(tester, find.text('Deploy Venue'));
++    expect(await repository.activeId(), 'rapidway-preview-hall');
++    expect((await repository.loadAll()).single.hasSpatialPreview, isTrue);
++    await _tap(tester, find.text('Navigate This Venue'));
++
++    await _tap(tester, _key('accessible-seating-shortcut'));
++    await _tap(tester, _key('marked-seat-hall-a2'));
++    final c = tester.widget<NavigationScreen>(find.byType(NavigationScreen)).controller!;
++    expect(c.startId, isNull);
++    await _tap(tester, find.text('Plan route'));
++    expect(_key('plan-start-hall-east'), findsOneWidget);
++    await _tap(tester, _key('plan-start-hall-west'));
++    await _tap(tester, find.text('Preview on map'));
++    final route = c.route!;
++    expect(route.waypoints.map((w) => w.id), ['hall-west', 'hall-aisle', 'hall-a2']);
++    VenueMap map() => tester.widget<VenueMap>(find.byType(VenueMap));
++    VenueGraphPainter painter() =>
++        tester.widget<CustomPaint>(_key('venue-paint')).painter! as VenueGraphPainter;
++    final planPoints = painter().routePoints;
++    expect(map().spatialPreview, isFalse);
++    await _tap(tester, find.text('3D'));
++    expect(map().spatialPreview, isTrue);
++    expect(map().destination!.id, 'seat-a2');
++    expect(map().route, same(route));
++    expect(painter().routePoints, isNot(equals(planPoints)));
++    await _tap(tester, find.text('2D'));
++    expect(map().route, same(route));
++
++    await _tap(tester, find.text('Plan route'));
++    await _tap(tester, find.text('Change start'));
++    await _tap(tester, _key('plan-start-hall-east'));
++    expect(c.route!.waypoints.first.id, 'hall-east');
++    await _tap(tester, find.text('Route preferences'));
++    await _tap(tester, find.text('Step-free route'));
++    expect(_key('plan-unreachable'), findsOneWidget);
++    expect(_key('plan-start-navigation'), findsNothing);
++    if (find.text('Step-free route').evaluate().isEmpty) {
++      await _tap(tester, find.text('Route preferences'));
++    }
++    await _tap(tester, find.text('Step-free route'));
++    await _tap(tester, _key('plan-start-navigation'));
++    expect(find.byType(GuidanceScreen), findsOneWidget);
++    expect(tester.takeException(), isNull);
++  });
++}
+diff --git a/tool/build_coliseum.mjs b/tool/build_coliseum.mjs
+index 3b0f45c..c8f9972 100644
+--- a/tool/build_coliseum.mjs
++++ b/tool/build_coliseum.mjs
+@@ -188,6 +188,8 @@ for(const file of ['index.html','app.js','style.css','route-overlay.js']){
+   await writeOrCheck(new URL(file,viewer),
+     await readFile(new URL('coliseum-viewer/'+file,import.meta.url)));
+ }
++// Do not depend on Node's module auto-detection or a parent package.json.
++await writeOrCheck(new URL('package.json',viewer),'{"type":"module"}\n');
+ const {buildVenue:buildEmbeddedVenue}=await import(new URL('model.js',viewer));
+ const embedded=buildEmbeddedVenue(spec,{mode:'reference'});
+ assert.equal(embedded.seatCount,model.seatCount);

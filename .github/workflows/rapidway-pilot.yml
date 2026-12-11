@@ -1,0 +1,88 @@
+name: RapidWay pilot APK
+
+on:
+  push:
+    branches: [build/rapidway-pilot]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rapidway-pilot-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  android:
+    if: github.repository == 'watsoncsulahack/azure-la28' && github.ref == 'refs/heads/build/rapidway-pilot'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      FLUTTER_SUPPRESS_ANALYTICS: 'true'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: integrations/rapidway
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Prepare authorized capstone snapshot and apply Azure LA28 kit
+        shell: bash
+        env:
+          SOURCE_0: ${{ secrets.RW_PILOT_SOURCE_0 }}
+          SOURCE_1: ${{ secrets.RW_PILOT_SOURCE_1 }}
+          SOURCE_2: ${{ secrets.RW_PILOT_SOURCE_2 }}
+          SOURCE_3: ${{ secrets.RW_PILOT_SOURCE_3 }}
+          SOURCE_4: ${{ secrets.RW_PILOT_SOURCE_4 }}
+          SOURCE_5: ${{ secrets.RW_PILOT_SOURCE_5 }}
+          SOURCE_6: ${{ secrets.RW_PILOT_SOURCE_6 }}
+        run: |
+          for i in {0..6}; do
+            name="SOURCE_$i"
+            if [[ -z ${!name} ]]; then
+              echo 'The temporary, authorized capstone build input is missing.' >&2
+              exit 1
+            fi
+          done
+          archive="$RUNNER_TEMP/capstone.tar.gz"
+          trap 'rm -f -- "$archive"' EXIT
+          printf '%s' "$SOURCE_0" "$SOURCE_1" "$SOURCE_2" "$SOURCE_3" "$SOURCE_4" "$SOURCE_5" "$SOURCE_6" | base64 --decode > "$archive"
+          printf '%s  %s\n' 'b4d7258e63144f5a2219d8c813a87622c0bbfd9e131670b9390848bfaec66cfc' "$archive" | sha256sum --check
+          mkdir -p "$RUNNER_TEMP/rapidway"
+          tar -xzf "$archive" -C "$RUNNER_TEMP/rapidway"
+          unset SOURCE_{0..6}
+          git fetch --depth=1 --filter=blob:none origin feature/coliseum-peristyle-seating
+          bash integrations/rapidway/apply.sh "$RUNNER_TEMP/rapidway"
+      - name: Install pinned Flutter
+        shell: bash
+        run: |
+          git -c advice.detachedHead=false clone --depth 1 --branch 3.50.3 https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          test "$(git -C "$RUNNER_TEMP/flutter" rev-parse HEAD)" = 493b58a7f990b9f69491a0116208c713946ece77
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+      - name: Resolve dependencies and build debug APK
+        working-directory: ${{ runner.temp }}/rapidway
+        run: |
+          flutter pub get --enforce-lockfile
+          flutter build apk --debug --no-pub
+      - name: Encrypt APK for download from public repository
+        shell: bash
+        env:
+          APK_PASSPHRASE: ${{ secrets.RW_PILOT_APK_PASSPHRASE }}
+        run: |
+          test -n "$APK_PASSPHRASE"
+          printf '%s\n' "$APK_PASSPHRASE" | gpg --batch --yes --pinentry-mode loopback --passphrase-fd 0 --cipher-algo AES256 --symmetric \
+            --output "$RUNNER_TEMP/rapidway-pilot-debug.apk.gpg" \
+            "$RUNNER_TEMP/rapidway/build/app/outputs/flutter-apk/app-debug.apk"
+      - uses: actions/upload-artifact@v6
+        with:
+          name: rapidway-pilot-debug-apk-encrypted
+          path: ${{ runner.temp }}/rapidway-pilot-debug.apk.gpg
+          if-no-files-found: error
+          retention-days: 3
+      - name: Analyze and run the Flutter suite
+        working-directory: ${{ runner.temp }}/rapidway
+        run: |
+          flutter analyze --no-pub --no-fatal-infos
+          flutter test --no-pub --reporter expanded
