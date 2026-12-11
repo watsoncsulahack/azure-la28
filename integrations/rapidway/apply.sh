@@ -40,16 +40,23 @@ node "$model_tmp/$app/scripts/export-seating-rows.mjs"
 
 patch="$kit_dir/rapidway-a4a041c5.patch"
 pilot_patch="$kit_dir/reusable-venue-pilot.patch"
-# The pilot edits files added by the base patch, so detect the top layer first.
-if ! git -C "$rapidway" apply --reverse --check "$pilot_patch" 2>/dev/null; then
-  if ! git -C "$rapidway" apply --unidiff-zero --reverse --check "$patch" 2>/dev/null; then
-    if ! git -C "$rapidway" apply --unidiff-zero "$patch"; then
-      printf 'The RapidWay patch needs the a4a041c5 capstone source snapshot.\n' >&2
+navigation_patch="$kit_dir/navigation-demo.patch"
+# Higher layers edit files added or modified by earlier layers.
+if ! git -C "$rapidway" apply --reverse --check "$navigation_patch" 2>/dev/null; then
+  if ! git -C "$rapidway" apply --reverse --check "$pilot_patch" 2>/dev/null; then
+    if ! git -C "$rapidway" apply --unidiff-zero --reverse --check "$patch" 2>/dev/null; then
+      if ! git -C "$rapidway" apply --unidiff-zero "$patch"; then
+        printf 'The RapidWay patch needs the a4a041c5 capstone source snapshot.\n' >&2
+        exit 1
+      fi
+    fi
+    if ! git -C "$rapidway" apply "$pilot_patch"; then
+      printf 'The reusable venue pilot patch conflicts with the RapidWay checkout.\n' >&2
       exit 1
     fi
   fi
-  if ! git -C "$rapidway" apply "$pilot_patch"; then
-    printf 'The reusable venue pilot patch conflicts with the RapidWay checkout.\n' >&2
+  if ! git -C "$rapidway" apply "$navigation_patch"; then
+    printf 'The navigation/demo patch conflicts with the RapidWay checkout.\n' >&2
     exit 1
   fi
 fi

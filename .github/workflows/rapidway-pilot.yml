@@ -61,11 +61,17 @@ jobs:
           git -c advice.detachedHead=false clone --depth 1 --branch 3.50.3 https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
           test "$(git -C "$RUNNER_TEMP/flutter" rev-parse HEAD)" = 493b58a7f990b9f69491a0116208c713946ece77
           echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
-      - name: Resolve dependencies and build debug APK
+      - name: Resolve dependencies
+        working-directory: ${{ runner.temp }}/rapidway
+        run: flutter pub get --enforce-lockfile
+      - name: Analyze and run the Flutter suite
         working-directory: ${{ runner.temp }}/rapidway
         run: |
-          flutter pub get --enforce-lockfile
-          flutter build apk --debug --no-pub
+          flutter analyze --no-pub --no-fatal-infos
+          flutter test --no-pub --reporter expanded
+      - name: Build Android arm64 debug APK
+        working-directory: ${{ runner.temp }}/rapidway
+        run: flutter build apk --debug --no-pub --target-platform android-arm64
       - name: Encrypt APK for download from public repository
         shell: bash
         env:
@@ -81,8 +87,3 @@ jobs:
           path: ${{ runner.temp }}/rapidway-pilot-debug.apk.gpg
           if-no-files-found: error
           retention-days: 3
-      - name: Analyze and run the Flutter suite
-        working-directory: ${{ runner.temp }}/rapidway
-        run: |
-          flutter analyze --no-pub --no-fatal-infos
-          flutter test --no-pub --reporter expanded

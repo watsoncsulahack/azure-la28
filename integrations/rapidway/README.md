@@ -2,7 +2,11 @@
 
 This integration applies to the RapidWay capstone source at `a4a041c5dc94cbb0b23d24d3a57857bc15028e1c`. It uses Coliseum Explorer 0.4.7 reference geometry derived from the Azure LA28 model at `4b15fc6`.
 
-The app opens on the Coliseum ticket map. Try **123A, Row 24, Seat 8**. **Get directions** uses RapidWay's shared route planner to offer **East approach plaza** and **North approach**. The 3D view highlights the selected chair and can play a first-person walkthrough via the mapped aisle. The last approach to the chair is illustrative. Positions, seat numbering and accessibility remain unverified.
+RapidWay is an extendable venue wayfinding platform. The publicly documented Coliseum model is the IS699 / LA28 showcase, not a prerequisite for using RapidWay at another venue.
+
+The app opens on the Coliseum ticket map. **Try Coliseum navigation → Start directions** loads a candidate route from East approach plaza to the modeled aisle for **123A, Row 24, Seat 8**. Open **2D directions** or **View remaining route in 3D** and confirm landmarks manually. Both views retain the same route and progress. On the 2D map, pinch to zoom and drag to pan; the full-screen map has no enclosing page scroll. In 3D overview, one finger orbits and two fingers pinch/drag to zoom/pan. **Play walkthrough** is a simulation, not live positioning. Routes end at the mapped aisle; the last approach to the chair is illustrative. Positions, seat numbering and accessibility remain unverified.
+
+**Demo Mode** offers **Coliseum 3D Explorer** (model only, no ticket or route) and **Original RapidWay 3D & navigation** (COB-140A; try choosing seat F16 and an entrance). **Other RapidWay tools** still opens the reusable Map, Search, Navigate and Studio workflows.
 
 ## Apply and build
 
@@ -40,4 +44,4 @@ The pilot is single-floor and local only. It does not add arbitrary GLB import, 
 
 ## Android CI export
 
-The Azure LA28 workflow on `build/rapidway-pilot` builds a debug APK with Flutter 3.50.3. It expects a temporary, authorized archive of the capstone snapshot as `RW_PILOT_SOURCE_0` through `RW_PILOT_SOURCE_6` (base64, 44,000-character chunks; the archive digest is pinned in the workflow). The public repository does not contain the capstone archive. CI uploads only a GPG-encrypted APK; the person provisioning the build supplies `RW_PILOT_APK_PASSPHRASE` and retains it for local decryption. Remove the temporary secrets after the build. Debug APKs are for sideloading and are not production-signed.
+The Azure LA28 workflow on `build/rapidway-pilot` runs analysis and tests before building an Android arm64 debug APK with Flutter 3.50.3. It expects a temporary, authorized archive of the capstone snapshot as `RW_PILOT_SOURCE_0` through `RW_PILOT_SOURCE_6` (base64, 44,000-character chunks; the archive digest is pinned in the workflow). The public repository does not contain the capstone archive. CI uploads only a GPG-encrypted APK; the person provisioning the build supplies `RW_PILOT_APK_PASSPHRASE` and retains it for local decryption. Remove the temporary secrets after the build. Debug APKs are for sideloading and are not production-signed.
