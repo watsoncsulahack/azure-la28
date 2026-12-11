@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "venueVerified": false,
+  "venue": {
+    "id": "rapidway-preview-hall",
+    "name": "RapidWay Preview Hall",
+    "description": "Fictional single-floor integration fixture. Not for real-world wayfinding.",
+    "isGeoreferenced": false,
+    "revision": 1
+  },
+  "floorId": "ground",
+  "coordinateReference": "Fictional origin at the centre of the entrance line. X east, Y north, Z up; metres. No survey or global alignment.",
+  "spatialPreviewFrame": "local-enu-metres-v1",
+  "createdAt": "2026-01-01T00:00:00Z",
+  "updatedAt": "2026-01-01T00:00:00Z",
+  "firstRouteAt": null,
+  "waypoints": [
+    {"id":"hall-west","venueId":"rapidway-preview-hall","name":"West entrance","floorId":"ground","type":"entrance","position":{"x":-12.0,"y":0.0,"z":0.0}},
+    {"id":"hall-east","venueId":"rapidway-preview-hall","name":"East entrance","floorId":"ground","type":"entrance","position":{"x":12.0,"y":0.0,"z":0.0}},
+    {"id":"hall-aisle","venueId":"rapidway-preview-hall","name":"Main aisle","floorId":"ground","type":"aisle","position":{"x":0.0,"y":4.0,"z":0.0}},
+    {"id":"hall-a1","venueId":"rapidway-preview-hall","name":"Seat A1","floorId":"ground","type":"seat","position":{"x":-4.0,"y":10.0,"z":0.25}},
+    {"id":"hall-a2","venueId":"rapidway-preview-hall","name":"Seat A2","floorId":"ground","type":"accessibleSeating","position":{"x":3.0,"y":9.0,"z":0.0}},
+    {"id":"hall-a3","venueId":"rapidway-preview-hall","name":"Seat A3","floorId":"ground","type":"seat","position":{"x":9.0,"y":10.0,"z":0.25}}
+  ],
+  "edges": [
+    {"id":"west-to-aisle","venueId":"rapidway-preview-hall","fromWaypointId":"hall-west","toWaypointId":"hall-aisle","distanceMeters":12.65,"gradePercent":0.0,"type":"walkway","isBidirectional":true,"isOpen":true,"isVerified":false},
+    {"id":"east-to-aisle","venueId":"rapidway-preview-hall","fromWaypointId":"hall-east","toWaypointId":"hall-aisle","distanceMeters":12.65,"gradePercent":0.0,"type":"walkway","isBidirectional":true,"isOpen":true,"isVerified":false},
+    {"id":"aisle-to-a1","venueId":"rapidway-preview-hall","fromWaypointId":"hall-aisle","toWaypointId":"hall-a1","distanceMeters":7.22,"gradePercent":null,"type":"walkway","isBidirectional":true,"isOpen":true,"isVerified":false},
+    {"id":"aisle-to-a2","venueId":"rapidway-preview-hall","fromWaypointId":"hall-aisle","toWaypointId":"hall-a2","distanceMeters":5.83,"gradePercent":0.0,"type":"walkway","isBidirectional":true,"isOpen":true,"isVerified":false}
+  ],
+  "destinations": [
+    {"id":"seat-a1","venueId":"rapidway-preview-hall","waypointId":"hall-a1","name":"Seat A1","section":"A","row":"A","seat":"1","isTemporary":false,"isActive":true},
+    {"id":"seat-a2","venueId":"rapidway-preview-hall","waypointId":"hall-a2","name":"Seat A2","section":"A","row":"A","seat":"2","isTemporary":false,"isActive":true},
+    {"id":"seat-a3","venueId":"rapidway-preview-hall","waypointId":"hall-a3","name":"Seat A3","section":"A","row":"A","seat":"3","isTemporary":false,"isActive":true}
+  ],
+  "waypointMetadata": {
+    "hall-a2": {"notes":"Fictional operator designation, not a route rating.","measurement":"Schematic","accessibilityArea":"Section A"},
+    "hall-a3": {"notes":"Intentionally disconnected to exercise Studio review.","measurement":"Schematic"}
+  }
+}
