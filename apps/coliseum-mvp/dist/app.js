@@ -8,6 +8,7 @@ import {attachLookControls} from './touch-look.js?v=0.4.2';
 import {buildEvidenceOverlay} from './geospatial-overlay.js?v=0.4.2';
 import {loadNativeSurface} from './native-surface.js?v=0.4.2';
 import {setEvidenceColors} from './hybrid-model.js?v=0.4.2';
+import {createRouteDemo} from './route-demo.js?v=demo1';
 
 const $=s=>document.querySelector(s);
 let toastTimer;
@@ -62,7 +63,7 @@ async function main(){
   sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-300;sun.shadow.camera.right=300;sun.shadow.camera.top=250;sun.shadow.camera.bottom=-250;sun.shadow.camera.near=30;sun.shadow.camera.far=800;sun.shadow.normalBias=.12;sun.shadow.bias=-.00012;scene.add(sun);
   const fill=new THREE.DirectionalLight('#d4eaff',.7);fill.position.set(130,130,180);scene.add(fill);
   const p=spec.parameters,player=new THREE.Vector3(-48,.055,0),keys=new Set();
-  let mode='orbit',yaw=-Math.PI/2,pitch=.04,fast=false,mapTap=null,grounds=false,selectedPoint=null,labels=true;
+  let mode='orbit',yaw=-Math.PI/2,pitch=.04,fast=false,mapTap=null,grounds=false,selectedPoint=null,labels=true,routeDemo=null,suppressDemoStop=false;
   let analog={x:0,y:0},visualY=player.y,gesturePointers=new Set(),lookControl=null;
   const joystick=attachJoystick($('#joystick'),$('#joystick-thumb'),v=>analog={x:v.x,y:v.y});
   const places={
@@ -106,8 +107,20 @@ async function main(){
     eyeCamera.position.set(player.x,visualY+1.65,player.z);
     eyeCamera.lookAt(player.x-Math.sin(yaw)*Math.cos(pitch),visualY+1.65+Math.sin(pitch),player.z-Math.cos(yaw)*Math.cos(pitch));
   }
+  function refreshDemoButton(){
+    const button=$('#demo-route');if(!button)return;
+    const playing=!!routeDemo?.playing;button.setAttribute('aria-pressed',String(playing));button.textContent=playing?'Stop demo':'Bus to seat';
+  }
+  function setDiagramVisible(on){
+    if(!routeDemo)return;
+    routeDemo.setMapVisible(on);routeDemo.syncGround(model);
+    $('#parking-toggle').setAttribute('aria-pressed',String(on));$('#parking-toggle').textContent=on?'Diagram on':'Diagram off';
+    scene.fog.near=on?1700:650;scene.fog.far=on?3000:1250;
+    if(on&&overlay.group.visible){overlay.group.visible=false;$('#gis-toggle').checked=false;$('#gis-button').setAttribute('aria-pressed','false');$('#gis-button').textContent='GIS OFF';}
+  }
   function setMode(next){
-    clearInput();mode=next;mapControls.enabled=mode==='map';orbitControls.enabled=mode==='orbit';$('#app').dataset.mode=mode;
+    if(!suppressDemoStop){routeDemo?.stopPlayback();if(mode==='orbit')orbitControls.enabled=true;}
+    clearInput();mode=next;mapControls.enabled=mode==='map';orbitControls.enabled=mode==='orbit'&&!routeDemo?.playing;$('#app').dataset.mode=mode;refreshDemoButton();
     document.querySelectorAll('button[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
     for(const id of ['walk-controls','look-hint','crosshair','speed-button','desktop-hint'])$('#'+id).hidden=mode!=='first';
     $('#map-hint').hidden=mode!=='map';$('#orbit-hint').hidden=mode!=='orbit';
@@ -159,6 +172,7 @@ async function main(){
     orbitCamera.lookAt(target);orbitControls.update();
     $('#location-name').textContent=exterior?'Historic entrance':'Peristyle stairs';
     $('#location-detail').textContent=exterior?'Lettering, rings, gates and flags':'Pale terraces, red central stair and handrails';
+    routeDemo?.syncGround(model);
     $('#places-dialog').close();viewport.focus({preventScroll:true});
   }
   $('#entrance-view').addEventListener('click',()=>focusEntrance('exterior'));
@@ -202,7 +216,7 @@ async function main(){
     clearInput();scene.remove(model.root);geometryMode=e.target.value;model=getModel(geometryMode);scene.add(model.root);setEvidenceColors(model,$('#evidence-toggle').checked);
     if(model.scan)model.scan.visible=$('#scan-toggle').checked;
     model.components.seats.visible=$('#seats-toggle').checked;
-    renderer.shadowMap.needsUpdate=true;updateGeometryUI();
+    renderer.shadowMap.needsUpdate=true;updateGeometryUI();routeDemo?.syncGround(model);
     if(mode==='first')teleport('field');
   });
   $('#scan-toggle').addEventListener('change',e=>{if(model.scan)model.scan.visible=e.target.checked;});
@@ -215,6 +229,15 @@ async function main(){
     toast(visible?'Provisional GIS evidence visible — not verified pedestrian geometry.':'GIS context hidden.');};
   $('#gis-toggle').addEventListener('change',e=>setGisVisible(e.target.checked));
   $('#gis-button').addEventListener('click',()=>setGisVisible(!overlay.group.visible));
+  $('#parking-toggle').addEventListener('click',()=>setDiagramVisible(!routeDemo?.mapVisible));
+  $('#parking-open').addEventListener('click',()=>{clearInput();$('#parking-dialog').showModal();});
+  $('#demo-route').addEventListener('click',()=>{
+    if(!routeDemo){toast('The parking diagram is not available.');return;}
+    if(routeDemo.playing){routeDemo.stopPlayback();orbitControls.enabled=mode==='orbit';refreshDemoButton();return;}
+    if(geometryMode==='native'){$('#geometry-select').value=hybridFit&&nativeData?'hybrid':'reference';$('#geometry-select').dispatchEvent(new Event('change'));}
+    suppressDemoStop=true;setMode('orbit');suppressDemoStop=false;
+    setDiagramVisible(true);orbitControls.enabled=false;routeDemo.play();refreshDemoButton();viewport.focus({preventScroll:true});
+  });
   $('#labels-toggle').addEventListener('change',e=>labels=e.target.checked);
   const canvas=renderer.domElement;
   lookControl=attachLookControls(canvas,{enabled:()=>mode==='first',onStart:()=>viewport.focus({preventScroll:true}),onDelta:(dx,dy)=>{yaw-=dx*.0045;pitch=THREE.MathUtils.clamp(pitch-dy*.0035,-1.2,1.2);}});
@@ -270,6 +293,15 @@ async function main(){
     node.style.left=`${(v.x*.5+.5)*w}px`;node.style.top=`${(-v.y*.5+.5)*h}px`;
   }
   window.addEventListener('resize',resize);resize();teleport('field');setMode('orbit');
+  try{
+    routeDemo=await createRouteDemo({scene,spec,renderer});
+    setDiagramVisible(true);
+    $('#location-name').textContent='Coliseum';
+    $('#location-detail').textContent='Parking diagram under the bowl. Bus to seat walks in from Expo Park/USC.';
+  }catch(error){
+    console.warn(error);$('#demo-route').disabled=true;$('#parking-toggle').disabled=true;$('#parking-open').disabled=true;
+    toast('Parking diagram could not load. The stadium viewer still works.');
+  }
   window.coliseumModel={revision:spec.revision,get report(){return checkModel(model);},get representation(){return geometryMode;},
     get position(){return player.toArray();},get renderInfo(){return {calls:renderer.info.render.calls,triangles:renderer.info.render.triangles};},
     get look(){return {yaw,pitch};},get mapZoom(){return mapCamera.zoom;},
@@ -280,13 +312,24 @@ async function main(){
   $('#loading').remove();
   const initialView=new URLSearchParams(location.search).get('view');
   if(initialView==='entrance'||initialView==='terraces')focusEntrance(initialView==='entrance'?'exterior':'terraces');
+  if((initialView==='bus'||new URLSearchParams(location.search).get('demo')==='bus')&&routeDemo)$('#demo-route').click();
   if(nativeError)toast('LiDAR assets failed to load. Showing the reference reconstruction.');
   else if(hybridError)toast('Hybrid fit unavailable. Showing the LiDAR comparison.');
   const clock=new THREE.Clock();
   let locationElapsed=0;
   renderer.setAnimationLoop(()=>{
     const dt=Math.min(clock.getDelta(),.1),dialogOpen=!!document.querySelector('dialog[open]');
-    if(mode==='map')mapControls.update();
+    if(routeDemo?.playing){
+      const frame=routeDemo.update(dt,orbitCamera,orbitControls);
+      if(frame){
+        $('#location-name').textContent=frame.title;$('#location-detail').textContent=frame.detail;
+        if(frame.arrived){
+          const landY=findSurface(model,frame.player.position[0],frame.player.position[2],frame.player.position[1]);
+          player.set(frame.player.position[0],landY??frame.player.position[1],frame.player.position[2]);
+          yaw=frame.player.yaw;pitch=frame.player.pitch;visualY=player.y;orbitControls.enabled=true;refreshDemoButton();
+        }
+      }
+    }else if(mode==='map')mapControls.update();
     else if(mode==='orbit')orbitControls.update();
     else if(!dialogOpen){
       let forward=-analog.y+Number(keys.has('KeyW')||keys.has('ArrowUp'))-Number(keys.has('KeyS')||keys.has('ArrowDown'));
@@ -311,7 +354,7 @@ async function main(){
       }
       updateEye(dt);
     }
-    const camera=mode==='orbit'?orbitCamera:mode==='map'?mapCamera:eyeCamera;
+    const camera=routeDemo?.playing||mode==='orbit'?orbitCamera:mode==='map'?mapCamera:eyeCamera;
     if(mode==='map'){
       mapCamera.updateMatrixWorld();
       const protectedAreas=['.topbar','.mode-tabs','.geometry-control','.location-caption','.quick-actions','#map-hint']

@@ -1,0 +1,17 @@
+{
+  "navigationFallback": {
+    "rewrite": "/index.html",
+    "exclude": ["*.{js,css,png,jpg,jpeg,gif,svg,json,glb,pdf,txt,f32,u8,i16,csv,html,ico,webp}"]
+  },
+  "mimeTypes": {
+    ".js": "text/javascript",
+    ".json": "application/json",
+    ".f32": "application/octet-stream",
+    ".u8": "application/octet-stream",
+    ".i16": "application/octet-stream",
+    ".glb": "model/gltf-binary"
+  },
+  "globalHeaders": {
+    "X-Content-Type-Options": "nosniff"
+  }
+}

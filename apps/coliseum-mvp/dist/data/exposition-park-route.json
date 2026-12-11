@@ -1,0 +1,41 @@
+{
+  "name": "Exposition Park parking options",
+  "sourceUrl": "https://www.lacoliseum.com/wp-content/uploads/2018/06/ExpositionParkParkingOptions_072226.pdf",
+  "sourceTitle": "ExpositionParkParkingOptions_072226",
+  "attribution": "Parking diagram published by the Los Angeles Memorial Coliseum. Used here as a visual reference, not a survey.",
+  "image": "exposition-park-parking.jpg",
+  "pdf": "exposition-park-parking.pdf",
+  "imageSizePx": [
+    1584,
+    1584
+  ],
+  "alignment": {
+    "note": "The drawn Coliseum oval is fitted to the model bowl ellipse. The diagram is not a surveyed basemap. X is east, Z is south, meters.",
+    "stadiumCenterPx": [
+      543.6,
+      832.5
+    ],
+    "metersPerPixelX": 0.708741935483871,
+    "metersPerPixelZ": 0.7223583815028902,
+    "bowlLengthM": 316.3824,
+    "bowlWidthM": 224.9424
+  },
+  "stops": {
+    "expo-park-usc": {
+      "name": "Expo Park/USC stop",
+      "kind": "Metro Expo Line station with bus connections, as marked on the Coliseum parking diagram",
+      "pixel": [
+        794.7,
+        153.36
+      ],
+      "model": {
+        "x": 177.96510000000004,
+        "z": -490.58247121387285
+      }
+    }
+  },
+  "buildingsModeled": [
+    "Los Angeles Memorial Coliseum"
+  ],
+  "buildingsNotModeled": "Other Exposition Park buildings stay on the flat diagram only."
+}
