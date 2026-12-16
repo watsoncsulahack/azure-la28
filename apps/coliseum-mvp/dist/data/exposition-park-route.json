@@ -25,7 +25,12 @@
   ],
   "buildingsNotModeled": "Other Exposition Park buildings stay on the flat diagram only.",
   "adaSourceUrl": "https://www.lacoliseum.com/ada-information/",
-  "scope": "Illustrative alignment of the published diagram. Gate 29 is the designated ADA entrance and the venue describes street-level seating via accessible tunnels. Actual tunnel geometry, an assigned seat, stop platform and curb ramps are not verified or represented by this demo.",
+  "scope": "Illustrative alignment of the published diagram. Gate 29 is the designated ADA entrance. The demo uses a schematic ramp and wheelchair bay near the Section 126 symbol on the Coliseum venue chart; the real accessible seating tunnels, grades, crossings and ticket locations are not modeled or verified.",
+  "destination": {
+    "section": "126",
+    "chartMarker": [69.834, 17.758, -59.446],
+    "reference": "Section 126 accessibility symbol from the RapidWay 0.4.7 registered seating chart. The street approach, ramp and bay are schematic."
+  },
   "approach": [
     {
       "label": "Expo Park/USC (Metro E Line)",

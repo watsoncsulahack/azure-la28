@@ -8,7 +8,7 @@ import {attachLookControls} from './touch-look.js?v=0.4.2';
 import {buildEvidenceOverlay} from './geospatial-overlay.js?v=0.4.2';
 import {loadNativeSurface} from './native-surface.js?v=0.4.2';
 import {setEvidenceColors} from './hybrid-model.js?v=0.4.2';
-import {createRouteDemo} from './route-demo.js?v=demo2';
+import {createRouteDemo} from './route-demo.js?v=demo3';
 
 const $=s=>document.querySelector(s);
 let toastTimer;
@@ -237,7 +237,7 @@ async function main(){
     if(geometryMode==='native'){$('#geometry-select').value=hybridFit&&nativeData?'hybrid':'reference';$('#geometry-select').dispatchEvent(new Event('change'));}
     suppressDemoStop=true;setMode('orbit');suppressDemoStop=false;
     setDiagramVisible(true);orbitControls.enabled=true;routeDemo.play(orbitCamera,orbitControls);refreshDemoButton();
-    toast('Following the level route. Drag to look around.');viewport.focus({preventScroll:true});
+    toast('Following the schematic route to Section 126. Drag to look around.');viewport.focus({preventScroll:true});
   });
   $('#labels-toggle').addEventListener('change',e=>labels=e.target.checked);
   const canvas=renderer.domElement;

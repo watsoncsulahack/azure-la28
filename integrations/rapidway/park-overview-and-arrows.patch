@@ -1,0 +1,348 @@
+diff --git a/tool/coliseum-viewer/app.js b/tool/coliseum-viewer/app.js
+index 9c1811a..b93fa22 100644
+--- a/tool/coliseum-viewer/app.js
++++ b/tool/coliseum-viewer/app.js
+@@ -3,7 +3,7 @@ import {OrbitControls} from './vendor/OrbitControls.js';
+ import {buildVenue} from './model.js';
+ import {applySeatEmphasis, createTrack, drawPath, readPreview, ticketFocus} from './route-overlay.js';
+ 
+-import {createRouteDemo} from './route-demo.js';
++import {createRouteDemo} from './route-demo.js?v=park3';
+ 
+ const $ = id => document.getElementById(id);
+ 
+@@ -13,6 +13,20 @@ async function main() {
+   const spec = await response.json();
+   const preview = readPreview(location.hash, spec.viewerVersion);
+   const model = buildVenue(spec, {mode: 'reference'});
++  // These aisle accents sit millimetres above the treads. Give them a depth
++  // bias instead of letting the distant orbit camera alternate between surfaces.
++  const aisleMaterials = new Map();
++  model.components.circulation.traverse(mesh => {
++    if (!mesh.isMesh || !(mesh.name === 'bowl-exploration-aisles' || mesh.name.startsWith('bowl-cross-aisle-'))) return;
++    if (!aisleMaterials.has(mesh.material)) {
++      const material = mesh.material.clone();
++      material.polygonOffset = true;
++      material.polygonOffsetFactor = -1;
++      material.polygonOffsetUnits = -4;
++      aisleMaterials.set(mesh.material, material);
++    }
++    mesh.material = aisleMaterials.get(mesh.material);
++  });
+   const scene = new THREE.Scene();
+   scene.background = new THREE.Color('#dbe7ec');
+   scene.add(model.root, new THREE.HemisphereLight('#eaf4ff', '#766f59', 2.3));
+@@ -20,6 +34,7 @@ async function main() {
+   sun.position.set(-160, 230, -130);
+   scene.add(sun);
+   // Published chart symbols denote areas, never surveyed seats or routes.
++  let demoMarker, destinationSprite;
+   const markerData = await fetch('./data/accessible-areas.json');
+   if (markerData.ok) {
+     const {markers} = await markerData.json();
+@@ -42,19 +57,20 @@ async function main() {
+       sprite.position.set(...position);
+       sprite.scale.set(3.7, 3.7, 1);
+       scene.add(sprite);
++      if (section === '126') { demoMarker = {section, position}; destinationSprite = sprite; }
+     }
+   }
+ 
+   const viewport = $('viewport');
+-  const renderer = new THREE.WebGLRenderer({antialias: true});
+-  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.4));
++  const renderer = new THREE.WebGLRenderer({antialias: false});
++  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.25));
+   renderer.toneMapping = THREE.ACESFilmicToneMapping;
+   renderer.toneMappingExposure = 1.25;
+   renderer.domElement.setAttribute('aria-hidden', 'true');
+   viewport.prepend(renderer.domElement);
+ 
+-  const orbit = new THREE.PerspectiveCamera(48, 1, .1, 2600);
+-  const eye = new THREE.PerspectiveCamera(63, 1, .07, 1800);
++  const orbit = new THREE.PerspectiveCamera(48, 1, .65, 2800);
++  const eye = new THREE.PerspectiveCamera(63, 1, .24, 1600);
+   const controls = new OrbitControls(orbit, renderer.domElement);
+   controls.enableDamping = true;
+   controls.enablePan = true;
+@@ -104,23 +120,30 @@ async function main() {
+     dirty = true;
+     if (view === next) return;
+     view = next;
+-    controls.enabled = next !== 'walk';
+-    // The same dimmed seat inventory remains visible in orbit and walkthrough.
+-    $('overview').setAttribute('aria-pressed', String(next === 'overview'));
++    viewport.dataset.view = next;
++    controls.enabled = !['walk', 'bus-first', 'field-first'].includes(next);
++    $('overview').setAttribute('aria-pressed', String(next === 'overview' || next === 'bus-follow'));
++    $('first-person').setAttribute('aria-pressed', String(!controls.enabled));
+     $('ticket-view').setAttribute('aria-pressed', String(next === 'ticket'));
+-    if (routeLine) routeLine.visible = next !== 'ticket';
++    if (routeLine) routeLine.visible = next !== 'ticket' && !busView;
+   }
+ 
+   function overview() {
+-    leaveBusDemo();
+     pause();
+     setView('overview');
+-    const aspect = orbit.aspect;
+-    const radius = points.length ? 225 : 167;
+-    const halfAngle = Math.atan(Math.tan(THREE.MathUtils.degToRad(orbit.fov) / 2) * Math.min(aspect, 1));
+-    controls.target.set(0, 16, 0);
+-    orbit.position.copy(controls.target).addScaledVector(
+-      new THREE.Vector3(-1.2, 1.25, -1.35).normalize(), radius / Math.sin(halfAngle));
++    busDemo?.setPerspective(false);
++    controls.enablePan = true;
++    const tan = Math.tan(THREE.MathUtils.degToRad(orbit.fov) / 2);
++    if (busView) {
++      controls.target.set(76, 14, -225);
++      const distance = Math.max(630, 235 / (tan * orbit.aspect));
++      orbit.position.copy(controls.target).addScaledVector(new THREE.Vector3(-.18, 1, -.25).normalize(), distance);
++    } else {
++      controls.target.set(0, 16, -18);
++      const radius = points.length ? 225 : 167;
++      const halfAngle = Math.atan(tan * Math.min(orbit.aspect, 1));
++      orbit.position.copy(controls.target).addScaledVector(new THREE.Vector3(-1.2, 1.25, -1.35).normalize(), radius / Math.sin(halfAngle));
++    }
+     controls.update();
+   }
+ 
+@@ -179,40 +202,94 @@ async function main() {
+     updatePlayback();
+   }
+ 
+-  const busButton = $('bus-to-seat'), busStatus = $('bus-status');
+-  let busDemo = null;
+-  let busTick = null;
+-  let busView = false;
++  const busButton = $('bus-to-seat'), busStatus = $('bus-status'), auto = $('bus-auto'), busSlider = $('bus-progress');
++  let busDemo = null, busTick = null, busView = false;
++  let yaw = 0, pitch = -.08, pointer = null;
++  function updateBus(frame) {
++    const message = `${frame.title} · ${frame.detail}`;
++    if (busStatus.textContent !== message) busStatus.textContent = message;
++    busSlider.value = Math.round(frame.progress * 1000);
++    auto.setAttribute('aria-pressed', String(busDemo.playing));
++    auto.textContent = busDemo.playing ? 'Pause' : 'Auto';
++    if (view === 'bus-first') busDemo.firstPerson(eye, yaw, pitch);
++    dirty = true;
++  }
+   function leaveBusDemo() {
+     if (!busView) return;
+     busDemo.stopPlayback(controls);
+-    busDemo.setMapVisible(false);
+-    busDemo.syncGround(model);
++    busDemo.setDemoVisible(false);
++    if (destinationSprite) destinationSprite.visible = true;
+     if (routeLine) routeLine.visible = true;
+     $('walkthrough').hidden = !track.length;
+     busButton.setAttribute('aria-pressed', 'false');
+     busButton.textContent = 'Bus to seat';
+-    busStatus.hidden = true;
++    $('bus-controls').hidden = true;
+     busView = false;
+     dirty = true;
+   }
+   function startBusDemo() {
+     if (!busDemo) return;
+-    pause();
+-    setView('bus');
+     busView = true;
++    overview();
+     if (routeLine) routeLine.visible = false;
+     ticketLabel.hidden = true;
+     $('walkthrough').hidden = true;
+-    busDemo.play(orbit, controls);
+-    busDemo.syncGround(model);
++    if (destinationSprite) destinationSprite.visible = false;
++    busDemo.setDemoVisible(true);
+     busButton.setAttribute('aria-pressed', 'true');
+     busButton.textContent = 'Exit demo';
+-    busStatus.textContent = 'Expo Park/USC · Drag to look around. Simulated route.';
+-    busStatus.hidden = false;
++    $('bus-controls').hidden = false;
++    updateBus(busDemo.seek(0));
++  }
++  auto.addEventListener('click', () => {
++    if (!busView) return;
++    if (busDemo.playing) {
++      busDemo.stopPlayback(controls);
++      updateBus(busDemo.seek(busDemo.progress));
++      return;
++    }
++    if (view !== 'bus-first') setView('bus-follow');
+     busTick = null;
++    updateBus(view === 'bus-follow' ? busDemo.play(orbit, controls, false) : busDemo.play(null, null, false));
++  });
++  busSlider.addEventListener('input', () => {
++    busDemo.stopPlayback(controls);
++    updateBus(busDemo.seek(Number(busSlider.value) / 1000,
++      view === 'bus-follow' ? orbit : null, view === 'bus-follow' ? controls : null));
++  });
++  function aimField() {
++    eye.position.set(-38, 1.6, 0);
++    eye.lookAt(-38 + Math.cos(yaw), 1.6 + Math.tan(pitch), Math.sin(yaw));
+   }
+-  busButton.addEventListener('click', () => busView ? overview() : startBusDemo());
++  $('first-person').addEventListener('click', () => {
++    yaw = 0; pitch = -.08;
++    if (busView) {
++      setView('bus-first');
++      busDemo.setPerspective(true);
++      busDemo.firstPerson(eye, yaw, pitch);
++    } else if (track.length) seek(progress);
++    else { setView('field-first'); aimField(); }
++  });
++  const canvas = renderer.domElement;
++  canvas.addEventListener('pointerdown', e => {
++    if (pointer || !['bus-first', 'field-first'].includes(view) || e.button !== 0) return;
++    pointer = {id: e.pointerId, x: e.clientX, y: e.clientY};
++    canvas.setPointerCapture(e.pointerId);
++  });
++  canvas.addEventListener('pointermove', e => {
++    if (pointer?.id !== e.pointerId || !['bus-first', 'field-first'].includes(view)) return;
++    yaw -= (e.clientX - pointer.x) * .005;
++    pitch = THREE.MathUtils.clamp(pitch - (e.clientY - pointer.y) * .004, -1.13, 1.13);
++    pointer.x = e.clientX; pointer.y = e.clientY;
++    if (view === 'bus-first') busDemo.firstPerson(eye, yaw, pitch);
++    else aimField();
++    dirty = true;
++  });
++  canvas.addEventListener('lostpointercapture', e => { if (pointer?.id === e.pointerId) pointer = null; });
++  busButton.addEventListener('click', () => {
++    if (busView) { leaveBusDemo(); overview(); }
++    else startBusDemo();
++  });
+   $('overview').addEventListener('click', overview);
+   $('ticket-view').hidden = !focus;
+   $('ticket-view').textContent = focus?.seat ? 'Seat' : focus?.entry ? 'Row' : 'Section';
+@@ -237,50 +314,57 @@ async function main() {
+     seek(Number(slider.value) / 1000);
+   });
+   document.addEventListener('visibilitychange', () => {
+-    if (document.hidden && playing) pause();
++    if (!document.hidden) return;
++    if (playing) pause();
++    if (busDemo?.playing) {
++      busDemo.stopPlayback(controls);
++      updateBus(busDemo.seek(busDemo.progress));
++    }
+   });
+ 
+   function resize() {
+-    const width = viewport.clientWidth, height = Math.max(1, viewport.clientHeight);
++    const width = Math.max(1, viewport.clientWidth), height = Math.max(1, viewport.clientHeight);
+     for (const camera of [orbit, eye]) {
+       camera.aspect = width / height;
+       camera.updateProjectionMatrix();
+     }
+     renderer.setSize(width, height, false);
+-    if (view === 'overview') overview();
+     dirty = true;
+   }
+-  window.addEventListener('resize', resize);
++  new ResizeObserver(resize).observe(viewport);
+   resize();
+   // Keep an active route in view. The Seat/Row button still reveals the
+   // selected position without the path; playback is explicitly simulated.
+   if (focus && !points.length) showTicket();
+   else overview();
+   $('loading').hidden = true;
+-  createRouteDemo({scene, spec, renderer}).then(demo => {
++  createRouteDemo({scene, spec, renderer, marker: demoMarker}).then(demo => {
+     busDemo = demo;
+-    demo.setMapVisible(false);
++    demo.syncGround(model);
+     busButton.disabled = false;
+-    if (preview.busDemo === true || new URLSearchParams(location.search).get('demo') === 'bus') startBusDemo();
++    dirty = true;
++    const params = new URLSearchParams(location.search);
++    if (preview.busDemo === true || params.get('demo') === 'bus') startBusDemo();
++    if (busView && params.get('auto') === '1') auto.click();
+   }).catch(error => {
+     console.warn(error);
+-    busStatus.hidden = false;
+-    busStatus.textContent = 'Parking diagram unavailable. Stadium exploration is still available.';
++    busButton.title = 'Parking diagram unavailable';
+   });
+   renderer.setAnimationLoop(time => {
+     if (busDemo?.playing) {
+-      const frame = busDemo.update(busTick === null ? 0 : Math.min((time - busTick) / 1000, .15), orbit, controls);
++      const follow = view === 'bus-follow';
++      const frame = busDemo.update(busTick === null ? 0 : Math.min((time - busTick) / 1000, .25),
++        follow ? orbit : null, follow ? controls : null);
+       busTick = time;
+-      const message = `${frame.title} · ${frame.detail}`;
+-      if (busStatus.textContent !== message) busStatus.textContent = message;
+-      dirty = true;
+-    } else if (view !== 'walk' && controls.update()) dirty = true;
++      if (controls.enabled && !follow) controls.update();
++      updateBus(frame);
++    } else if (controls.enabled && controls.update()) dirty = true;
+     if (playing && time - lastRender >= 40) {
+       if (previous !== null) seek(progress + (time - previous) / (duration * 1000));
+       previous = playing ? time : null;
+     }
+     if (dirty && time - lastRender >= 40) {
+-      const camera = view === 'walk' ? eye : orbit;
++      const camera = controls.enabled ? orbit : eye;
+       renderer.render(scene, camera);
+       if (!busView) placeTicketLabel(camera);
+       dirty = false;
+diff --git a/tool/coliseum-viewer/index.html b/tool/coliseum-viewer/index.html
+index 9d223ec..28f63e1 100644
+--- a/tool/coliseum-viewer/index.html
++++ b/tool/coliseum-viewer/index.html
+@@ -4,20 +4,28 @@
+   <meta charset="utf-8">
+   <meta name="viewport" content="width=device-width,initial-scale=1">
+   <title>Coliseum route preview</title>
+-  <link rel="stylesheet" href="./style.css">
++  <link rel="stylesheet" href="./style.css?v=park3">
+   <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+-  <script type="module" src="./app.js"></script>
++  <script type="module" src="./app.js?v=park3"></script>
+ </head>
+ <body>
+   <main id="viewport" aria-label="Interactive Coliseum model">
+     <div class="views" aria-label="Model views">
+       <button id="overview" type="button" aria-pressed="true">Overview</button>
++      <button id="first-person" type="button" aria-pressed="false">First person</button>
+       <button id="ticket-view" type="button" aria-pressed="false" hidden>Seat</button>
+       <button id="bus-to-seat" type="button" aria-pressed="false" disabled>Bus to seat</button>
+     </div>
+     <p id="loading" role="status">Loading Coliseum model…</p>
+     <div id="ticket-label" hidden></div>
+-    <div class="bus-info"><p id="bus-status" role="status" hidden></p><a href="https://www.lacoliseum.com/ada-information/" target="_blank" rel="noopener">Coliseum ADA info</a></div>
++    <section id="bus-controls" class="bus-info" aria-label="Bus to seat simulation" hidden>
++      <p id="bus-status" role="status"></p>
++      <div class="bus-actions">
++        <button id="bus-auto" type="button" aria-pressed="false">Auto</button>
++        <label for="bus-progress">Route progress <input id="bus-progress" type="range" min="0" max="1000" value="0"></label>
++      </div>
++      <div class="bus-links"><a href="./data/exposition-park-parking.pdf" target="_blank" rel="noopener">Parking map</a><a href="https://www.lacoliseum.com/ada-information/" target="_blank" rel="noopener">Coliseum ADA info</a></div>
++    </section>
+     <section id="walkthrough" aria-label="Simulated walkthrough" hidden>
+       <p id="status" role="status"></p>
+       <div class="playback">
+diff --git a/tool/coliseum-viewer/style.css b/tool/coliseum-viewer/style.css
+index 56dee83..2287b6b 100644
+--- a/tool/coliseum-viewer/style.css
++++ b/tool/coliseum-viewer/style.css
+@@ -17,8 +17,11 @@ label { display: block; font-size: .85rem; }
+ input { display: block; width: 100%; margin: 0; min-height: 30px; accent-color: #08634f; }
+ #ticket-label { position: absolute; z-index: 1; transform: translate(-50%, -100%); pointer-events: none; max-width: calc(100% - 24px); padding: 6px 10px; border-radius: 8px; border: 1px solid #ffc13f; background: #172820ed; color: white; text-align: center; }
+ #bus-to-seat:not(:disabled) { border-color: #08634f; }
+-.bus-info { position: absolute; inset: auto 8px 8px; z-index: 1; text-align: center; font-size: .82rem; pointer-events: none; }
+-.bus-info:has(#bus-status[hidden]) { display: none; }
+-.bus-info p { margin: 0 auto; max-width: 54ch; padding: 7px 10px; background: #fff; border-radius: 8px; }
+-.bus-info a { display: inline-block; pointer-events: auto; padding: 4px 8px; color: #08634f; background: #fff; border-radius: 0 0 6px 6px; }
+-@media (max-width: 480px) { .views { top: 6px; left: 6px; } .views button { padding-inline: 8px; } }
++.bus-info { position: absolute; inset: auto 8px 8px; z-index: 1; margin-inline: auto; max-width: 430px; padding: 8px 10px; border-radius: 9px; background: #fffffff5; box-shadow: 0 2px 12px #15273724; font-size: .82rem; }
++.bus-info p { margin: 0 0 4px; line-height: 1.35; }
++.bus-actions, .bus-links { display: flex; align-items: center; gap: 10px; }
++.bus-actions label { flex: 1; min-width: 0; }
++.bus-links { justify-content: end; }
++.bus-info a { color: #08634f; padding-block: 2px; }
++#bus-auto { min-width: 70px; }
++@media (max-width: 480px) { .views { top: 6px; left: 6px; right: 6px; flex-wrap: wrap; gap: 4px; } .views button { padding-inline: 7px; font-size: .84rem; } }

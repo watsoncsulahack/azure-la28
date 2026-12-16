@@ -38,7 +38,7 @@ mkdir -p "$model_tmp/$app/scripts"
 cp "$kit_dir/export-seating-rows.mjs" "$model_tmp/$app/scripts/"
 node "$model_tmp/$app/scripts/export-seating-rows.mjs"
 
-patches=(rapidway-a4a041c5.patch reusable-venue-pilot.patch navigation-demo.patch circulation-and-seating.patch exposition-park-demo.patch)
+patches=(rapidway-a4a041c5.patch reusable-venue-pilot.patch navigation-demo.patch circulation-and-seating.patch exposition-park-demo.patch park-overview-and-arrows.patch)
 apply_layer() {
   local i=$1
   shift
