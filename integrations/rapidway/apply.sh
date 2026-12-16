@@ -38,7 +38,7 @@ mkdir -p "$model_tmp/$app/scripts"
 cp "$kit_dir/export-seating-rows.mjs" "$model_tmp/$app/scripts/"
 node "$model_tmp/$app/scripts/export-seating-rows.mjs"
 
-patches=(rapidway-a4a041c5.patch reusable-venue-pilot.patch navigation-demo.patch circulation-and-seating.patch)
+patches=(rapidway-a4a041c5.patch reusable-venue-pilot.patch navigation-demo.patch circulation-and-seating.patch exposition-park-demo.patch)
 apply_layer() {
   local i=$1
   shift
@@ -65,6 +65,17 @@ done
 
 COLISEUM_DIST="$model_tmp/$app/dist" node "$rapidway/tool/build_coliseum.mjs" --write
 COLISEUM_DIST="$model_tmp/$app/dist" node "$rapidway/tool/build_coliseum.mjs"
+
+# Share the parking diagram and follow-camera demo with the standalone Explorer.
+# Do not mix its 0.4.2 architecture with the pinned 0.4.7 ticket geometry.
+kit_repo=$(git -C "$kit_dir" rev-parse --show-toplevel)
+for file in route-demo.js data/exposition-park-{route.json,parking.jpg,parking.pdf}; do
+  if [[ -f "$kit_repo/$app/dist/$file" ]]; then
+    cp "$kit_repo/$app/dist/$file" "$rapidway/web/coliseum/$file"
+  else # Sparse CI checkouts omit the standalone viewer.
+    git -C "$kit_repo" show "HEAD:$app/dist/$file" > "$rapidway/web/coliseum/$file"
+  fi
+done
 mkdir -p "$(dirname "$fixture_path")"
 cp "$fixture_source" "$fixture_path"
 node "$kit_dir/export-street-preview.mjs" \

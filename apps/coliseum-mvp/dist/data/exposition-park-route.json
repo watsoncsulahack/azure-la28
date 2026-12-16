@@ -20,22 +20,82 @@
     "bowlLengthM": 316.3824,
     "bowlWidthM": 224.9424
   },
-  "stops": {
-    "expo-park-usc": {
-      "name": "Expo Park/USC stop",
-      "kind": "Metro Expo Line station with bus connections, as marked on the Coliseum parking diagram",
-      "pixel": [
-        794.7,
-        153.36
-      ],
-      "model": {
-        "x": 177.96510000000004,
-        "z": -490.58247121387285
-      }
-    }
-  },
   "buildingsModeled": [
     "Los Angeles Memorial Coliseum"
   ],
-  "buildingsNotModeled": "Other Exposition Park buildings stay on the flat diagram only."
+  "buildingsNotModeled": "Other Exposition Park buildings stay on the flat diagram only.",
+  "adaSourceUrl": "https://www.lacoliseum.com/ada-information/",
+  "scope": "Illustrative alignment of the published diagram. Gate 29 is the designated ADA entrance and the venue describes street-level seating via accessible tunnels. Actual tunnel geometry, an assigned seat, stop platform and curb ramps are not verified or represented by this demo.",
+  "approach": [
+    {
+      "label": "Expo Park/USC (Metro E Line)",
+      "pixel": [
+        794.7,
+        153.36
+      ]
+    },
+    {
+      "label": "Rose Garden approach",
+      "pixel": [
+        794.7,
+        257.4
+      ]
+    },
+    {
+      "label": "Park pathway",
+      "pixel": [
+        990.0,
+        257.4
+      ]
+    },
+    {
+      "label": "State Drive",
+      "pixel": [
+        990.0,
+        437.4
+      ]
+    },
+    {
+      "label": "State Drive east",
+      "pixel": [
+        1152.0,
+        437.4
+      ]
+    },
+    {
+      "label": "Diagonal park pathway",
+      "pixel": [
+        1035.0,
+        592.2
+      ]
+    },
+    {
+      "label": "Exposition Park Drive approach",
+      "pixel": [
+        901.8,
+        592.2
+      ]
+    },
+    {
+      "label": "Park Drive bend",
+      "pixel": [
+        860.4,
+        657.0
+      ]
+    },
+    {
+      "label": "Gate 29 approach",
+      "pixel": [
+        876.6,
+        707.4
+      ]
+    },
+    {
+      "label": "Gate 29 (approximate)",
+      "pixel": [
+        810.0,
+        739.8
+      ]
+    }
+  ]
 }

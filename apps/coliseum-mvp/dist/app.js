@@ -8,7 +8,7 @@ import {attachLookControls} from './touch-look.js?v=0.4.2';
 import {buildEvidenceOverlay} from './geospatial-overlay.js?v=0.4.2';
 import {loadNativeSurface} from './native-surface.js?v=0.4.2';
 import {setEvidenceColors} from './hybrid-model.js?v=0.4.2';
-import {createRouteDemo} from './route-demo.js?v=demo1';
+import {createRouteDemo} from './route-demo.js?v=demo2';
 
 const $=s=>document.querySelector(s);
 let toastTimer;
@@ -119,8 +119,8 @@ async function main(){
     if(on&&overlay.group.visible){overlay.group.visible=false;$('#gis-toggle').checked=false;$('#gis-button').setAttribute('aria-pressed','false');$('#gis-button').textContent='GIS OFF';}
   }
   function setMode(next){
-    if(!suppressDemoStop){routeDemo?.stopPlayback();if(mode==='orbit')orbitControls.enabled=true;}
-    clearInput();mode=next;mapControls.enabled=mode==='map';orbitControls.enabled=mode==='orbit'&&!routeDemo?.playing;$('#app').dataset.mode=mode;refreshDemoButton();
+    if(!suppressDemoStop){routeDemo?.stopPlayback(orbitControls);if(mode==='orbit')orbitControls.enabled=true;}
+    clearInput();mode=next;mapControls.enabled=mode==='map';orbitControls.enabled=mode==='orbit';$('#app').dataset.mode=mode;refreshDemoButton();
     document.querySelectorAll('button[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
     for(const id of ['walk-controls','look-hint','crosshair','speed-button','desktop-hint'])$('#'+id).hidden=mode!=='first';
     $('#map-hint').hidden=mode!=='map';$('#orbit-hint').hidden=mode!=='orbit';
@@ -233,10 +233,11 @@ async function main(){
   $('#parking-open').addEventListener('click',()=>{clearInput();$('#parking-dialog').showModal();});
   $('#demo-route').addEventListener('click',()=>{
     if(!routeDemo){toast('The parking diagram is not available.');return;}
-    if(routeDemo.playing){routeDemo.stopPlayback();orbitControls.enabled=mode==='orbit';refreshDemoButton();return;}
+    if(routeDemo.playing){routeDemo.stopPlayback(orbitControls);orbitControls.enabled=mode==='orbit';refreshDemoButton();return;}
     if(geometryMode==='native'){$('#geometry-select').value=hybridFit&&nativeData?'hybrid':'reference';$('#geometry-select').dispatchEvent(new Event('change'));}
     suppressDemoStop=true;setMode('orbit');suppressDemoStop=false;
-    setDiagramVisible(true);orbitControls.enabled=false;routeDemo.play();refreshDemoButton();viewport.focus({preventScroll:true});
+    setDiagramVisible(true);orbitControls.enabled=true;routeDemo.play(orbitCamera,orbitControls);refreshDemoButton();
+    toast('Following the level route. Drag to look around.');viewport.focus({preventScroll:true});
   });
   $('#labels-toggle').addEventListener('change',e=>labels=e.target.checked);
   const canvas=renderer.domElement;
@@ -297,7 +298,7 @@ async function main(){
     routeDemo=await createRouteDemo({scene,spec,renderer});
     setDiagramVisible(true);
     $('#location-name').textContent='Coliseum';
-    $('#location-detail').textContent='Parking diagram under the bowl. Bus to seat walks in from Expo Park/USC.';
+    $('#location-detail').textContent='Parking diagram under the bowl. Bus to seat previews the Gate 29 approach.';
   }catch(error){
     console.warn(error);$('#demo-route').disabled=true;$('#parking-toggle').disabled=true;$('#parking-open').disabled=true;
     toast('Parking diagram could not load. The stadium viewer still works.');
@@ -322,7 +323,8 @@ async function main(){
     if(routeDemo?.playing){
       const frame=routeDemo.update(dt,orbitCamera,orbitControls);
       if(frame){
-        $('#location-name').textContent=frame.title;$('#location-detail').textContent=frame.detail;
+        if($('#location-name').textContent!==frame.title)$('#location-name').textContent=frame.title;
+        if($('#location-detail').textContent!==frame.detail)$('#location-detail').textContent=frame.detail;
         if(frame.arrived){
           const landY=findSurface(model,frame.player.position[0],frame.player.position[2],frame.player.position[1]);
           player.set(frame.player.position[0],landY??frame.player.position[1],frame.player.position[2]);

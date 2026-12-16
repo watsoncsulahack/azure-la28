@@ -1,0 +1,223 @@
+diff --git a/lib/data/demo/coliseum_demo.dart b/lib/data/demo/coliseum_demo.dart
+index 41bb210..5114767 100644
+--- a/lib/data/demo/coliseum_demo.dart
++++ b/lib/data/demo/coliseum_demo.dart
+@@ -261,6 +261,7 @@ class ColiseumDemo {
+     String? section,
+     int? row,
+     int? seat,
++    bool busDemo = false,
+   }) {
+     final points = <List<num>>[];
+     String? start, destination, destinationId;
+@@ -288,6 +289,7 @@ class ColiseumDemo {
+         'modelVersion': modelVersion,
+         'frame': coordinateFrame,
+         'routePolicy': routePolicy,
++        if (busDemo) 'busDemo': true,
+         'points': points,
+         'start': start,
+         'destination': destination,
+diff --git a/lib/features/mapper/deployment_screen.dart b/lib/features/mapper/deployment_screen.dart
+index 6fecb14..884073c 100644
+--- a/lib/features/mapper/deployment_screen.dart
++++ b/lib/features/mapper/deployment_screen.dart
+@@ -211,6 +211,11 @@ class _DeploymentScreenState extends State<DeploymentScreen> {
+             title: const Text('Coliseum 3D Explorer'),
+             onTap: () => Navigator.pop(context, 'coliseum'),
+           ),
++          ListTile(
++            title: const Text('Bus to seat'),
++            subtitle: const Text('Wheelchair simulation via Gate 29'),
++            onTap: () => Navigator.pop(context, 'bus'),
++          ),
+           ListTile(
+             title: const Text('Original RapidWay 3D & navigation'),
+             onTap: () => Navigator.pop(context, 'classroom'),
+@@ -229,12 +234,14 @@ class _DeploymentScreenState extends State<DeploymentScreen> {
+           ),
+         ),
+       );
+-    } else if (demo == 'coliseum') {
++    } else if (demo == 'coliseum' || demo == 'bus') {
+       try {
+         final plan = await coliseumPlan;
+         if (!mounted) return;
+         await Navigator.of(context).push<void>(
+-          MaterialPageRoute(builder: (_) => ColiseumViewer(demo: plan.demo)),
++          MaterialPageRoute(
++            builder: (_) => ColiseumViewer(demo: plan.demo, busDemo: demo == 'bus'),
++          ),
+         );
+       } catch (_) {
+         if (mounted)
+diff --git a/lib/features/navigation/coliseum_viewer.dart b/lib/features/navigation/coliseum_viewer.dart
+index 2863191..6661109 100644
+--- a/lib/features/navigation/coliseum_viewer.dart
++++ b/lib/features/navigation/coliseum_viewer.dart
+@@ -19,6 +19,7 @@ class ColiseumViewer extends StatelessWidget {
+     this.instruction,
+     this.onConfirmLandmark,
+     this.embedded = false,
++    this.busDemo = false,
+   });
+ 
+   final ColiseumDemo demo;
+@@ -31,6 +32,7 @@ class ColiseumViewer extends StatelessWidget {
+   final String? instruction;
+   final VoidCallback? onConfirmLandmark;
+   final bool embedded;
++  final bool busDemo;
+ 
+   @override
+   Widget build(BuildContext context) {
+@@ -64,9 +66,13 @@ class ColiseumViewer extends StatelessWidget {
+         section: section,
+         row: row,
+         seat: seat,
++        busDemo: busDemo,
+       ),
+     );
+     if (embedded) return scene;
++    if (busDemo) {
++      return Scaffold(appBar: AppBar(title: const Text('Bus to seat')), body: scene);
++    }
+     return Scaffold(
+       appBar: AppBar(
+         title: FittedBox(
+diff --git a/tool/coliseum-viewer/app.js b/tool/coliseum-viewer/app.js
+index 2a34349..9c1811a 100644
+--- a/tool/coliseum-viewer/app.js
++++ b/tool/coliseum-viewer/app.js
+@@ -3,6 +3,8 @@ import {OrbitControls} from './vendor/OrbitControls.js';
+ import {buildVenue} from './model.js';
+ import {applySeatEmphasis, createTrack, drawPath, readPreview, ticketFocus} from './route-overlay.js';
+ 
++import {createRouteDemo} from './route-demo.js';
++
+ const $ = id => document.getElementById(id);
+ 
+ async function main() {
+@@ -110,6 +112,7 @@ async function main() {
+   }
+ 
+   function overview() {
++    leaveBusDemo();
+     pause();
+     setView('overview');
+     const aspect = orbit.aspect;
+@@ -123,6 +126,7 @@ async function main() {
+ 
+   function showTicket() {
+     if (!focus) return;
++    leaveBusDemo();
+     pause();
+     setView('ticket');
+     controls.target.copy(focus.target);
+@@ -175,6 +179,40 @@ async function main() {
+     updatePlayback();
+   }
+ 
++  const busButton = $('bus-to-seat'), busStatus = $('bus-status');
++  let busDemo = null;
++  let busTick = null;
++  let busView = false;
++  function leaveBusDemo() {
++    if (!busView) return;
++    busDemo.stopPlayback(controls);
++    busDemo.setMapVisible(false);
++    busDemo.syncGround(model);
++    if (routeLine) routeLine.visible = true;
++    $('walkthrough').hidden = !track.length;
++    busButton.setAttribute('aria-pressed', 'false');
++    busButton.textContent = 'Bus to seat';
++    busStatus.hidden = true;
++    busView = false;
++    dirty = true;
++  }
++  function startBusDemo() {
++    if (!busDemo) return;
++    pause();
++    setView('bus');
++    busView = true;
++    if (routeLine) routeLine.visible = false;
++    ticketLabel.hidden = true;
++    $('walkthrough').hidden = true;
++    busDemo.play(orbit, controls);
++    busDemo.syncGround(model);
++    busButton.setAttribute('aria-pressed', 'true');
++    busButton.textContent = 'Exit demo';
++    busStatus.textContent = 'Expo Park/USC · Drag to look around. Simulated route.';
++    busStatus.hidden = false;
++    busTick = null;
++  }
++  busButton.addEventListener('click', () => busView ? overview() : startBusDemo());
+   $('overview').addEventListener('click', overview);
+   $('ticket-view').hidden = !focus;
+   $('ticket-view').textContent = focus?.seat ? 'Seat' : focus?.entry ? 'Row' : 'Section';
+@@ -219,16 +257,32 @@ async function main() {
+   if (focus && !points.length) showTicket();
+   else overview();
+   $('loading').hidden = true;
++  createRouteDemo({scene, spec, renderer}).then(demo => {
++    busDemo = demo;
++    demo.setMapVisible(false);
++    busButton.disabled = false;
++    if (preview.busDemo === true || new URLSearchParams(location.search).get('demo') === 'bus') startBusDemo();
++  }).catch(error => {
++    console.warn(error);
++    busStatus.hidden = false;
++    busStatus.textContent = 'Parking diagram unavailable. Stadium exploration is still available.';
++  });
+   renderer.setAnimationLoop(time => {
++    if (busDemo?.playing) {
++      const frame = busDemo.update(busTick === null ? 0 : Math.min((time - busTick) / 1000, .15), orbit, controls);
++      busTick = time;
++      const message = `${frame.title} · ${frame.detail}`;
++      if (busStatus.textContent !== message) busStatus.textContent = message;
++      dirty = true;
++    } else if (view !== 'walk' && controls.update()) dirty = true;
+     if (playing && time - lastRender >= 40) {
+       if (previous !== null) seek(progress + (time - previous) / (duration * 1000));
+       previous = playing ? time : null;
+     }
+-    if (view !== 'walk' && controls.update()) dirty = true;
+     if (dirty && time - lastRender >= 40) {
+       const camera = view === 'walk' ? eye : orbit;
+       renderer.render(scene, camera);
+-      placeTicketLabel(camera);
++      if (!busView) placeTicketLabel(camera);
+       dirty = false;
+       lastRender = time;
+     }
+diff --git a/tool/coliseum-viewer/index.html b/tool/coliseum-viewer/index.html
+index 28bd0ab..9d223ec 100644
+--- a/tool/coliseum-viewer/index.html
++++ b/tool/coliseum-viewer/index.html
+@@ -13,8 +13,11 @@
+     <div class="views" aria-label="Model views">
+       <button id="overview" type="button" aria-pressed="true">Overview</button>
+       <button id="ticket-view" type="button" aria-pressed="false" hidden>Seat</button>
++      <button id="bus-to-seat" type="button" aria-pressed="false" disabled>Bus to seat</button>
+     </div>
+     <p id="loading" role="status">Loading Coliseum model…</p>
++    <div id="ticket-label" hidden></div>
++    <div class="bus-info"><p id="bus-status" role="status" hidden></p><a href="https://www.lacoliseum.com/ada-information/" target="_blank" rel="noopener">Coliseum ADA info</a></div>
+     <section id="walkthrough" aria-label="Simulated walkthrough" hidden>
+       <p id="status" role="status"></p>
+       <div class="playback">
+diff --git a/tool/coliseum-viewer/style.css b/tool/coliseum-viewer/style.css
+index be65e01..56dee83 100644
+--- a/tool/coliseum-viewer/style.css
++++ b/tool/coliseum-viewer/style.css
+@@ -15,3 +15,10 @@ button:focus-visible, input:focus-visible { outline: 3px solid #0a7762; outline-
+ .playback { display: flex; gap: 8px; margin-bottom: 8px; }
+ label { display: block; font-size: .85rem; }
+ input { display: block; width: 100%; margin: 0; min-height: 30px; accent-color: #08634f; }
++#ticket-label { position: absolute; z-index: 1; transform: translate(-50%, -100%); pointer-events: none; max-width: calc(100% - 24px); padding: 6px 10px; border-radius: 8px; border: 1px solid #ffc13f; background: #172820ed; color: white; text-align: center; }
++#bus-to-seat:not(:disabled) { border-color: #08634f; }
++.bus-info { position: absolute; inset: auto 8px 8px; z-index: 1; text-align: center; font-size: .82rem; pointer-events: none; }
++.bus-info:has(#bus-status[hidden]) { display: none; }
++.bus-info p { margin: 0 auto; max-width: 54ch; padding: 7px 10px; background: #fff; border-radius: 8px; }
++.bus-info a { display: inline-block; pointer-events: auto; padding: 4px 8px; color: #08634f; background: #fff; border-radius: 0 0 6px 6px; }
++@media (max-width: 480px) { .views { top: 6px; left: 6px; } .views button { padding-inline: 8px; } }

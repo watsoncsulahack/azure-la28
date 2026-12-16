@@ -10,7 +10,11 @@ The integrated app keeps the original RapidWay shell: **Map**, **Search**, and *
 
 The route compiler excludes turf and park grass; paths use modeled circulation surfaces, stairs, and the north aisle between seating blocks. There is no mapped spectator route from East approach to the north seating aisles. Walkthroughs stop at the last mapped aisle and never invent a path through seating or railings. All seats remain visible with non-destination sections dimmed. The selected section, row, and optional modeled seat have a floating label. Positions, seat numbering and accessibility remain unverified.
 
-**Demo Mode** offers **Coliseum 3D Explorer** (model only, no ticket or route) and **Original RapidWay 3D & navigation** (COB-140A; try choosing seat F16 and an entrance). **Other RapidWay tools** still opens the reusable Map, Search, Navigate and Studio workflows.
+**Demo Mode** offers **Coliseum 3D Explorer**, **Bus to seat**, and **Original RapidWay 3D & navigation** (COB-140A; try choosing seat F16 and an entrance). **Bus to seat** also appears in the embedded 3D viewer. It opens a large camera view that follows the wheelchair while you drag to orbit or pinch to zoom. **Exit demo** restores the stadium view. The regular RapidWay ticket route and the outdoor simulation are separate; the simulation does not make unverified links eligible for step-free routing.
+
+The transit start is the Expo Park/USC **Metro E Line** stop shown on the supplied parking diagram, not a verified bus boarding location. The [Coliseum ADA page](https://www.lacoliseum.com/ada-information/) identifies Gate 29 as its designated ADA entrance and describes street-level seating via accessible tunnels. The demo uses an approximate Gate 29 waypoint and illustrates a level wheelchair bay without claiming to model the real tunnels, crossings, curb ramps or an assigned seat. Other park buildings appear only in the diagram.
+
+Azure: [RapidWay + Coliseum](https://la28coliseumdemo.z5.web.core.windows.net/) · [Direct 3D demo](https://la28coliseumdemo.z5.web.core.windows.net/coliseum/index.html?demo=bus). The integrated web build is served from `build/web/` at the site root, including `coliseum/`, `assets/` and `canvaskit/`.
 
 ## Apply and build
 
@@ -24,7 +28,7 @@ flutter build web --no-pub --no-web-resources-cdn
 bash tool/serve_web.sh
 ```
 
-Open `http://127.0.0.1:8767/`. The apply script reads only the pinned model inputs, applies both app patches, and generates and checks the viewer and route assets. Re-running it on the same patched checkout is supported. Use a clean RapidWay checkout at the pinned tag for a new installation.
+Open `http://127.0.0.1:8767/`. The apply script reads the pinned model inputs, applies the app patches, generates and checks the ticket assets, and bundles the shared parking diagram and follow-camera module. Re-running it on the same patched checkout is supported. Use a clean RapidWay checkout at the pinned tag for a new installation.
 
 ## Reusable venue pilot
 

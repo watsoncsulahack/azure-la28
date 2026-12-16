@@ -1911,7 +1911,7 @@ index c8f9972..750287d 100644
 +await writeOrCheck(new URL('../assets/coliseum-seat-circulation.json',import.meta.url), JSON.stringify(seatCirculation)+'\n');
 +console.log(`Modeled circulation reaches ${seatCirculation.counts.seats} seats across ${seatCirculation.counts.sections} sections. Unmapped seats are not assigned a route.`);
 +const accessibility=JSON.parse(await readFile(new URL('../assets/coliseum-accessible-areas.json',import.meta.url)));
-+assert.equal(accessibility.chartSHA256,JSON.parse(chartBytes).sourceSha256);
++assert.equal(accessibility.chartSHA256,chartHash,'Accessibility markers must match the bundled chart');
 +const accessibilityMarkers=accessibility.areas.map(({section})=>{
 +  const row=embedded.seatingRows[section]?.at(-1);
 +  assert(row?.runs.length,`No modeled seating near chart marker ${section}`);
